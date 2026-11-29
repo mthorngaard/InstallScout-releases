@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.9.4**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.9.4). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.9.4).
+Version **1.10.0**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.0). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.0).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -19,7 +19,7 @@ Version **1.9.4**. Quick start: [quickstart.md](quickstart.md). [Find silent-swi
 
 ## 1. Start og vindue
 
-Dobbeltklik `InstallScoutPortable.exe` eller kør `Start.bat`. Programmet kræver ikke installation. **Om…** ved siden af sprogfeltet viser version, udvikler og links til GitHub. Der står også, at der ved start sendes et anonymt kald til Aptabase i EU (`eu.aptabase.com`) med version og sprog. Filnavne og stier sendes ikke. `INSTALLSCOUT_USAGE=0` slår kaldet fra.
+Dobbeltklik `InstallScoutPortable.exe` eller kør `Start.bat`. Programmet kræver ikke installation. **Om…** ved siden af sprogfeltet viser version, udvikler og links til GitHub. Der står også, at der ved start sendes et anonymt kald til Aptabase i EU (`eu.aptabase.com`) med version og sprog. Når vinduet åbner, sendes et kald mere, som kun siger, om det er det klassiske eller det nye layout. Filnavne og stier sendes ikke. `INSTALLSCOUT_USAGE=0` slår kaldet fra.
 
 Downloadet er **ikke codesigned**. Windows eller virksomhedens sikkerhed kan advare eller blokere det. Vælg Behold / Kør alligevel, bed IT om at tillade filen, eller prøv den i en VM eller Windows Sandbox uden de politikker.
 
@@ -447,6 +447,10 @@ Efter succes åbnes et link til appen i Intune-portalen.
 | Logo | `largeIcon` (PNG/JPEG fra EXE, MSI, fil eller udklipsholder) |
 | Supersedence | Valgfrit: **Update** eller **Replace** mod op til 10 ældre Win32-apps |
 
+### Nyt layout (beta)
+
+Vinduet findes i to layouts. **Klassisk** er standard og findes på dansk og engelsk. **Nyt layout (beta)** er kun på engelsk, med de samme funktioner i et roligere design. Skift med knappen **Prøv det nye layout (beta, kun engelsk)** øverst til højre i det klassiske vindue. I det nye layout har tandhjulet **⚙** punktet **Switch to the classic layout**. Valget huskes, og åbne filer følger med over skiftet.
+
 ### Opdateringer til tredjepartsprogrammer (beta)
 
 > **Beta.** Matchning, download, pakning og upload er afprøvet, men funktionen er ny. Kontrollér de første pakker selv, tildel dem en pilotgruppe, før de rulles bredt ud, og bekræft gæt med **Sæt pakke-ID…**. Den automatiske supersedence-kæde er dækket af tests, men er endnu ikke kørt mod en rigtig tenant.
@@ -485,6 +489,21 @@ Grænser:
 ### PSADT-pakke uden Intune
 
 **PSADT-pakke…** er den samme kilde uden `.intunewin` – nyttig til VM-test, før du pakker til Intune.
+
+### Expert: ret PSADT-pakken før upload
+
+Til avancerede brugere. Åbn **Mere** (klassisk) eller tandhjulet **⚙** (nyt layout), og sæt hak ved **Expert: ret PSADT-pakken før upload**. Indstillingen er slået fra som standard og huskes.
+
+Når den er slået til, kan du rette pakkemappen i din egen editor (for eksempel VS Code), efter pakken er bygget:
+
+1. Byg pakken som sædvanligt.
+2. **Åbn pakkemappen** og ret, hvad du har brug for: `Invoke-AppDeployToolkit.ps1`, `Config`, `Strings`, `SupportFiles`, logoet og så videre. **Ret detection-script** åbner detection-filen ved siden af `.intunewin`.
+3. **Pak .intunewin igen** pakker mappen, som den ser ud nu. Upload gør det for dig, hvis mappen er ændret efter sidste pakning.
+4. Upload som sædvanligt. Det er den rettede pakke og det rettede detection-script, der sendes. Programmet nævner de ændrede filer før upload og beder dig bekræfte.
+
+Hvis du bygger pakken forfra, advarer programmet først, når mappen er rettet manuelt, fordi de genererede filer skrives igen. Filer, du selv har lagt i mappen, bliver liggende. Programmet følger rettelserne med en lille `.InstallScout.json` ved siden af `.intunewin`. Den indeholder kun hashes. Installationsfilen i `Files` sammenlignes på størrelse.
+
+Hvis du ændrer installationsfilens navn, produktkode eller programnavn manuelt, kan install-, uninstall- eller detection-kommandoen blive forkert. Tjek detection-scriptet efter en sådan ændring.
 
 ### Kommandolinje-upload
 

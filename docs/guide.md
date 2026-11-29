@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.9.4**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.9.4). Danish: [vejledning.md](vejledning.md).
+Version **1.10.0**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.0). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -19,7 +19,7 @@ Version **1.9.4**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the 
 
 ## 1. Start and window
 
-Double-click `InstallScoutPortable.exe` or run `Start.bat`. No installation is required. The UI defaults to **English**; switch to Dansk in the top-right corner. **About…** next to the language field shows the version, developer, and links to GitHub. It also says that startup sends one anonymous call to Aptabase in the EU (`eu.aptabase.com`) with the version and language. File names and paths are not sent. `INSTALLSCOUT_USAGE=0` turns the call off.
+Double-click `InstallScoutPortable.exe` or run `Start.bat`. No installation is required. The UI defaults to **English**; switch to Dansk in the top-right corner. **About…** next to the language field shows the version, developer, and links to GitHub. It also says that startup sends one anonymous call to Aptabase in the EU (`eu.aptabase.com`) with the version and language. When the window opens, a second call says only whether it is the classic or the new layout. File names and paths are not sent. `INSTALLSCOUT_USAGE=0` turns the call off.
 
 The download is **not code-signed**. Windows or company security may warn or block it. Choose Keep / Run anyway, ask IT to allow the file, or try it in a VM or Windows Sandbox without those policies.
 
@@ -447,6 +447,10 @@ After success, a link to the app in the Intune portal opens.
 | Logo | `largeIcon` (PNG/JPEG from EXE, MSI, file or clipboard) |
 | Supersedence | Optional: **Update** or **Replace** against up to 10 older Win32 apps |
 
+### New layout (beta)
+
+The window comes in two layouts. **Classic** is the default and has Danish and English. **New layout (beta)** is English only, with the same features in a calmer design. Switch with the button **Try the new layout (beta, English only)** in the top right of the classic window. In the new layout, the gear **⚙** has **Switch to the classic layout**. The choice is remembered, and open files follow you across the switch.
+
 ### Third-party updates (beta)
 
 > **Beta.** Matching, download, packaging, and upload are tested, but the feature is new. Check the first packages yourself, assign them to a pilot group before a wider rollout, and confirm guessed matches with **Set package ID…**. The automatic supersedence chain is covered by tests, but has not been run against a live tenant yet.
@@ -485,6 +489,21 @@ Limits:
 ### PSADT package without Intune
 
 **PSADT package…** is the same source without `.intunewin` — useful for VM testing before you package for Intune.
+
+### Expert: edit the PSADT package before upload
+
+For advanced users. Open **More** (classic) or the gear **⚙** (new layout) and tick **Expert: edit PSADT package before upload**. The setting is off by default and is remembered.
+
+With it on, you can edit the package folder with your own editor (for example VS Code) after the package is built:
+
+1. Build the package as usual.
+2. **Open package folder** and change what you need: `Invoke-AppDeployToolkit.ps1`, `Config`, `Strings`, `SupportFiles`, the logo, and so on. **Edit detection script** opens the detection file next to the `.intunewin`.
+3. **Repack .intunewin** packs the folder as it is now. Upload does this for you if the folder changed after the last pack.
+4. Upload as usual. The edited package and the edited detection script are what is sent. The program names the changed files before upload and asks you to confirm.
+
+If you build the package again, the program warns first when the folder was edited by hand, because the generated files are written again. Files you added yourself stay in the folder. The program tracks edits with a small `.InstallScout.json` file next to the `.intunewin`. It stores file hashes only. The installer in `Files` is compared by size.
+
+Changing the installer name, product code or program name by hand can make the install, uninstall or detection commands wrong. Check the detection script after such a change.
 
 ### Command-line upload
 

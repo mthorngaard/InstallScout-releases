@@ -1,6 +1,6 @@
 # InstallScout – technical reference
 
-Version **1.9.4**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.9.4).
+Version **1.10.0**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.0).
 
 InstallScout does not run the installer. It reads the file, builds a silent command, wraps PSADT 4.1.8 as `.intunewin`, and creates a Win32 app.
 
@@ -127,7 +127,7 @@ Any of these flags forces the CLI even without `--cli`: `--json`, `--out`, `--ps
 
 Exit code `0` is success. Exit code `2` is used when no supported file was found, `--publish-intune` is missing `--intune`, `--icon` cannot be read, a WinGet package cannot be read or packaged, or Windows Sandbox is missing. Exit code `3` means the download did not match the manifest's SHA256. Exit code `4` means the sandbox closed without a result. Exit code `5` means the upgrade test did not pass.
 
-On startup, one anonymous call goes to Aptabase in the EU (`eu.aptabase.com`) with the version and language. File names and paths are not sent. `INSTALLSCOUT_USAGE=0` turns the call off.
+On startup, one anonymous call goes to Aptabase in the EU (`eu.aptabase.com`) with the version and language. When the window opens, a second call says only whether it is the classic or the new layout. File names and paths are not sent. `INSTALLSCOUT_USAGE=0` turns the call off.
 
 ```powershell
 .\InstallScoutPortable.exe --cli .\setup.exe

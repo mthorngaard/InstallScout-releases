@@ -1,6 +1,6 @@
 # InstallScout – teknisk reference
 
-Version **1.9.4**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.9.4).
+Version **1.10.0**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.0).
 
 InstallScout kører ikke installeren. Den læser filen, bygger en silent-kommando, pakker PSADT 4.1.8 til `.intunewin` og opretter en Win32-app.
 
@@ -127,7 +127,7 @@ Et af disse flag tvinger CLI, også uden `--cli`: `--json`, `--out`, `--psadt`, 
 
 Exitkode `0` er succes. Exitkode `2` bruges, når der ikke er nogen understøttet fil, `--publish-intune` mangler `--intune`, `--icon` ikke kan læses, en WinGet-pakke ikke kan læses eller pakkes, eller Windows Sandbox mangler. Exitkode `3` betyder, at downloaden ikke passede til manifestets SHA256. Exitkode `4` betyder, at sandboxen lukkede uden resultat. Exitkode `5` betyder, at opgraderingstesten ikke bestod.
 
-Ved start sendes et anonymt kald til Aptabase i EU (`eu.aptabase.com`) med version og sprog. Filnavne og stier sendes ikke. `INSTALLSCOUT_USAGE=0` slår kaldet fra.
+Ved start sendes et anonymt kald til Aptabase i EU (`eu.aptabase.com`) med version og sprog. Når vinduet åbner, sendes et kald mere, som kun siger, om det er det klassiske eller det nye layout. Filnavne og stier sendes ikke. `INSTALLSCOUT_USAGE=0` slår kaldet fra.
 
 ```powershell
 .\InstallScoutPortable.exe --cli .\setup.exe
