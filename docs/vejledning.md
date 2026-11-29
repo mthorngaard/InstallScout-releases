@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.0**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.0). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.0).
+Version **1.10.1**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.1). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.1).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -500,6 +500,8 @@ Når den er slået til, kan du rette pakkemappen i din egen editor (for eksempel
 2. **Åbn pakkemappen** og ret, hvad du har brug for: `Invoke-AppDeployToolkit.ps1`, `Config`, `Strings`, `SupportFiles`, logoet og så videre. **Ret detection-script** åbner detection-filen ved siden af `.intunewin`.
 3. **Pak .intunewin igen** pakker mappen, som den ser ud nu. Upload gør det for dig, hvis mappen er ændret efter sidste pakning.
 4. Upload som sædvanligt. Det er den rettede pakke og det rettede detection-script, der sendes. Programmet nævner de ændrede filer før upload og beder dig bekræfte.
+
+Statuslinjen under **Expert** opdateres, når du kommer tilbage til vinduet fra din editor. **Tjek for ændringer** læser mappen igen manuelt.
 
 Hvis du bygger pakken forfra, advarer programmet først, når mappen er rettet manuelt, fordi de genererede filer skrives igen. Filer, du selv har lagt i mappen, bliver liggende. Programmet følger rettelserne med en lille `.InstallScout.json` ved siden af `.intunewin`. Den indeholder kun hashes. Installationsfilen i `Files` sammenlignes på størrelse.
 

@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.10.0**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.0). Danish: [vejledning.md](vejledning.md).
+Version **1.10.1**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.1). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -500,6 +500,8 @@ With it on, you can edit the package folder with your own editor (for example VS
 2. **Open package folder** and change what you need: `Invoke-AppDeployToolkit.ps1`, `Config`, `Strings`, `SupportFiles`, the logo, and so on. **Edit detection script** opens the detection file next to the `.intunewin`.
 3. **Repack .intunewin** packs the folder as it is now. Upload does this for you if the folder changed after the last pack.
 4. Upload as usual. The edited package and the edited detection script are what is sent. The program names the changed files before upload and asks you to confirm.
+
+The status line under **Expert** updates when you return to the window from your editor. **Check for changes** reads the folder again by hand.
 
 If you build the package again, the program warns first when the folder was edited by hand, because the generated files are written again. Files you added yourself stay in the folder. The program tracks edits with a small `.InstallScout.json` file next to the `.intunewin`. It stores file hashes only. The installer in `Files` is compared by size.
 
