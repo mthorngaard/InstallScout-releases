@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload en EXE til Intune som Win32-app — InstallScout</title>
+  <meta name="description" content="Gør en Windows EXE-installer til en Intune Win32-app: find silent install-switchen, byg .intunewin med PSADT, og upload med detection og logo.">
+  <link rel="canonical" href="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-til-intune.html">
+  <link rel="alternate" hreflang="en" href="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-to-intune.html">
+  <link rel="alternate" hreflang="da" href="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-til-intune.html">
+  <link rel="alternate" hreflang="x-default" href="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-to-intune.html">
+  <meta property="og:title" content="Upload en EXE til Intune som Win32-app — InstallScout">
+  <meta property="og:description" content="Gør en Windows EXE-installer til en Intune Win32-app: find silent install-switchen, byg .intunewin med PSADT, og upload med detection og logo.">
+  <meta property="og:url" content="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-til-intune.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" href="../assets/installscout.png">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Upload en EXE til Intune som Win32-app — InstallScout",
+  "description": "Gør en Windows EXE-installer til en Intune Win32-app: find silent install-switchen, byg .intunewin med PSADT, og upload med detection og logo.",
+  "inLanguage": "da",
+  "mainEntityOfPage": "https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-til-intune.html",
+  "isPartOf": {
+    "@type": "SoftwareApplication",
+    "@id": "https://mthorngaard.github.io/InstallScout-releases/#app",
+    "name": "InstallScout",
+    "url": "https://mthorngaard.github.io/InstallScout-releases/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvordan uploader jeg en EXE til Intune?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Analysér EXE'en, byg en Intune-pakke (.intunewin), og klik Upload til Intune. InstallScout udfylder install, uninstall, detection og logo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan Intune installere en EXE uden silent-switche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nej. Win32-apps skal installere uden brugerinteraktion. Find motorens silent-switch først, ellers stopper installationen ved en dialog og fejler."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Behøver jeg Win32 Content Prep Tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ikke når du bruger InstallScout. Intune-pakke skriver .intunewin. Se siden om at bygge .intunewin uden Content Prep."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvad hvis EXE'en kun er en wrapper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "InstallScout pakker almindelige SFX- og self-extractor-wrappere ud lokalt og bruger det indre setups silent-kommando, når den ydre fil ikke har en pålidelig linje."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../assets/installscout.png" width="40" height="40" alt="">InstallScout</a>
+      <nav aria-label="Dokumentation"><a href="find-silent-switche.html">Find switche</a><a href="quickstart.html">Hurtig start</a><a href="vejledning.html">Vejledning</a><a href="reference.html">Reference</a><a href="silent-switche-pr-installer.html">Pr. installer</a><a href="upload-exe-to-intune.html" hreflang="en">English</a></nav>
+    </header>
+    <article>
+<h1>Upload en EXE til Intune som Win32-app</h1>
+<p>Intune tager ikke en rå EXE som Win32-app. Filen skal installere silent, ligge i en <code>.intunewin</code>-pakke og have install, uninstall og detection. InstallScout gør den vej fra den EXE, du trækker ind.</p>
+<p>Version <strong>1.10.1</strong>.</p>
+<h2>Hvorfor en EXE ikke er nok</h2>
+<p>Microsoft Intune kræver en installation uden interaktion. En EXE fra en leverandør åbner ofte en guide. Silent-argumenterne afhænger af motoren (Inno, NSIS, InstallShield, WiX Burn m.fl.). Bagefter skal du stadig pakke og have en detection-regel. Content Prep vælger ikke switchen alene.</p>
+<h2>Fra EXE til Win32-app</h2>
+<ol><li>Træk EXE&#x27;en ind i InstallScout, og klik <strong>Analysér</strong>. Motoren og silent-kommandoen kommer frem. Installeren bliver ikke kørt.</li><li>Valgfrit: klik <strong>Prøv i Sandbox</strong> for at køre kommandoen og detection-scriptet i Windows Sandbox uden at installere på denne pc.</li><li>Klik <strong>Intune-pakke</strong> for en lokal <code>.intunewin</code>, og derefter <strong>Upload til Intune</strong> for Win32-appen.</li></ol>
+<h2>Silent-switche pr. motor</h2>
+<p>Almindelige motorer og deres silent-form:</p>
+<div class="table-wrap"><table><thead><tr><th>Motor</th><th>Silent install</th></tr></thead><tbody><tr><td>Inno Setup</td><td><code>&quot;{file}&quot; /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-</code></td></tr><tr><td>NSIS</td><td><code>&quot;{file}&quot; /S</code> (stort S)</td></tr><tr><td>InstallShield</td><td><code>&quot;{file}&quot; /s /v&quot;/qn&quot;</code></td></tr><tr><td>WiX Burn</td><td><code>&quot;{file}&quot; /quiet</code></td></tr><tr><td>Advanced Installer</td><td><code>&quot;{file}&quot; /exenoui /qn</code></td></tr><tr><td>MSI</td><td><code>msiexec /i &quot;{file}&quot; /qn</code></td></tr></tbody></table></div>
+<p>Fuld detalje pr. motor: <a href="silent-switche-pr-installer.html">silent-switche pr. installer</a>.</p>
+<h2>Fra en prompt</h2>
+<p>Analysér, pak og publicér:</p>
+<pre><code class="language-text">.\InstallScoutPortable.exe --cli &quot;C:\installers\setup.exe&quot; --intune &quot;C:\out&quot; --publish-intune</code></pre>
+<p>En sikker lokal motorkommando beholdes, når WinGet eller Chocolatey er uenige. Installationsfilen uploades ikke til de kataloger.</p>
+<h2>Relaterede sider</h2>
+<p><a href="find-silent-switche.html">Find silent-switche</a> · <a href="intunewin-uden-content-prep-tool.html">.intunewin uden Content Prep</a> · <a href="psadt-intune-upload-da.html">PSADT Intune-upload</a> · <a href="quickstart.html">Hurtig start</a></p>
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Hvordan uploader jeg en EXE til Intune?</h3>
+<p>Analysér EXE&#x27;en, byg en Intune-pakke (.intunewin), og klik Upload til Intune. InstallScout udfylder install, uninstall, detection og logo.</p>
+<h3>Kan Intune installere en EXE uden silent-switche?</h3>
+<p>Nej. Win32-apps skal installere uden brugerinteraktion. Find motorens silent-switch først, ellers stopper installationen ved en dialog og fejler.</p>
+<h3>Behøver jeg Win32 Content Prep Tool?</h3>
+<p>Ikke når du bruger InstallScout. Intune-pakke skriver .intunewin. Se siden om at bygge .intunewin uden Content Prep.</p>
+<h3>Hvad hvis EXE&#x27;en kun er en wrapper?</h3>
+<p>InstallScout pakker almindelige SFX- og self-extractor-wrappere ud lokalt og bruger det indre setups silent-kommando, når den ydre fil ikke har en pålidelig linje.</p>
+    </article>
+    <footer>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.1/InstallScout-1.10.1.zip">Hent 1.10.1 (.zip)</a> · <a href="../">InstallScout</a></p>
+    </footer>
+  </div>
+</body>
+</html>

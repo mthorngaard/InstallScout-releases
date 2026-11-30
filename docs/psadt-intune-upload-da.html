@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSADT Intune-upload: pak og publicér en Win32-app — InstallScout</title>
+  <meta name="description" content="Byg en PSAppDeployToolkit (PSADT)-pakke som .intunewin, og upload Win32-appen til Microsoft Intune med install, uninstall, detection og logo.">
+  <link rel="canonical" href="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload-da.html">
+  <link rel="alternate" hreflang="en" href="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload.html">
+  <link rel="alternate" hreflang="da" href="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload-da.html">
+  <link rel="alternate" hreflang="x-default" href="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload.html">
+  <meta property="og:title" content="PSADT Intune-upload: pak og publicér en Win32-app — InstallScout">
+  <meta property="og:description" content="Byg en PSAppDeployToolkit (PSADT)-pakke som .intunewin, og upload Win32-appen til Microsoft Intune med install, uninstall, detection og logo.">
+  <meta property="og:url" content="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload-da.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" href="../assets/installscout.png">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "PSADT Intune-upload: pak og publicér en Win32-app — InstallScout",
+  "description": "Byg en PSAppDeployToolkit (PSADT)-pakke som .intunewin, og upload Win32-appen til Microsoft Intune med install, uninstall, detection og logo.",
+  "inLanguage": "da",
+  "mainEntityOfPage": "https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload-da.html",
+  "isPartOf": {
+    "@type": "SoftwareApplication",
+    "@id": "https://mthorngaard.github.io/InstallScout-releases/#app",
+    "name": "InstallScout",
+    "url": "https://mthorngaard.github.io/InstallScout-releases/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Bruger InstallScout PSADT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Intune-pakker bygges med PSAppDeployToolkit 4.1.8. Toolkit'et er under GNU LGPL v3.0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kan jeg redigere PSADT-pakken før upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Expert mode lader dig redigere PSADT-pakken og detection-scriptet i hånden, pakke om og uploade den redigerede pakke."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Skal jeg selv uploade .intunewin i portalen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Det kan du. Eller klik Upload til Intune, så opretter InstallScout Win32-appen via Graph med felterne udfyldt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvad er forskellen på Intune-pakke og Upload til Intune?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Intune-pakke skriver kun filer på disken. Upload til Intune sender den pakke og opretter Win32-appen i tenant'en."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../assets/installscout.png" width="40" height="40" alt="">InstallScout</a>
+      <nav aria-label="Dokumentation"><a href="find-silent-switche.html">Find switche</a><a href="quickstart.html">Hurtig start</a><a href="vejledning.html">Vejledning</a><a href="reference.html">Reference</a><a href="silent-switche-pr-installer.html">Pr. installer</a><a href="psadt-intune-upload.html" hreflang="en">English</a></nav>
+    </header>
+    <article>
+<h1>PSADT Intune-upload</h1>
+<p>PSAppDeployToolkit (PSADT) er wrapperen, mange Intune-admins bruger omkring en silent installer. InstallScout indlejrer PSADT 4.1.8, udfylder install- og uninstall-linjer fra silent-kommandoen, tilføjer et detection-script, bygger <code>.intunewin</code> og kan uploade Win32-appen.</p>
+<p>Version <strong>1.10.1</strong>.</p>
+<h2>Upload-stien</h2>
+<p>Analysér → Intune-pakke (lokal <code>.intunewin</code> + PSADT-kilde) → Upload til Intune (Microsoft Graph). Programmet uploader den pakke, du allerede har gemt. Det pakker ikke om under upload.</p>
+<h2>Trin i vinduet</h2>
+<ol><li><strong>Analysér</strong> — navngiver motoren og skriver silent-kommandoen. Installeren bliver ikke kørt.</li><li><strong>Intune-pakke</strong> — skriver PSADT med <code>Invoke-AppDeployToolkit.exe</code>, kopierer installeren til <code>Files\</code> og bygger <code>.intunewin</code>.</li><li><strong>Upload til Intune</strong> — opretter Win32-appen med System- eller User-kontekst, detection, logo og valgfri supersedence.</li></ol>
+<h2>Hvad lander i Intune</h2>
+<ul><li>Install og uninstall som <code>Invoke-AppDeployToolkit.exe … Silent</code></li><li>Brugerdefineret detection-script (<code>Detection.ps1</code>, 64-bit PowerShell)</li><li>Installationskontekst (System eller User — forudfyldt fra motoren)</li><li>App-logo til Company Portal</li><li>Minimum OS Windows 10 22H2, 60 minutter, genstart Ingen specifik handling</li></ul>
+<h2>Fra en prompt</h2>
+<p>Pak og publicér i ét hug:</p>
+<pre><code class="language-text">.\InstallScoutPortable.exe --cli &quot;C:\installers\setup.exe&quot; --intune &quot;C:\out&quot; --publish-intune</code></pre>
+<p>Login åbner i Microsoft Edge. At finde switche og bygge den lokale pakke kræver ikke Azure. Upload gør.</p>
+<h2>Relaterede sider</h2>
+<p><a href="intunewin-uden-content-prep-tool.html">Byg .intunewin uden Content Prep</a> · <a href="upload-exe-til-intune.html">Upload en EXE til Intune</a> · <a href="vejledning.html">Vejledning</a> · <a href="find-silent-switche.html">Find silent-switche</a></p>
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Bruger InstallScout PSADT?</h3>
+<p>Ja. Intune-pakker bygges med PSAppDeployToolkit 4.1.8. Toolkit&#x27;et er under GNU LGPL v3.0.</p>
+<h3>Kan jeg redigere PSADT-pakken før upload?</h3>
+<p>Ja. Expert mode lader dig redigere PSADT-pakken og detection-scriptet i hånden, pakke om og uploade den redigerede pakke.</p>
+<h3>Skal jeg selv uploade .intunewin i portalen?</h3>
+<p>Det kan du. Eller klik Upload til Intune, så opretter InstallScout Win32-appen via Graph med felterne udfyldt.</p>
+<h3>Hvad er forskellen på Intune-pakke og Upload til Intune?</h3>
+<p>Intune-pakke skriver kun filer på disken. Upload til Intune sender den pakke og opretter Win32-appen i tenant&#x27;en.</p>
+    </article>
+    <footer>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.1/InstallScout-1.10.1.zip">Hent 1.10.1 (.zip)</a> · <a href="../">InstallScout</a></p>
+    </footer>
+  </div>
+</body>
+</html>

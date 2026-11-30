@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload an EXE to Intune as a Win32 app — InstallScout</title>
+  <meta name="description" content="Turn a Windows EXE installer into an Intune Win32 app: find the silent install switch, build .intunewin with PSADT, and upload with detection and a logo.">
+  <link rel="canonical" href="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-to-intune.html">
+  <link rel="alternate" hreflang="en" href="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-to-intune.html">
+  <link rel="alternate" hreflang="da" href="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-til-intune.html">
+  <link rel="alternate" hreflang="x-default" href="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-to-intune.html">
+  <meta property="og:title" content="Upload an EXE to Intune as a Win32 app — InstallScout">
+  <meta property="og:description" content="Turn a Windows EXE installer into an Intune Win32 app: find the silent install switch, build .intunewin with PSADT, and upload with detection and a logo.">
+  <meta property="og:url" content="https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-to-intune.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="da_DK">
+  <link rel="icon" href="../assets/installscout.png">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Upload an EXE to Intune as a Win32 app — InstallScout",
+  "description": "Turn a Windows EXE installer into an Intune Win32 app: find the silent install switch, build .intunewin with PSADT, and upload with detection and a logo.",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://mthorngaard.github.io/InstallScout-releases/docs/upload-exe-to-intune.html",
+  "isPartOf": {
+    "@type": "SoftwareApplication",
+    "@id": "https://mthorngaard.github.io/InstallScout-releases/#app",
+    "name": "InstallScout",
+    "url": "https://mthorngaard.github.io/InstallScout-releases/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I upload an EXE to Intune?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Analyze the EXE, build an Intune package (.intunewin), then Upload to Intune. InstallScout fills install, uninstall, detection, and a logo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Intune install an EXE without silent switches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Win32 apps must install without user interaction. Find the engine's silent switch first, or the install stays at a dialog and fails."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need the Win32 Content Prep Tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not when you use InstallScout. Intune package writes the .intunewin. See the page on building .intunewin without Content Prep."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the EXE is only a wrapper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "InstallScout unpacks common SFX and self-extractor wrappers locally and uses the inner setup's silent command when the outer file has no reliable line."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../assets/installscout.png" width="40" height="40" alt="">InstallScout</a>
+      <nav aria-label="Documentation"><a href="find-silent-switches.html">Find switches</a><a href="quickstart-en.html">Quick start</a><a href="guide.html">Guide</a><a href="reference-en.html">Reference</a><a href="silent-install-switches-by-installer.html">By installer</a><a href="upload-exe-til-intune.html" hreflang="da">Dansk</a></nav>
+    </header>
+    <article>
+<h1>Upload an EXE to Intune as a Win32 app</h1>
+<p>Intune does not take a raw EXE as a Win32 app. The file must install silently, sit inside an <code>.intunewin</code> package, and have install, uninstall, and detection. InstallScout does that path from the EXE you drop on it.</p>
+<p>Version <strong>1.10.1</strong>.</p>
+<h2>Why an EXE is not enough</h2>
+<p>Microsoft Intune requires a non-interactive install. An EXE from a vendor often opens a wizard. The silent arguments depend on the engine (Inno, NSIS, InstallShield, WiX Burn, and others). After that you still need packaging and a detection rule. Content Prep alone does not choose the switch.</p>
+<h2>From EXE to Win32 app</h2>
+<ol><li>Drop the EXE on InstallScout and click <strong>Analyze</strong>. The engine and silent command appear. The installer is not run.</li><li>Optional: click <strong>Try in Sandbox</strong> to run that command and the detection script in Windows Sandbox without installing on this PC.</li><li>Click <strong>Intune package</strong> for a local <code>.intunewin</code>, then <strong>Upload to Intune</strong> for the Win32 app.</li></ol>
+<h2>Silent switches by engine</h2>
+<p>Common engines and their silent form:</p>
+<div class="table-wrap"><table><thead><tr><th>Engine</th><th>Silent install</th></tr></thead><tbody><tr><td>Inno Setup</td><td><code>&quot;{file}&quot; /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-</code></td></tr><tr><td>NSIS</td><td><code>&quot;{file}&quot; /S</code> (capital S)</td></tr><tr><td>InstallShield</td><td><code>&quot;{file}&quot; /s /v&quot;/qn&quot;</code></td></tr><tr><td>WiX Burn</td><td><code>&quot;{file}&quot; /quiet</code></td></tr><tr><td>Advanced Installer</td><td><code>&quot;{file}&quot; /exenoui /qn</code></td></tr><tr><td>MSI</td><td><code>msiexec /i &quot;{file}&quot; /qn</code></td></tr></tbody></table></div>
+<p>Full detail per engine: <a href="silent-install-switches-by-installer.html">silent switches by installer type</a>.</p>
+<h2>From a prompt</h2>
+<p>Analyze, package, and publish:</p>
+<pre><code class="language-text">.\InstallScoutPortable.exe --cli &quot;C:\installers\setup.exe&quot; --intune &quot;C:\out&quot; --publish-intune</code></pre>
+<p>A confident local engine command is kept when WinGet or Chocolatey disagree. The installer file is not uploaded to those catalogs.</p>
+<h2>Related pages</h2>
+<p><a href="find-silent-switches.html">Find silent install switches</a> · <a href="intunewin-without-content-prep-tool.html">.intunewin without Content Prep</a> · <a href="psadt-intune-upload.html">PSADT Intune upload</a> · <a href="quickstart-en.html">Quick start</a></p>
+<h2>Frequently asked questions</h2>
+<h3>How do I upload an EXE to Intune?</h3>
+<p>Analyze the EXE, build an Intune package (.intunewin), then Upload to Intune. InstallScout fills install, uninstall, detection, and a logo.</p>
+<h3>Can Intune install an EXE without silent switches?</h3>
+<p>No. Win32 apps must install without user interaction. Find the engine&#x27;s silent switch first, or the install stays at a dialog and fails.</p>
+<h3>Do I need the Win32 Content Prep Tool?</h3>
+<p>Not when you use InstallScout. Intune package writes the .intunewin. See the page on building .intunewin without Content Prep.</p>
+<h3>What if the EXE is only a wrapper?</h3>
+<p>InstallScout unpacks common SFX and self-extractor wrappers locally and uses the inner setup&#x27;s silent command when the outer file has no reliable line.</p>
+    </article>
+    <footer>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.1/InstallScout-1.10.1.zip">Download 1.10.1 (.zip)</a> · <a href="../">InstallScout</a></p>
+    </footer>
+  </div>
+</body>
+</html>

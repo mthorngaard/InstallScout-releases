@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Byg en .intunewin uden Win32 Content Prep Tool — InstallScout</title>
+  <meta name="description" content="Opret en Microsoft Intune .intunewin-pakke uden at køre IntuneWinAppUtil.exe. InstallScout bygger en PSADT .intunewin med install, uninstall og detection og kan uploade Win32-appen.">
+  <link rel="canonical" href="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-uden-content-prep-tool.html">
+  <link rel="alternate" hreflang="en" href="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-without-content-prep-tool.html">
+  <link rel="alternate" hreflang="da" href="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-uden-content-prep-tool.html">
+  <link rel="alternate" hreflang="x-default" href="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-without-content-prep-tool.html">
+  <meta property="og:title" content="Byg en .intunewin uden Win32 Content Prep Tool — InstallScout">
+  <meta property="og:description" content="Opret en Microsoft Intune .intunewin-pakke uden at køre IntuneWinAppUtil.exe. InstallScout bygger en PSADT .intunewin med install, uninstall og detection og kan uploade Win32-appen.">
+  <meta property="og:url" content="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-uden-content-prep-tool.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" href="../assets/installscout.png">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Byg en .intunewin uden Win32 Content Prep Tool — InstallScout",
+  "description": "Opret en Microsoft Intune .intunewin-pakke uden at køre IntuneWinAppUtil.exe. InstallScout bygger en PSADT .intunewin med install, uninstall og detection og kan uploade Win32-appen.",
+  "inLanguage": "da",
+  "mainEntityOfPage": "https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-uden-content-prep-tool.html",
+  "isPartOf": {
+    "@type": "SoftwareApplication",
+    "@id": "https://mthorngaard.github.io/InstallScout-releases/#app",
+    "name": "InstallScout",
+    "url": "https://mthorngaard.github.io/InstallScout-releases/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Kan jeg lave en .intunewin uden IntuneWinAppUtil.exe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. InstallScout skriver en lokal .intunewin, når du klikker Intune-pakke. Content Prep Tool er ikke nødvendig."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Erstatter InstallScout Win32 Content Prep Tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Til at pakke én installer som en PSADT .intunewin og uploade Win32-appen: ja. Content Prep er stadig Microsofts værktøj, når du kun skal pakke en mappe, du selv har bygget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvad ligger der ellers i pakkemappen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Filen .intunewin, PSADT-kilden med Invoke-AppDeployToolkit.exe, Intune.txt med portal-felter og Detection.ps1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Skal jeg stadig bruge silent install-switche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Intune-installationer skal køre uden dialoger. InstallScout skriver silent-kommandoen ud fra installermotoren, før pakken bygges."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../assets/installscout.png" width="40" height="40" alt="">InstallScout</a>
+      <nav aria-label="Dokumentation"><a href="find-silent-switche.html">Find switche</a><a href="quickstart.html">Hurtig start</a><a href="vejledning.html">Vejledning</a><a href="reference.html">Reference</a><a href="silent-switche-pr-installer.html">Pr. installer</a><a href="intunewin-without-content-prep-tool.html" hreflang="en">English</a></nav>
+    </header>
+    <article>
+<h1>Byg en .intunewin uden Win32 Content Prep Tool</h1>
+<p>Microsoft Win32 Content Prep Tool (<code>IntuneWinAppUtil.exe</code>) gør en mappe til en <code>.intunewin</code>-fil. Den finder ikke silent-switchen, skriver ikke detection og uploader ikke appen. InstallScout bygger det samme <code>.intunewin</code>-format ud fra installeren, pakker PSAppDeployToolkit (PSADT) ind og kan uploade Win32-appen.</p>
+<p>Version <strong>1.10.1</strong>.</p>
+<h2>Hvad Content Prep gør og ikke gør</h2>
+<p>Content Prep pakker de filer, du allerede har klar. Du vælger stadig silent install-linjen, afinstallationslinjen, detection, installationskontekst, og du opretter stadig Win32-appen i Intune-portalen. InstallScout skriver de felter ud fra filanalysen og uploader via Microsoft Graph.</p>
+<h2>Sådan får du en .intunewin med InstallScout</h2>
+<ol><li>Træk EXE, MSI, COM eller MSIX ind i InstallScout, og klik <strong>Analysér</strong>. Silent-kommandoen kommer frem. Installeren bliver ikke kørt.</li><li>Klik <strong>Intune-pakke</strong>, og vælg en mappe. Det skriver en lokal <code>.intunewin</code>, PSADT-kilden, <code>Intune.txt</code> og <code>Detection.ps1</code>.</li><li>Valgfrit: klik <strong>Upload til Intune</strong> for at oprette Win32-appen med install, uninstall, detection og et logo.</li></ol>
+<h2>Samme .intunewin-format</h2>
+<p>Filen er den krypterede Win32-payload, Intune forventer. Du kan uploade den selv i Intune-administrationscenteret, eller lade InstallScout uploade den. Du behøver ikke <code>IntuneWinAppUtil.exe</code> på maskinen.</p>
+<h2>Fra en prompt</h2>
+<p>Samme pakning uden vinduet:</p>
+<pre><code class="language-text">.\InstallScoutPortable.exe --cli &quot;C:\installers\setup.exe&quot; --intune &quot;C:\out&quot;</code></pre>
+<p>Tilføj <code>--publish-intune</code> for at oprette Win32-appen, når pakken er skrevet. Det kræver en konto, der kan oprette Win32-apps, og engangs-admin-samtykke til <code>DeviceManagementApps.ReadWrite.All</code>.</p>
+<h2>Relaterede sider</h2>
+<p><a href="find-silent-switche.html">Find silent-switche og upload til Intune</a> · <a href="psadt-intune-upload-da.html">PSADT Intune-upload</a> · <a href="upload-exe-til-intune.html">Upload en EXE til Intune</a> · <a href="silent-switche-pr-installer.html">Silent-switche pr. installer</a></p>
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Kan jeg lave en .intunewin uden IntuneWinAppUtil.exe?</h3>
+<p>Ja. InstallScout skriver en lokal .intunewin, når du klikker Intune-pakke. Content Prep Tool er ikke nødvendig.</p>
+<h3>Erstatter InstallScout Win32 Content Prep Tool?</h3>
+<p>Til at pakke én installer som en PSADT .intunewin og uploade Win32-appen: ja. Content Prep er stadig Microsofts værktøj, når du kun skal pakke en mappe, du selv har bygget.</p>
+<h3>Hvad ligger der ellers i pakkemappen?</h3>
+<p>Filen .intunewin, PSADT-kilden med Invoke-AppDeployToolkit.exe, Intune.txt med portal-felter og Detection.ps1.</p>
+<h3>Skal jeg stadig bruge silent install-switche?</h3>
+<p>Ja. Intune-installationer skal køre uden dialoger. InstallScout skriver silent-kommandoen ud fra installermotoren, før pakken bygges.</p>
+    </article>
+    <footer>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.1/InstallScout-1.10.1.zip">Hent 1.10.1 (.zip)</a> · <a href="../">InstallScout</a></p>
+    </footer>
+  </div>
+</body>
+</html>

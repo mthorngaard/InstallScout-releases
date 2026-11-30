@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSADT Intune upload: package and publish a Win32 app — InstallScout</title>
+  <meta name="description" content="Build a PSAppDeployToolkit (PSADT) package as .intunewin and upload the Win32 app to Microsoft Intune with install, uninstall, detection, and a logo.">
+  <link rel="canonical" href="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload.html">
+  <link rel="alternate" hreflang="en" href="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload.html">
+  <link rel="alternate" hreflang="da" href="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload-da.html">
+  <link rel="alternate" hreflang="x-default" href="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload.html">
+  <meta property="og:title" content="PSADT Intune upload: package and publish a Win32 app — InstallScout">
+  <meta property="og:description" content="Build a PSAppDeployToolkit (PSADT) package as .intunewin and upload the Win32 app to Microsoft Intune with install, uninstall, detection, and a logo.">
+  <meta property="og:url" content="https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="da_DK">
+  <link rel="icon" href="../assets/installscout.png">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "PSADT Intune upload: package and publish a Win32 app — InstallScout",
+  "description": "Build a PSAppDeployToolkit (PSADT) package as .intunewin and upload the Win32 app to Microsoft Intune with install, uninstall, detection, and a logo.",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://mthorngaard.github.io/InstallScout-releases/docs/psadt-intune-upload.html",
+  "isPartOf": {
+    "@type": "SoftwareApplication",
+    "@id": "https://mthorngaard.github.io/InstallScout-releases/#app",
+    "name": "InstallScout",
+    "url": "https://mthorngaard.github.io/InstallScout-releases/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does InstallScout use PSADT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Intune packages are built with PSAppDeployToolkit 4.1.8. The toolkit is under the GNU LGPL v3.0."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit the PSADT package before upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Expert mode lets you edit the PSADT package and the detection script by hand, repack, and upload the edited package."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I upload the .intunewin in the portal myself?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can. Or click Upload to Intune, and InstallScout creates the Win32 app through Graph with the fields already filled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Intune package and Upload to Intune?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Intune package only writes files on disk. Upload to Intune sends that package and creates the Win32 app in the tenant."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../assets/installscout.png" width="40" height="40" alt="">InstallScout</a>
+      <nav aria-label="Documentation"><a href="find-silent-switches.html">Find switches</a><a href="quickstart-en.html">Quick start</a><a href="guide.html">Guide</a><a href="reference-en.html">Reference</a><a href="silent-install-switches-by-installer.html">By installer</a><a href="psadt-intune-upload-da.html" hreflang="da">Dansk</a></nav>
+    </header>
+    <article>
+<h1>PSADT Intune upload</h1>
+<p>PSAppDeployToolkit (PSADT) is the wrapper many Intune admins use around a silent installer. InstallScout embeds PSADT 4.1.8, fills the install and uninstall lines from the silent command, adds a detection script, builds <code>.intunewin</code>, and can upload the Win32 app.</p>
+<p>Version <strong>1.10.1</strong>.</p>
+<h2>The upload path</h2>
+<p>Analyze → Intune package (local <code>.intunewin</code> + PSADT source) → Upload to Intune (Microsoft Graph). The program uploads the package you already saved. It does not repackage on upload.</p>
+<h2>Steps in the window</h2>
+<ol><li><strong>Analyze</strong> — names the engine and writes the silent command. The installer is not run.</li><li><strong>Intune package</strong> — writes PSADT with <code>Invoke-AppDeployToolkit.exe</code>, copies the installer into <code>Files\</code>, and builds <code>.intunewin</code>.</li><li><strong>Upload to Intune</strong> — creates the Win32 app with System or User context, detection, a logo, and optional supersedence.</li></ol>
+<h2>What lands in Intune</h2>
+<ul><li>Install and uninstall as <code>Invoke-AppDeployToolkit.exe … Silent</code></li><li>Custom detection script (<code>Detection.ps1</code>, 64-bit PowerShell)</li><li>Install context (System or User — prefilled from the engine)</li><li>App logo for Company Portal</li><li>Minimum OS Windows 10 22H2, 60 minutes, restart No specific action</li></ul>
+<h2>From a prompt</h2>
+<p>Package and publish in one go:</p>
+<pre><code class="language-text">.\InstallScoutPortable.exe --cli &quot;C:\installers\setup.exe&quot; --intune &quot;C:\out&quot; --publish-intune</code></pre>
+<p>Sign-in opens in Microsoft Edge. Finding switches and building the local package does not need Azure. Upload does.</p>
+<h2>Related pages</h2>
+<p><a href="intunewin-without-content-prep-tool.html">Build .intunewin without Content Prep</a> · <a href="upload-exe-to-intune.html">Upload an EXE to Intune</a> · <a href="guide.html">Guide</a> · <a href="find-silent-switches.html">Find silent switches</a></p>
+<h2>Frequently asked questions</h2>
+<h3>Does InstallScout use PSADT?</h3>
+<p>Yes. Intune packages are built with PSAppDeployToolkit 4.1.8. The toolkit is under the GNU LGPL v3.0.</p>
+<h3>Can I edit the PSADT package before upload?</h3>
+<p>Yes. Expert mode lets you edit the PSADT package and the detection script by hand, repack, and upload the edited package.</p>
+<h3>Do I upload the .intunewin in the portal myself?</h3>
+<p>You can. Or click Upload to Intune, and InstallScout creates the Win32 app through Graph with the fields already filled.</p>
+<h3>What is the difference between Intune package and Upload to Intune?</h3>
+<p>Intune package only writes files on disk. Upload to Intune sends that package and creates the Win32 app in the tenant.</p>
+    </article>
+    <footer>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.1/InstallScout-1.10.1.zip">Download 1.10.1 (.zip)</a> · <a href="../">InstallScout</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -43,6 +43,8 @@ Filen bliver på maskinen. Efter det lokale resultat bliver WinGet og Chocolatey
 
 Det kræver ikke et Azure-login at finde switchene. Upload gør. Trinene i vinduet står i [vejledningen](vejledning.md).
 
+Relateret: [Upload en EXE til Intune](upload-exe-til-intune.html) · [Byg .intunewin uden Content Prep](intunewin-uden-content-prep-tool.html) · [PSADT Intune-upload](psadt-intune-upload-da.html) · [Silent-switche pr. installer](silent-switche-pr-installer.html).
+
 - **NSIS.** `/S` skal være stort. `/D=` skal stå sidst og uden anførselstegn.
 - **Inno Setup.** `/S` er ikke silent-switchen. Brug `/VERYSILENT`. `/NORESTART` hører til Inno og bliver stående.
 - **InstallShield.** `/qn` sendes videre med `/v"/qn"`. Et ældre InstallScript-setup kan kræve en optaget `setup.iss` (`/r`, derefter `/s /f1`).

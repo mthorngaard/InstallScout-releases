@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build an .intunewin without the Win32 Content Prep Tool — InstallScout</title>
+  <meta name="description" content="Create a Microsoft Intune .intunewin package without running IntuneWinAppUtil.exe. InstallScout builds a PSADT .intunewin with install, uninstall, and detection, then can upload the Win32 app.">
+  <link rel="canonical" href="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-without-content-prep-tool.html">
+  <link rel="alternate" hreflang="en" href="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-without-content-prep-tool.html">
+  <link rel="alternate" hreflang="da" href="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-uden-content-prep-tool.html">
+  <link rel="alternate" hreflang="x-default" href="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-without-content-prep-tool.html">
+  <meta property="og:title" content="Build an .intunewin without the Win32 Content Prep Tool — InstallScout">
+  <meta property="og:description" content="Create a Microsoft Intune .intunewin package without running IntuneWinAppUtil.exe. InstallScout builds a PSADT .intunewin with install, uninstall, and detection, then can upload the Win32 app.">
+  <meta property="og:url" content="https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-without-content-prep-tool.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="da_DK">
+  <link rel="icon" href="../assets/installscout.png">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Build an .intunewin without the Win32 Content Prep Tool — InstallScout",
+  "description": "Create a Microsoft Intune .intunewin package without running IntuneWinAppUtil.exe. InstallScout builds a PSADT .intunewin with install, uninstall, and detection, then can upload the Win32 app.",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://mthorngaard.github.io/InstallScout-releases/docs/intunewin-without-content-prep-tool.html",
+  "isPartOf": {
+    "@type": "SoftwareApplication",
+    "@id": "https://mthorngaard.github.io/InstallScout-releases/#app",
+    "name": "InstallScout",
+    "url": "https://mthorngaard.github.io/InstallScout-releases/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I create an .intunewin without IntuneWinAppUtil.exe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. InstallScout writes a local .intunewin when you click Intune package. The Content Prep Tool is not required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does InstallScout replace the Win32 Content Prep Tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For packaging a single installer into a PSADT .intunewin and uploading the Win32 app, yes. Content Prep is still the Microsoft tool when you only need to wrap a folder you built yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What else is in the package folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The .intunewin, the PSADT source with Invoke-AppDeployToolkit.exe, Intune.txt with portal fields, and Detection.ps1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still need silent install switches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Intune installs must run without dialogs. InstallScout writes the silent command from the installer engine before it builds the package."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../assets/installscout.png" width="40" height="40" alt="">InstallScout</a>
+      <nav aria-label="Documentation"><a href="find-silent-switches.html">Find switches</a><a href="quickstart-en.html">Quick start</a><a href="guide.html">Guide</a><a href="reference-en.html">Reference</a><a href="silent-install-switches-by-installer.html">By installer</a><a href="intunewin-uden-content-prep-tool.html" hreflang="da">Dansk</a></nav>
+    </header>
+    <article>
+<h1>Build an .intunewin without the Win32 Content Prep Tool</h1>
+<p>The Microsoft Win32 Content Prep Tool (<code>IntuneWinAppUtil.exe</code>) turns a folder into an <code>.intunewin</code> file. It does not find the silent switch, write detection, or upload the app. InstallScout builds the same <code>.intunewin</code> format from the installer you drop on it, wraps PSAppDeployToolkit (PSADT), and can upload the Win32 app.</p>
+<p>Version <strong>1.10.1</strong>.</p>
+<h2>What Content Prep does and does not do</h2>
+<p>Content Prep packages the files you already prepared. You still choose the silent install line, the uninstall line, detection, install context, and you still create the Win32 app in the Intune portal. InstallScout writes those fields from the file analysis and uploads through Microsoft Graph.</p>
+<h2>How to get an .intunewin with InstallScout</h2>
+<ol><li>Drop the EXE, MSI, COM, or MSIX on InstallScout and click <strong>Analyze</strong>. The silent command appears. The installer is not run.</li><li>Click <strong>Intune package</strong> and choose a folder. That writes a local <code>.intunewin</code>, the PSADT source, <code>Intune.txt</code>, and <code>Detection.ps1</code>.</li><li>Optional: click <strong>Upload to Intune</strong> to create the Win32 app with install, uninstall, detection, and a logo.</li></ol>
+<h2>Same .intunewin format</h2>
+<p>The file is the encrypted Win32 payload Intune expects. You can upload it in the Intune admin center yourself, or let InstallScout upload it. You do not need <code>IntuneWinAppUtil.exe</code> on the machine.</p>
+<h2>From a prompt</h2>
+<p>The same packaging without the window:</p>
+<pre><code class="language-text">.\InstallScoutPortable.exe --cli &quot;C:\installers\setup.exe&quot; --intune &quot;C:\out&quot;</code></pre>
+<p>Add <code>--publish-intune</code> to create the Win32 app after the package is written. That needs an account that can create Win32 apps and one-time admin consent for <code>DeviceManagementApps.ReadWrite.All</code>.</p>
+<h2>Related pages</h2>
+<p><a href="find-silent-switches.html">Find silent install switches and upload to Intune</a> · <a href="psadt-intune-upload.html">PSADT Intune upload</a> · <a href="upload-exe-to-intune.html">Upload an EXE to Intune</a> · <a href="silent-install-switches-by-installer.html">Silent switches by installer type</a></p>
+<h2>Frequently asked questions</h2>
+<h3>Can I create an .intunewin without IntuneWinAppUtil.exe?</h3>
+<p>Yes. InstallScout writes a local .intunewin when you click Intune package. The Content Prep Tool is not required.</p>
+<h3>Does InstallScout replace the Win32 Content Prep Tool?</h3>
+<p>For packaging a single installer into a PSADT .intunewin and uploading the Win32 app, yes. Content Prep is still the Microsoft tool when you only need to wrap a folder you built yourself.</p>
+<h3>What else is in the package folder?</h3>
+<p>The .intunewin, the PSADT source with Invoke-AppDeployToolkit.exe, Intune.txt with portal fields, and Detection.ps1.</p>
+<h3>Do I still need silent install switches?</h3>
+<p>Yes. Intune installs must run without dialogs. InstallScout writes the silent command from the installer engine before it builds the package.</p>
+    </article>
+    <footer>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.1/InstallScout-1.10.1.zip">Download 1.10.1 (.zip)</a> · <a href="../">InstallScout</a></p>
+    </footer>
+  </div>
+</body>
+</html>

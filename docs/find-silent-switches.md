@@ -43,6 +43,8 @@ The file stays on the machine. After the local result, WinGet and Chocolatey are
 
 Finding the switches does not need an Azure sign-in. Upload does. The steps in the window are in the [guide](guide.md).
 
+Related: [Upload an EXE to Intune](upload-exe-to-intune.html) · [Build .intunewin without Content Prep](intunewin-without-content-prep-tool.html) · [PSADT Intune upload](psadt-intune-upload.html) · [Silent switches by installer type](silent-install-switches-by-installer.html).
+
 - **NSIS.** `/S` must be capital. `/D=` must be last and unquoted.
 - **Inno Setup.** `/S` is not the silent switch. Use `/VERYSILENT`. `/NORESTART` belongs to Inno and stays.
 - **InstallShield.** `/qn` is passed through `/v"/qn"`. An older InstallScript setup may need a recorded `setup.iss` (`/r`, then `/s /f1`).
