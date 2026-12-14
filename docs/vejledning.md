@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.2**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.2). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.2).
+Version **1.10.2**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.2-gui). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.2-gui).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -19,20 +19,20 @@ Version **1.10.2**. Quick start: [quickstart.md](quickstart.md). [Find silent-sw
 
 ## 1. Start og vindue
 
-Dobbeltklik `InstallScoutPortable.exe` eller kør `Start.bat`. Programmet kræver ikke installation. **Om…** ved siden af sprogfeltet viser version, udvikler og links til GitHub. Der står også, at der ved start sendes et anonymt kald til Aptabase i EU (`eu.aptabase.com`) med version og sprog. Når vinduet åbner, sendes et kald mere, som kun siger, om det er det klassiske eller det nye layout. Filnavne og stier sendes ikke. `INSTALLSCOUT_USAGE=0` slår kaldet fra.
+Dobbeltklik `InstallScoutPortable.exe` eller kør `Start.bat`. Programmet kræver ikke installation. Vinduet, der åbner, er det nye layout, og det er **kun på engelsk**. Tandhjulet **⚙** har **Switch to the classic layout (Danish and English)**. **Om…** ligger i samme menu. Der står version, udvikler og links til GitHub, og at der ved start sendes et anonymt kald til Aptabase i EU (`eu.aptabase.com`) med version og sprog. Når vinduet åbner, sendes et kald mere, som kun siger, om det er det klassiske eller det nye layout. Filnavne og stier sendes ikke. `INSTALLSCOUT_USAGE=0` slår kaldet fra.
 
 Downloadet er **ikke codesigned**. Windows eller virksomhedens sikkerhed kan advare eller blokere det. Vælg Behold / Kør alligevel, bed IT om at tillade filen, eller prøv den i en VM eller Windows Sandbox uden de politikker.
 
-![Tomt InstallScout-vindue. Trin 1 Filer, 2 Tjek og 3 Pakke er grupperet, Ryd sidder til venstre for Mere, og Prøv i Sandbox ligger under silent-kommandoen](images/01-start.png)
+![Tomt InstallScout-vindue. Drop an installer here, med Add files og Add folder, og trinnene Files, Analyze og Package](images/01-start.png)
 
-Træk en installer ind på vinduet, eller brug **Tilføj filer** / **Tilføj mappe**. Den tomme start viser **Træk en installer hertil** i fillisten og en kort introduktion under fanen Kommandoer. **Prøv i Sandbox** ligger under silent-kommandoen, når Windows Sandbox er installeret. EXE, MSI, COM og en hel mappe kan slippes.
+Træk en installer ind på vinduet, eller brug **Add files** / **Add folder**. Den tomme start viser **Drop an installer here**, de to tilføj-knapper og forløbet **1 Analyze → 2 Test in Sandbox (optional) → 3 Package and upload to Intune**. EXE, MSI, MSIX og en hel mappe kan slippes.
 
-Trinnene ligger i tre grupper: **1 Filer**, **2 Tjek** og **3 Pakke**. De står på én række, når vinduet er bredt nok, og Pakke rykkes ned, når det er smalt. Kun næste skridt er fremhævet: **Tilføj filer**, når listen er tom, **Analysér**, når en fil ikke er analyseret, **Intune-pakke**, når den valgte fil ikke har en aktuel pakke, og **Upload til Intune**, når pakken findes. **Ryd** sidder til venstre for **Mere**. Sproget skiftes øverst til højre. Standard er English.
+Øverst: **1 Files**, **2 Analyze** og **3 Package**. Det aktuelle trin er fremhævet. **Intune package…** og **Upload to Intune…** står til højre. **Clear** og tandhjulet **⚙** sidder i headeren. **Try in Sandbox** ligger under silent-kommandoen, når en fil er valgt, og kører kun, når Windows Sandbox er installeret.
 
-**Venstre:** fil, motor, sikkerhed og status. Sikkerhed er grøn fra 75 %, gul fra 40 % og rød under det. Den valgte række beholder farven på en mørkere blå baggrund. Status er **Analyseret**, **Pakket** eller **Byg igen**.  
-**Højre:** silent-kommandoen ombrydes over tre linjer. Enter gemmer den. Over fanerne: motor, sikkerhed, System eller Bruger, og online-resultatet. Derefter **Ekstra switche** og fanerne Kommandoer, Online, Intune, Detection, PSADT, Fundne switche, Bevis og MSI/Version.
+**Venstre:** fil, motor, sikkerhed og status. Sikkerhed er grøn fra 75 %, gul fra 40 % og rød under det. Status er **Analyzed**, **Packaged** eller **Rebuild**.  
+**Højre:** filnavn, et online-mærke og **System context** eller **User context**. Derefter motor, en sikkerhedsbjælke og fanerne **Command**, **Package**, **Online** og **Details**. Fanen Command har silent-kommandoen, **Copy**, **Try in Sandbox**, **Save command**, foreslåede switche, extra switche og Intune at a glance.
 
-Under knapperne ligger **status og progress** på en egen linje, så de er synlige også når vinduet ikke er maksimeret.
+**Status** ligger i bjælken forneden, med **Ctrl+O open files** til højre.
 
 | Knap | Funktion |
 |---|---|
@@ -292,7 +292,7 @@ Stien til installeren under `%LOCALAPPDATA%\Temp` tæller **ikke** som user-cont
 
 De fleste virksomheds-Win32-pakker skal køre som system: MSI med `ALLUSERS=1`, InstallShield, Advanced Installer, Inno/NSIS uden per-user-flag.
 
-![Java/InstallShield på Intune-fanen med Install context System](images/04-intune-system-context.png)
+![Java/InstallShield på fanen Package. Install context er system](images/04-intune-system-context.png)
 
 ```text
 Install context
@@ -310,7 +310,7 @@ Samme standardfelter bruges ved upload til Intune.
 
 Squirrel (Slack, flere Electron-apps), `InstallAllUsers=0` / `ALLUSERS=0`, eller installation der eksplicit peger på AppData.
 
-![Slack/Squirrel på Intune-fanen med Install context User](images/05-intune-user-context.png)
+![Slack/Squirrel på fanen Package. Install context er user](images/05-intune-user-context.png)
 
 ```text
 Install context
@@ -455,9 +455,9 @@ Vinduet findes i to layouts. Det **nye layout** åbner som standard. Det er kun 
 
 > **Beta.** Matchning, download, pakning og upload er afprøvet, men funktionen er ny. Kontrollér de første pakker selv, tildel dem en pilotgruppe, før de rulles bredt ud, og bekræft gæt med **Sæt pakke-ID…**. Den automatiske supersedence-kæde er dækket af tests, men er endnu ikke kørt mod en rigtig tenant.
 
-Programmer som Git, 7-Zip, Notepad++ og Firefox kræver en ny Win32-app, hver gang leverandøren udgiver en version. **Mere › Opdateringstjek (beta)…** i hovedvinduet finder dem, der er bagud, og bygger opdateringen.
+Programmer som Git, 7-Zip, Notepad++ og Firefox kræver en ny Win32-app, hver gang leverandøren udgiver en version. **Update check for third-party apps (beta)…** i tandhjulet **⚙** finder dem, der er bagud, og bygger opdateringen.
 
-![Menuen Mere med Opdateringstjek (beta) som sidste punkt](images/12-opdateringstjek-menu.png)
+![Tandhjulsmenuen, med Update check for third-party apps (beta) fremhævet](images/12-opdateringstjek-menu.png)
 
 ![Opdateringer til tredjepartsprogrammer (beta): Git og Notepad++ er bagud, ClickShare er bagud, men skal hentes manuelt, 7-Zip er opdateret](images/13-opdateringstjek.png)
 

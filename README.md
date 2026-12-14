@@ -6,7 +6,7 @@ Find silent install switches for a Windows app without running the installer. In
 
 **What's new in 1.10.2.** The new layout opens by default, including when an older choice was the classic window. Switch back from the gear. A choice made there afterwards is remembered. When WinGet and Chocolatey have no usable switch, or the local guess is weak, InstallScout reads a Silent Install HQ article and can use that switch when it matches the installer family. Only the product name is sent. The file is not uploaded. Adobe Acrobat Reader is detected under the name Windows shows, with a three-part version. The bundled 7-Zip console is 26.06.
 
-![Twenty-second InstallScout walkthrough: drop an installer, try the silent command in Windows Sandbox, check WinGet, build the intunewin package, and upload the Win32 app](assets/installscout.gif?v=1.10.2)
+![Twenty-second InstallScout walkthrough: drop an installer, try the silent command in Windows Sandbox, check WinGet, build the intunewin package, and upload the Win32 app](assets/installscout.gif?v=1.10.2-gui)
 
 ## What it does
 
@@ -82,7 +82,7 @@ Upload to Intune also needs:
 **Guide:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/guide.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/vejledning.html)  
 **Technical reference:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/reference-en.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/reference.html)
 
-PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.2), [guide](docs/InstallScout-guide.pdf?v=1.10.2), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.2). Danish PDF files use the same names without `-en`.
+PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.2-gui), [guide](docs/InstallScout-guide.pdf?v=1.10.2-gui), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.2-gui). Danish PDF files use the same names without `-en`.
 
 ## Credits
 

@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.10.2**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.2). Danish: [vejledning.md](vejledning.md).
+Version **1.10.2**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.2-gui). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -19,20 +19,20 @@ Version **1.10.2**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the
 
 ## 1. Start and window
 
-Double-click `InstallScoutPortable.exe` or run `Start.bat`. No installation is required. The UI defaults to **English**; switch to Dansk in the top-right corner. **About…** next to the language field shows the version, developer, and links to GitHub. It also says that startup sends one anonymous call to Aptabase in the EU (`eu.aptabase.com`) with the version and language. When the window opens, a second call says only whether it is the classic or the new layout. File names and paths are not sent. `INSTALLSCOUT_USAGE=0` turns the call off.
+Double-click `InstallScoutPortable.exe` or run `Start.bat`. No installation is required. The window that opens is the new layout, and it is **English only**. The gear **⚙** has **Switch to the classic layout (Danish and English)**. **About…** is in that same menu. It shows the version, developer, and links to GitHub. It also says that startup sends one anonymous call to Aptabase in the EU (`eu.aptabase.com`) with the version and language. When the window opens, a second call says only whether it is the classic or the new layout. File names and paths are not sent. `INSTALLSCOUT_USAGE=0` turns the call off.
 
 The download is **not code-signed**. Windows or company security may warn or block it. Choose Keep / Run anyway, ask IT to allow the file, or try it in a VM or Windows Sandbox without those policies.
 
-![Empty InstallScout window. Steps 1 Files, 2 Check and 3 Package are grouped, Clear sits left of More, and Try in Sandbox is under the silent command](images/en/01-start.png)
+![Empty InstallScout window. Drop an installer here, with Add files and Add folder, and the steps Files, Analyze and Package](images/en/01-start.png)
 
-Drop an installer on the window, or use **Add files** / **Add folder**. The empty start shows **Drop an installer here** in the file list and a short introduction on the Commands tab. **Try in Sandbox** sits under the silent command when Windows Sandbox is installed. EXE, MSI, COM and a whole folder can be dropped.
+Drop an installer on the window, or use **Add files** / **Add folder**. The empty start shows **Drop an installer here**, the two add buttons, and the path **1 Analyze → 2 Test in Sandbox (optional) → 3 Package and upload to Intune**. EXE, MSI, MSIX and a whole folder can be dropped.
 
-The steps sit in three groups: **1 Files**, **2 Check** and **3 Package**. They share one row when the window is wide enough, and Package moves down when it is narrow. Only the next step is highlighted: **Add files** when the list is empty, **Analyze** when a file is not analyzed, **Intune package** when the selected file has no current package, and **Upload to Intune** when that package exists. **Clear** sits left of **More**. The language is changed at the top right. The default is English.
+Across the top: **1 Files**, **2 Analyze** and **3 Package**. The current step is highlighted. **Intune package…** and **Upload to Intune…** sit on the right. **Clear** and the gear **⚙** are in the header. **Try in Sandbox** sits under the silent command when a file is selected, and only does the work when Windows Sandbox is installed.
 
-**Left:** file, engine, confidence and status. Confidence is green from 75 %, amber from 40 %, and red below that. The selected row keeps that color on a darker blue background. Status is **Analyzed**, **Packaged**, or **Rebuild**.  
-**Right:** the silent command wraps over three lines. Press Enter to save it. Above the tabs: engine, confidence, System or User, and the online result. Then **Extra switches**, and the tabs Commands, Online, Intune, Detection, PSADT, Found switches, Evidence and notes, and MSI / Version.
+**Left:** file, engine, confidence and status. Confidence is green from 75 %, amber from 40 %, and red below that. Status is **Analyzed**, **Packaged**, or **Rebuild**.  
+**Right:** the file name, an online badge, and **System context** or **User context**. Then the engine, a confidence bar, and the tabs **Command**, **Package**, **Online** and **Details**. The Command tab has the silent command, **Copy**, **Try in Sandbox**, **Save command**, suggested switches, extra switches, and Intune at a glance.
 
-**Status and progress** sit on their own row under the buttons, so they stay visible when the window is not maximized.
+**Status** sits on the bottom bar, with **Ctrl+O open files** on the right.
 
 | Button | Action |
 |---|---|
@@ -292,7 +292,7 @@ An installer path under `%LOCALAPPDATA%\Temp` does **not** count as user context
 
 Most business Win32 packages should run as system: MSI with `ALLUSERS=1`, InstallShield, Advanced Installer, Inno/NSIS without a per-user flag.
 
-![Java/InstallShield on the Intune tab with Install context System](images/en/04-intune-system-context.png)
+![Java/InstallShield on the Package tab. Install context is system](images/en/04-intune-system-context.png)
 
 ```text
 Install context
@@ -310,7 +310,7 @@ The same default fields are used when uploading to Intune.
 
 Squirrel (Slack, many Electron apps), `InstallAllUsers=0` / `ALLUSERS=0`, or an install that explicitly targets AppData.
 
-![Slack/Squirrel on the Intune tab with Install context User](images/en/05-intune-user-context.png)
+![Slack/Squirrel on the Package tab. Install context is user](images/en/05-intune-user-context.png)
 
 ```text
 Install context
@@ -455,9 +455,9 @@ The window comes in two layouts. The **new layout** opens by default. It is Engl
 
 > **Beta.** Matching, download, packaging, and upload are tested, but the feature is new. Check the first packages yourself, assign them to a pilot group before a wider rollout, and confirm guessed matches with **Set package ID…**. The automatic supersedence chain is covered by tests, but has not been run against a live tenant yet.
 
-Apps such as Git, 7-Zip, Notepad++, or Firefox need a new Win32 app every time the vendor ships a version. **More › Update check (beta)…** in the main window finds the ones that are behind and builds the update.
+Apps such as Git, 7-Zip, Notepad++, or Firefox need a new Win32 app every time the vendor ships a version. **Update check for third-party apps (beta)…** in the gear **⚙** finds the ones that are behind and builds the update.
 
-![The More menu with Update check (beta) as the last entry](images/en/12-opdateringstjek-menu.png)
+![The gear menu, with Update check for third-party apps (beta) highlighted](images/en/12-opdateringstjek-menu.png)
 
 ![Third-party updates (beta): Git and Notepad++ are behind, ClickShare is behind but must be downloaded by hand, 7-Zip is up to date](images/en/13-opdateringstjek.png)
 

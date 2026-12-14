@@ -2,11 +2,11 @@
 
 Version **1.10.2**. Fra en installer til en Win32-app i Intune. Programmet kører ikke installeren.
 
-Den fulde vejledning er [vejledning.md](vejledning.md). [Find silent-switchene](find-silent-switche.md). Motorer, CLI og Graph står i [reference.md](reference.md). PDF: [InstallScout-quickstart.pdf](InstallScout-quickstart.pdf?v=1.10.2).
+Den fulde vejledning er [vejledning.md](vejledning.md). [Find silent-switchene](find-silent-switche.md). Motorer, CLI og Graph står i [reference.md](reference.md). PDF: [InstallScout-quickstart.pdf](InstallScout-quickstart.pdf?v=1.10.2-gui).
 
 ## 1. Start
 
-Dobbeltklik `InstallScoutPortable.exe`. Der skal ikke installeres noget. Sproget er English. Skift til Dansk øverst til højre. Træk en installer ind på vinduet, eller brug **Tilføj filer…**.
+Dobbeltklik `InstallScoutPortable.exe`. Der skal ikke installeres noget. Vinduet, der åbner, er på engelsk. Dansk findes i det klassiske layout via tandhjulet **⚙**. Træk en installer ind på vinduet, eller brug **Add files…**.
 
 Downloadet er **ikke codesigned**. Windows eller virksomhedens sikkerhed kan advare eller blokere det. Vælg Behold / Kør alligevel, bed IT om at tillade filen, eller prøv den i en VM eller Windows Sandbox uden de politikker.
 
