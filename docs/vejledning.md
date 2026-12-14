@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.2**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.2-gui). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.2-gui).
+Version **1.10.3**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.3-gui). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.3-gui).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -171,6 +171,7 @@ I PSADT-pakken startes en InstallShield-linje med anførselstegn via `cmd /d /s 
 - Hvis `/sAll` eller `/rps` står i filen, bliver linjen `"fil.exe" /sAll /rs /rps /msi /quiet`.
 - Hvis `--silent` eller `/silent` står i filen, bruges den dialect i stedet.
 - Hvis der ikke er et ydre silent-flag, udpakkes den indre MSI/EXE, og de switche bruges.
+- Hvis arkivet indeholder to eller flere forskellige MSI-filer, beholdes den ydre fil. En af MSI-filerne er en komponent, ikke hele produktet. Citrix Receiver og Citrix Workspace bruger `"fil.exe" /silent`. Når pakkens eget manifest siger per-user, bliver context User.
 - UI kan stadig vise *Adobe Self Extractor* som motor-navn (fra VersionInfo). **Produktet** til Intune og online-søgning er det rigtige navn eller filstammen (`AcroRdrDC`), ikke wrapper-etiketten.
 
 **Andre typiske lokale defaults**

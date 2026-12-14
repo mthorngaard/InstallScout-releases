@@ -1,6 +1,6 @@
 # InstallScout – teknisk reference
 
-Version **1.10.2**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.2-gui).
+Version **1.10.3**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.3-gui).
 
 InstallScout kører ikke installeren. Den læser filen, bygger en silent-kommando, pakker PSADT 4.1.8 til `.intunewin` og opretter en Win32-app.
 
@@ -10,7 +10,7 @@ InstallScout kører ikke installeren. Den læser filen, bygger en silent-kommand
 
 En motor genkendes på byte-markører i filen, PE-sektioner og søskendefiler. Den motor med højest score vinder. `base_confidence` nedenfor er startværdien, før ekstra bevis lægges til.
 
-Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, ukendt EXE) pakkes ud lokalt, når den ydre fil ikke selv har en pålidelig silent-linje. Rene motorer som Inno, NSIS, Wacom og DDPM pakkes ikke ud. InstallScout medbringer 7-Zip Extra `7za` til 7z-payloads, så system-7-Zip ikke er påkrævet.
+Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, ukendt EXE) pakkes ud lokalt, når den ydre fil ikke selv har en pålidelig silent-linje. Et arkiv med to eller flere forskellige MSI-filer beholder den ydre fil. Rene motorer som Inno, NSIS, Wacom og DDPM pakkes ikke ud. InstallScout medbringer 7-Zip Extra `7za` til 7z-payloads, så system-7-Zip ikke er påkrævet.
 
 `/install` sættes ikke på. Det er allerede standard for WiX Burn. `/norestart` sættes heller ikke på. Inno Setup beholder sin egen `/NORESTART`.
 
@@ -25,6 +25,7 @@ Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, ukendt EXE) pakkes ud
 | `advanced_installer` | Advanced Installer | `"{file}" /exenoui /qn` | `"{file}" /exenoui /passive /qn` | `"{file}" /exenoui /x // /qn` | 0.92 |
 | `nsis` | NSIS | `"{file}" /S` | | `"{app}\uninstall.exe" /S` | 0.90 |
 | `wacom` | Wacom Tablet Driver | `"{file}" /s` | `"{file}" /s /opt nowdc` | `"{file}" /s /u` | 0.90 |
+| `citrix` | Citrix Receiver | `"{file}" /silent` | | | 0.90 |
 | `msix` | MSIX / AppX | `Add-AppxPackage -Path "{file}"` | `Add-AppxProvisionedPackage -Online -PackagePath "{file}" -SkipLicense` | | 0.90 |
 | `self_extractor` | Self Extractor | høstet, ellers indre setup | | `/uninst` eller `/uninstall` når det findes | 0.88 |
 | `bitrock` | BitRock InstallBuilder | `"{file}" --mode unattended --unattendedmodeui none` | | | 0.88 |
@@ -48,7 +49,8 @@ Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, ukendt EXE) pakkes ud
 - **Advanced Installer.** `/S` og `/VERYSILENT` giver typisk *Invalid command line*.
 - **DDPM.** `/Silent` er ikke InstallShield `/s /v"/qn"`.
 - **Wacom.** Den downloadede fil er en 7-Zip SFX, men silent er `/s` på EXE’en, ikke `-y`.
-- **Self Extractor.** Ydre `/sAll`, `--silent` eller `/silent` beholdes. Adobe-kæden bliver `"fil" /sAll /rs /rps /msi /quiet`, når `/sAll` eller `/rps` står i filen. Uden ydre silent-flag udpakkes den indre MSI/EXE.
+- **Self Extractor.** Ydre `/sAll`, `--silent` eller `/silent` beholdes. Adobe-kæden bliver `"fil" /sAll /rs /rps /msi /quiet`, når `/sAll` eller `/rps` står i filen. Uden ydre silent-flag udpakkes den indre MSI/EXE. To eller flere forskellige indre MSI-filer beholder den ydre fil.
+- **Citrix Receiver og Workspace.** Silent er `/silent` på den ydre EXE. Et manifest, der siger per-user, sætter user context. `/noreboot` er en valgfri switch.
 - **Squirrel.** Installerer som regel per bruger. Context bliver User.
 - **ClickOnce.** Ingen silent-skabelon. Intune-pakning er ikke et pålideligt mål.
 - **MSIX.** Detection bruger pakkenavn, ikke product code.
@@ -68,6 +70,7 @@ Op til 10 forslag. Først flag fundet i filen (`/analytics no`, `/sso no` og and
 | Wise | `/l="%TEMP%\install.log"` |
 | DDPM | `/TelemetryConsent=false`, `/HeadlessMode=true`, `/CreateDebugLog=%TEMP%\DDPM.log`, `/TurnOffCA` |
 | Wacom | `/opt nowdc` |
+| Citrix Receiver | `/noreboot` |
 
 ### Detection i forhold til motor
 

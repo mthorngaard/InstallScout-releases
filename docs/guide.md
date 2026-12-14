@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.10.2**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.2-gui). Danish: [vejledning.md](vejledning.md).
+Version **1.10.3**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.3-gui). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -171,6 +171,7 @@ In the PSADT package, an InstallShield line that contains quotes is started thro
 - If `/sAll` or `/rps` is in the file, the recommended line is `"file.exe" /sAll /rs /rps /msi /quiet`.
 - If `--silent` or `/silent` is in the file, that dialect is used instead.
 - If no outer silent flag is found, the inner MSI/EXE is unpacked and those switches are used.
+- If the archive contains two or more different MSIs, the outer file stays. One of those MSIs is a component, not the whole product. Citrix Receiver and Citrix Workspace use `"file.exe" /silent`. When the bundle's own manifest says per-user, the context stays User.
 - The UI may still show *Adobe Self Extractor* as the engine name (from VersionInfo). The **product** used for Intune and online search is the real name or the file stem (`AcroRdrDC`), not the wrapper label.
 
 **Other typical local defaults**

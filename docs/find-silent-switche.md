@@ -4,7 +4,7 @@ For at finde silent-switchene til en app giver du InstallScout installeren. Prog
 
 En silent-switch er et argument, der får setup til at køre færdigt uden dialoger. MSI-filer deler parametre til `msiexec`. EXE-filer gør ikke. Argumenterne afhænger af motoren, der har bygget filen: Inno Setup, NSIS, InstallShield, WiX Burn og de øvrige nedenfor.
 
-Version **1.10.2**. Alle motorer, afinstallation og valgfri flag står i [reference.md](reference.md). Vejen fra kommandoen til en Win32-app i Intune står i [vejledning.md](vejledning.md).
+Version **1.10.3**. Alle motorer, afinstallation og valgfri flag står i [reference.md](reference.md). Vejen fra kommandoen til en Win32-app i Intune står i [vejledning.md](vejledning.md).
 
 ## Sådan finder du switchene
 
@@ -55,7 +55,7 @@ Foreslåede switche under kommandoen er valgfri flag fra filen eller motoren, fo
 
 ## Når filen kun er en wrapper
 
-En 7-Zip SFX, WinRAR SFX, IExpress-pakke eller nogle self-extractors har ingen pålidelig silent-linje i sig selv. InstallScout pakker det indre setup ud lokalt og bruger den kommando. Inno Setup, NSIS, Wacom og Dell Display and Peripheral Manager bliver ikke pakket ud.
+En 7-Zip SFX, WinRAR SFX, IExpress-pakke eller nogle self-extractors har ingen pålidelig silent-linje i sig selv. InstallScout pakker det indre setup ud lokalt og bruger den kommando. Når arkivet indeholder to eller flere forskellige MSI-filer, beholdes den ydre fil, fordi én komponent ikke er hele produktet. Citrix Receiver og Citrix Workspace bruger `/silent` på den ydre EXE. Inno Setup, NSIS, Wacom og Dell Display and Peripheral Manager bliver ikke pakket ud.
 
 En ydre `/sAll`, `--silent` eller `/silent` beholdes. En self-extractor i Adobe-stil bliver `"{file}" /sAll /rs /rps /msi /quiet`, når `/sAll` eller `/rps` findes i filen.
 

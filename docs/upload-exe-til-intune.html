@@ -84,7 +84,7 @@
     <article>
 <h1>Upload en EXE til Intune som Win32-app</h1>
 <p>Intune tager ikke en rå EXE som Win32-app. Filen skal installere silent, ligge i en <code>.intunewin</code>-pakke og have install, uninstall og detection. InstallScout gør den vej fra den EXE, du trækker ind.</p>
-<p>Version <strong>1.10.2</strong>.</p>
+<p>Version <strong>1.10.3</strong>.</p>
 <h2>Hvorfor en EXE ikke er nok</h2>
 <p>Microsoft Intune kræver en installation uden interaktion. En EXE fra en leverandør åbner ofte en guide. Silent-argumenterne afhænger af motoren (Inno, NSIS, InstallShield, WiX Burn m.fl.). Bagefter skal du stadig pakke og have en detection-regel. Content Prep vælger ikke switchen alene.</p>
 <h2>Fra EXE til Win32-app</h2>
@@ -110,7 +110,7 @@
 <p>InstallScout pakker almindelige SFX- og self-extractor-wrappere ud lokalt og bruger det indre setups silent-kommando, når den ydre fil ikke har en pålidelig linje.</p>
     </article>
     <footer>
-      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.2/InstallScout-1.10.2.zip">Hent 1.10.2 (.zip)</a> · <a href="../">InstallScout</a></p>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.3/InstallScout-1.10.3.zip">Hent 1.10.3 (.zip)</a> · <a href="../">InstallScout</a></p>
     </footer>
   </div>
 </body>

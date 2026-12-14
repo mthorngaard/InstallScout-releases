@@ -1,6 +1,6 @@
 # InstallScout – technical reference
 
-Version **1.10.2**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.2-gui).
+Version **1.10.3**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.3-gui).
 
 InstallScout does not run the installer. It reads the file, builds a silent command, wraps PSADT 4.1.8 as `.intunewin`, and creates a Win32 app.
 
@@ -10,7 +10,7 @@ InstallScout does not run the installer. It reads the file, builds a silent comm
 
 An engine is recognized from byte markers in the file, PE section names, and sibling files. The highest score wins. `base_confidence` below is the starting value before extra evidence is added.
 
-Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, unknown EXE) are unpacked locally when the outer file has no reliable silent line. Clean engines such as Inno, NSIS, Wacom, and DDPM are not unpacked. InstallScout ships a bundled 7-Zip Extra `7za` for 7z payloads, so a system 7-Zip install is not required.
+Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, unknown EXE) are unpacked locally when the outer file has no reliable silent line. An archive with two or more different MSIs keeps the outer file. Clean engines such as Inno, NSIS, Wacom, and DDPM are not unpacked. InstallScout ships a bundled 7-Zip Extra `7za` for 7z payloads, so a system 7-Zip install is not required.
 
 `/install` is not added. It is already the default for WiX Burn. `/norestart` is not added either. Inno Setup keeps its own `/NORESTART`.
 
@@ -25,6 +25,7 @@ Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, unknown EXE) are unpa
 | `advanced_installer` | Advanced Installer | `"{file}" /exenoui /qn` | `"{file}" /exenoui /passive /qn` | `"{file}" /exenoui /x // /qn` | 0.92 |
 | `nsis` | NSIS | `"{file}" /S` | | `"{app}\uninstall.exe" /S` | 0.90 |
 | `wacom` | Wacom Tablet Driver | `"{file}" /s` | `"{file}" /s /opt nowdc` | `"{file}" /s /u` | 0.90 |
+| `citrix` | Citrix Receiver | `"{file}" /silent` | | | 0.90 |
 | `msix` | MSIX / AppX | `Add-AppxPackage -Path "{file}"` | `Add-AppxProvisionedPackage -Online -PackagePath "{file}" -SkipLicense` | | 0.90 |
 | `self_extractor` | Self Extractor | harvested, otherwise the inner setup | | `/uninst` or `/uninstall` when present | 0.88 |
 | `bitrock` | BitRock InstallBuilder | `"{file}" --mode unattended --unattendedmodeui none` | | | 0.88 |
@@ -48,7 +49,8 @@ Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, unknown EXE) are unpa
 - **Advanced Installer.** `/S` and `/VERYSILENT` typically produce *Invalid command line*.
 - **DDPM.** `/Silent` is not InstallShield `/s /v"/qn"`.
 - **Wacom.** The download is a 7-Zip SFX, but silent is `/s` on the EXE, not `-y`.
-- **Self Extractor.** An outer `/sAll`, `--silent`, or `/silent` is kept. The Adobe-style chain becomes `"file" /sAll /rs /rps /msi /quiet` when `/sAll` or `/rps` is in the file. With no outer silent flag, the inner MSI/EXE is unpacked.
+- **Self Extractor.** An outer `/sAll`, `--silent`, or `/silent` is kept. The Adobe-style chain becomes `"file" /sAll /rs /rps /msi /quiet` when `/sAll` or `/rps` is in the file. With no outer silent flag, the inner MSI/EXE is unpacked. Two or more different inner MSIs keep the outer file.
+- **Citrix Receiver and Workspace.** Silent is `/silent` on the outer EXE. A manifest that says per-user sets user context. `/noreboot` is an optional switch.
 - **Squirrel.** Usually per-user. Context becomes User.
 - **ClickOnce.** No silent template. Packaging for Intune is not a reliable target.
 - **MSIX.** Detection uses the package name, not a product code.
@@ -68,6 +70,7 @@ At most 10. File flags come first (`/analytics no`, `/sso no`, and other `name y
 | Wise | `/l="%TEMP%\install.log"` |
 | DDPM | `/TelemetryConsent=false`, `/HeadlessMode=true`, `/CreateDebugLog=%TEMP%\DDPM.log`, `/TurnOffCA` |
 | Wacom | `/opt nowdc` |
+| Citrix Receiver | `/noreboot` |
 
 ### Detection and the engine
 

@@ -109,7 +109,7 @@
 <h1>Find silent install switches and upload to Intune</h1>
 <p>To find the silent switches for an app, give InstallScout the installer. It reads the EXE, MSI, COM, or MSIX, names the engine, and writes the silent command. The installer is not run. From that command, <strong>Intune package</strong> builds a local <code>.intunewin</code>, and <strong>Upload to Intune</strong> sends the Win32 app.</p>
 <p>A silent switch is an argument that finishes setup with no dialogs. MSI installers share <code>msiexec</code> parameters. EXE installers do not. The arguments depend on the engine that built the file: Inno Setup, NSIS, InstallShield, WiX Burn, and the others below.</p>
-<p>Version <strong>1.10.2</strong>. Every engine, uninstall command, and optional flag is in <a href="reference-en.html">reference-en.html</a>. The path from that command to an Intune Win32 app is in <a href="guide.html">guide.html</a>.</p>
+<p>Version <strong>1.10.3</strong>. Every engine, uninstall command, and optional flag is in <a href="reference-en.html">reference-en.html</a>. The path from that command to an Intune Win32 app is in <a href="guide.html">guide.html</a>.</p>
 <h2>How to find the switches</h2>
 <ol><li>Start <code>InstallScoutPortable.exe</code>. Nothing has to be installed.</li><li>Drop the app&#x27;s installer on the window.</li><li>Click <strong>Analyze</strong>. The silent command is on the Commands tab. Confidence is shown next to the engine.</li></ol>
 <p>The same lookup from a prompt:</p>
@@ -126,7 +126,7 @@
 <ul><li><strong>NSIS.</strong> <code>/S</code> must be capital. <code>/D=</code> must be last and unquoted.</li><li><strong>Inno Setup.</strong> <code>/S</code> is not the silent switch. Use <code>/VERYSILENT</code>. <code>/NORESTART</code> belongs to Inno and stays.</li><li><strong>InstallShield.</strong> <code>/qn</code> is passed through <code>/v&quot;/qn&quot;</code>. An older InstallScript setup may need a recorded <code>setup.iss</code> (<code>/r</code>, then <code>/s /f1</code>).</li><li><strong>WiX Burn.</strong> <code>/quiet</code> is the silent switch. <code>/install</code> is already the default, so it is not added.</li><li><strong>Advanced Installer.</strong> <code>/S</code> and <code>/VERYSILENT</code> typically produce <em>Invalid command line</em>.</li></ul>
 <p>Suggested switches under the command are optional flags from the file or the engine, such as an Inno log or MSI <code>ALLUSERS=1</code>. Tick one to add it. <code>/install</code> and <code>/norestart</code> are not offered. The full list is in the <a href="reference-en.html">reference</a>.</p>
 <h2>When the file is only a wrapper</h2>
-<p>A 7-Zip SFX, WinRAR SFX, IExpress package, or some self-extractors have no reliable silent line of their own. InstallScout unpacks the inner setup locally and uses that command. Inno Setup, NSIS, Wacom, and Dell Display and Peripheral Manager are not unpacked.</p>
+<p>A 7-Zip SFX, WinRAR SFX, IExpress package, or some self-extractors have no reliable silent line of their own. InstallScout unpacks the inner setup locally and uses that command. When that archive holds two or more different MSIs, the outer file stays, because one component is not the whole product. Citrix Receiver and Citrix Workspace use <code>/silent</code> on the outer EXE. Inno Setup, NSIS, Wacom, and Dell Display and Peripheral Manager are not unpacked.</p>
 <p>An outer <code>/sAll</code>, <code>--silent</code>, or <code>/silent</code> is kept. An Adobe-style self-extractor becomes <code>&quot;{file}&quot; /sAll /rs /rps /msi /quiet</code> when <code>/sAll</code> or <code>/rps</code> is in the file.</p>
 <h2>What the command does not prove</h2>
 <p>The line is the engine&#x27;s silent form, plus flags read from the file. It is not a test install. <strong>Try in Sandbox</strong> is optional. When the button is shown, it runs the command in Windows Sandbox, not on this PC. You can package and upload while that test runs, and you can still try the package in a VM before you roll it out.</p>
@@ -148,7 +148,7 @@
 <p>Many setup programs print no help. The engine still has a known silent form. InstallScout matches markers in the file and applies that form. When the outer file is only a wrapper, the inner setup is unpacked and those switches are used.</p>
     </article>
     <footer>
-      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.2/InstallScout-1.10.2.zip">Download 1.10.2 (.zip)</a> · <a href="../">InstallScout</a></p>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.3/InstallScout-1.10.3.zip">Download 1.10.3 (.zip)</a> · <a href="../">InstallScout</a></p>
     </footer>
   </div>
 </body>

@@ -4,7 +4,7 @@ To find the silent switches for an app, give InstallScout the installer. It read
 
 A silent switch is an argument that finishes setup with no dialogs. MSI installers share `msiexec` parameters. EXE installers do not. The arguments depend on the engine that built the file: Inno Setup, NSIS, InstallShield, WiX Burn, and the others below.
 
-Version **1.10.2**. Every engine, uninstall command, and optional flag is in [reference-en.md](reference-en.md). The path from that command to an Intune Win32 app is in [guide.md](guide.md).
+Version **1.10.3**. Every engine, uninstall command, and optional flag is in [reference-en.md](reference-en.md). The path from that command to an Intune Win32 app is in [guide.md](guide.md).
 
 ## How to find the switches
 
@@ -55,7 +55,7 @@ Suggested switches under the command are optional flags from the file or the eng
 
 ## When the file is only a wrapper
 
-A 7-Zip SFX, WinRAR SFX, IExpress package, or some self-extractors have no reliable silent line of their own. InstallScout unpacks the inner setup locally and uses that command. Inno Setup, NSIS, Wacom, and Dell Display and Peripheral Manager are not unpacked.
+A 7-Zip SFX, WinRAR SFX, IExpress package, or some self-extractors have no reliable silent line of their own. InstallScout unpacks the inner setup locally and uses that command. When that archive holds two or more different MSIs, the outer file stays, because one component is not the whole product. Citrix Receiver and Citrix Workspace use `/silent` on the outer EXE. Inno Setup, NSIS, Wacom, and Dell Display and Peripheral Manager are not unpacked.
 
 An outer `/sAll`, `--silent`, or `/silent` is kept. An Adobe-style self-extractor becomes `"{file}" /sAll /rs /rps /msi /quiet` when `/sAll` or `/rps` is in the file.
 

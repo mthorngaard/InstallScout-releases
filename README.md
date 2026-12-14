@@ -4,9 +4,9 @@ Public page: [mthorngaard.github.io/InstallScout-releases](https://mthorngaard.g
 
 Find silent install switches for a Windows app without running the installer. InstallScout reads an EXE, MSI, COM, or MSIX, names the engine, and writes the silent command. It can then build a PSAppDeployToolkit (PSADT) `.intunewin` package and upload the Win32 app to Microsoft Intune.
 
-**What's new in 1.10.2.** The new layout opens by default, including when an older choice was the classic window. Switch back from the gear. A choice made there afterwards is remembered. When WinGet and Chocolatey have no usable switch, or the local guess is weak, InstallScout reads a Silent Install HQ article and can use that switch when it matches the installer family. Only the product name is sent. The file is not uploaded. Adobe Acrobat Reader is detected under the name Windows shows, with a three-part version. The bundled 7-Zip console is 26.06.
+**What's new in 1.10.3.** An installer that unpacks to several different MSIs keeps the outer file. One component MSI is not the whole product. Citrix Receiver and Citrix Workspace use /silent on the outer EXE. A bundle whose own manifest says per-user stays in user context, including in Windows Sandbox. A temporary unpack path under AppData is not treated as a per-user install.
 
-![Twenty-second InstallScout walkthrough: drop an installer, try the silent command in Windows Sandbox, check WinGet, build the intunewin package, and upload the Win32 app](assets/walkthrough.gif?v=1.10.2-gui)
+![Twenty-second InstallScout walkthrough: drop an installer, try the silent command in Windows Sandbox, check WinGet, build the intunewin package, and upload the Win32 app](assets/walkthrough.gif?v=1.10.3-gui)
 
 ## What it does
 
@@ -46,11 +46,11 @@ The same note is in the [guide](https://mthorngaard.github.io/InstallScout-relea
 
 ## Download
 
-The current version is **1.10.2**: [releases](https://github.com/mthorngaard/InstallScout-releases/releases/latest)
+The current version is **1.10.3**: [releases](https://github.com/mthorngaard/InstallScout-releases/releases/latest)
 
 | File | Use |
 |---|---|
-| [`InstallScout-1.10.2.zip`](https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.2/InstallScout-1.10.2.zip) | Both files in one download. |
+| [`InstallScout-1.10.3.zip`](https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.3/InstallScout-1.10.3.zip) | Both files in one download. |
 | `InstallScoutPortable.exe` | Copy it anywhere and run it. Nothing is installed. It is a single file that unpacks itself to `%TEMP%\_MEI*` on every start. |
 | `InstallScout.msi` | A full installation. It puts `InstallScout.exe` and an `_internal` folder with the Python runtime, DLLs and assets in `C:\Program Files\InstallScout`, and adds a Start menu shortcut. Nothing is unpacked to `%TEMP%` when it starts. |
 
@@ -82,7 +82,7 @@ Upload to Intune also needs:
 **Guide:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/guide.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/vejledning.html)  
 **Technical reference:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/reference-en.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/reference.html)
 
-PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.2-gui), [guide](docs/InstallScout-guide.pdf?v=1.10.2-gui), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.2-gui). Danish PDF files use the same names without `-en`.
+PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.3-gui), [guide](docs/InstallScout-guide.pdf?v=1.10.3-gui), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.3-gui). Danish PDF files use the same names without `-en`.
 
 ## Credits
 
