@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.1**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.1). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.1).
+Version **1.10.2**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.2). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.2).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -73,7 +73,7 @@ Hele forløbet slutter med upload. Silent-kommandoen er et mellemtrin.
 1. Tilføj filen og klik **Analysér**.
 2. Læs den grønne silent-kommando. Ret den, eller tilføj extra switche, og klik **Gem kommando** / **Tilføj**.
 3. **Prøv i Sandbox** er valgfri. Klik den for at køre kommandoen og detection-scriptet i Windows Sandbox. Denne pc ændres ikke. Du kan bygge pakken og uploade, mens testen kører.
-4. Læs fanen **Online**, når den bliver udfyldt. En sikker lokal motor beholdes, hvis kataloget er uenigt. Et svagt lokalt gæt skiftes, når WinGet eller Chocolatey har et matchende produkt. Ved **none**: **Silent Install HQ** (kun navnesøgning).
+4. Læs fanen **Online**, når den bliver udfyldt. En sikker lokal motor beholdes, hvis kataloget er uenigt. Et svagt lokalt gæt skiftes, når WinGet eller Chocolatey har et matchende produkt. Ved **none**, eller når det lokale gæt er svagt, læser InstallScout en Silent Install HQ-artikel og kan bruge den switch, når den matcher installeringsfamilien. Knappen åbner stadig kun en navnesøgning.
 5. Åbn **Intune** og tjek **Install context** (System/User).
 6. Lav **Intune-pakke** (lokal `.intunewin`). Test med `Invoke-AppDeployToolkit.exe`.
 7. **Upload til Intune** – dialogen åbner, så navn, kommando, logo, afløsning og login er med fra start. Én Edge-profil vises; fold feltet ud for at vælge en anden. **Log på Intune**, **Annuller** og **Upload** står på samme række.
@@ -212,7 +212,7 @@ Den grønne linje er **redigerbar**. Under den ligger **Ekstra switche**, **Tilf
 - WinGet (winget.run + `winget.exe` på maskinen)
 - Chocolatey Community
 
-**Silent Install HQ** åbner en browsersøgning på produktnavnet på [silentinstallhq.com](https://silentinstallhq.com/). Installer-filen **uploades ikke**, og silent-kommandoen **overskrives ikke**. Brug den, når WinGet/Chocolatey er i **conflict** eller **none** – vendor-specifikke CLI’er ligger ofte der.
+**Silent Install HQ** læses, når WinGet og Chocolatey ikke har en brugbar switch, eller det lokale gæt er svagt (under 75 %). InstallScout henter én artikel for produktnavnet og kan erstatte det svage gæt, når switchen matcher installeringsfamilien (Inno, NSIS, InstallShield, Burn, Advanced Installer eller MSI). En sikker lokal motor beholdes. En ukendt motor vises, men bruges ikke. Installer-filen **uploades ikke**. Knappen **Silent Install HQ** åbner stadig kun en navnesøgning på [silentinstallhq.com](https://silentinstallhq.com/).
 
 Der sendes **kun produktnavn og vendor** – ikke installer-filen.
 
@@ -449,7 +449,7 @@ Efter succes åbnes et link til appen i Intune-portalen.
 
 ### Nyt layout (beta)
 
-Vinduet findes i to layouts. **Klassisk** er standard og findes på dansk og engelsk. **Nyt layout (beta)** er kun på engelsk, med de samme funktioner i et roligere design. Skift med knappen **Prøv det nye layout (beta, kun engelsk)** øverst til højre i det klassiske vindue. I det nye layout har tandhjulet **⚙** punktet **Switch to the classic layout**. Valget huskes, og åbne filer følger med over skiftet.
+Vinduet findes i to layouts. Det **nye layout** åbner som standard. Det er kun på engelsk, med de samme funktioner i et roligere design. Tandhjulet **⚙** har **Switch to the classic layout (Danish and English)**. Det klassiske vindue findes på dansk og engelsk, og **Prøv det nye layout** øverst til højre fører tilbage. Et tidligere valg af det klassiske vindue åbner ikke det gamle layout. Et valg bagefter i tandhjulet huskes, og åbne filer følger med over skiftet.
 
 ### Opdateringer til tredjepartsprogrammer (beta)
 

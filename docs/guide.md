@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.10.1**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.1). Danish: [vejledning.md](vejledning.md).
+Version **1.10.2**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.2). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -73,7 +73,7 @@ The process ends with upload. The silent command is a middle step.
 1. Add the file and click **Analyze**.
 2. Read the green silent command. Edit it, or add extra switches, then click **Save command** / **Add**.
 3. **Try in Sandbox** is optional. Click it to run the command and the detection script in Windows Sandbox. This PC is not changed. You can build the package and upload while the test runs.
-4. Read the **Online** tab when it fills in. A confident local engine is kept if the catalog disagrees. A weak local guess is replaced when WinGet or Chocolatey has a matching product. On **none**, use **Silent Install HQ** (name search only).
+4. Read the **Online** tab when it fills in. A confident local engine is kept if the catalog disagrees. A weak local guess is replaced when WinGet or Chocolatey has a matching product. On **none**, or when the local guess is weak, InstallScout reads a Silent Install HQ article and can use that switch when it matches the installer family. The button still only opens a name search.
 5. Open **Intune** and check **Install context** (System/User).
 6. Build an **Intune package** (local `.intunewin`). Test with `Invoke-AppDeployToolkit.exe`.
 7. **Upload to Intune** — the dialog opens tall enough to show the name, command, logo, supersedence and sign-in. One Edge profile is shown; open the field to pick another. **Sign in to Intune**, **Cancel** and **Upload** share that row.
@@ -212,7 +212,7 @@ The green line is **editable**. Under it are **Extra switches**, **Add** and **S
 - WinGet (winget.run + `winget.exe` on the machine)
 - Chocolatey Community
 
-**Silent Install HQ** opens a browser search for the product name on [silentinstallhq.com](https://silentinstallhq.com/). The installer file is **not** uploaded, and the silent command is **not** overwritten. Use it when WinGet/Chocolatey conflict or return nothing — vendor-specific CLIs often live there.
+**Silent Install HQ** is read when WinGet and Chocolatey have no usable switch, or the local guess is weak (under 75%). InstallScout fetches one article for the product name and can replace that weak guess when the switch matches the installer family (Inno, NSIS, InstallShield, Burn, Advanced Installer, or MSI). A confident local engine is kept. An unknown engine is shown and not applied. The installer file is **not** uploaded. The **Silent Install HQ** button still only opens a name search on [silentinstallhq.com](https://silentinstallhq.com/).
 
 Only the **product name and vendor** are sent — not the installer file.
 
@@ -449,7 +449,7 @@ After success, a link to the app in the Intune portal opens.
 
 ### New layout (beta)
 
-The window comes in two layouts. **Classic** is the default and has Danish and English. **New layout (beta)** is English only, with the same features in a calmer design. Switch with the button **Try the new layout (beta, English only)** in the top right of the classic window. In the new layout, the gear **⚙** has **Switch to the classic layout**. The choice is remembered, and open files follow you across the switch.
+The window comes in two layouts. The **new layout** opens by default. It is English only, with the same features in a calmer design. The gear **⚙** has **Switch to the classic layout (Danish and English)**. The classic window has Danish and English, and **Try the new layout** in the top right returns to the new one. A classic choice from before this change does not keep the old window. A choice made in the gear afterwards is remembered, and open files follow you across the switch.
 
 ### Third-party updates (beta)
 
