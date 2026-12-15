@@ -1,7 +1,7 @@
 # InstallScout privacy policy
 
 Last updated: 15 December 2026  
-Product version covered: **1.10.3**
+Product version covered: **1.10.4**
 
 This policy describes how InstallScout handles data on the Windows PC where it runs, and which third parties receive data when you use the program. InstallScout is developed by mthorngaard. The public product site is [https://mthorngaard.github.io/InstallScout-releases/](https://mthorngaard.github.io/InstallScout-releases/).
 
@@ -63,7 +63,7 @@ InstallScout stores local files under `%LOCALAPPDATA%\InstallScout\`, including:
 - `winget_catalog.json` — a local cache of the public WinGet catalogue used for update matching
 - `usage-session.json` — the short-lived telemetry session id described above
 
-Removing the MSI or deleting the portable exe does **not** automatically delete `%LOCALAPPDATA%\InstallScout\`. To remove local settings and tokens after uninstall, delete that folder, or use **Sign out** in the Intune dialog (which deletes `graph.json`).
+Uninstalling the MSI, or the copy installed by the install script, deletes `graph.json` and leaves the rest of `%LOCALAPPDATA%\InstallScout\`. Language and the other preferences stay, including for a portable exe that is still on the PC. The Microsoft sign-in does not. An upgrade does not delete the token. Deleting the portable exe by itself does not remove the folder. **Sign out** in the Intune dialog also deletes `graph.json`. To remove the remaining settings, delete `%LOCALAPPDATA%\InstallScout\`.
 
 Temporary work folders used while building or uploading packages are removed when the operation finishes.
 

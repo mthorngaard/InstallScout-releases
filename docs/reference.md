@@ -1,6 +1,6 @@
 # InstallScout – teknisk reference
 
-Version **1.10.3**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.3-gui).
+Version **1.10.4**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.4-gui).
 
 InstallScout kører ikke installeren. Den læser filen, bygger en silent-kommando, pakker PSADT 4.1.8 til `.intunewin` og opretter en Win32-app.
 
@@ -174,7 +174,7 @@ OAuth 2.0 authorization code med PKCE. Device code bruges ikke. En lokal HTTP-ly
 | Standard-tenant | `organizations` |
 | Standard-klient | `14d82eec-204b-4c2f-b7e8-296a70dab67e` (Microsoft Graph PowerShell, offentlig klient) |
 | Scopes | `DeviceManagementApps.ReadWrite.All`, `User.Read`, `offline_access`, `openid`, `profile` |
-| Tokenfil | `%LOCALAPPDATA%\InstallScout\graph.json`, Windows DPAPI for den aktuelle bruger (`ISC1`). Bundet til tenant og Client ID. Klartekst slettes. |
+| Tokenfil | `%LOCALAPPDATA%\InstallScout\graph.json`, Windows DPAPI for den aktuelle bruger (`ISC1`). Bundet til tenant og Client ID. Klartekst slettes. Afinstallation sletter filen og lader de øvrige indstillinger blive |
 | Fornyelse | Refresh-token. Et 401 prøves én gang efter refresh. Udløbet session sletter tokenfilen. En anden tenant eller et andet Client ID genbruger ikke sessionen |
 
 Eget Client ID skal være en public client med redirect `http://localhost` og samme tilladelse. InstallScout opretter ikke en app-registration. Den bruger, der logger på, skal kunne oprette Win32-apps. Entra-rollen Intune Administrator, eller Intune-rollen Application Manager, dækker det. Tenant skal stadig have admin-consent for `DeviceManagementApps.ReadWrite.All`.

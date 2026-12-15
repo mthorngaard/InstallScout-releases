@@ -27,7 +27,7 @@
     </header>
     <article>
 <h1>InstallScout privacy policy</h1>
-<p>Last updated: 15 December 2026<br>Product version covered: <strong>1.10.3</strong></p>
+<p>Last updated: 15 December 2026<br>Product version covered: <strong>1.10.4</strong></p>
 <p>This policy describes how InstallScout handles data on the Windows PC where it runs, and which third parties receive data when you use the program. InstallScout is developed by mthorngaard. The public product site is <a href="https://mthorngaard.github.io/InstallScout-releases/">https://mthorngaard.github.io/InstallScout-releases/</a>.</p>
 <p>InstallScout analyzes Windows installers on your PC, can build Intune Win32 packages, and can upload packages you choose to your Microsoft Intune tenant. It does not sell personal data.</p>
 <h2>Summary</h2>
@@ -51,7 +51,7 @@
 <h2>Local data on this PC</h2>
 <p>InstallScout stores local files under <code>%LOCALAPPDATA%\InstallScout\</code>, including:</p>
 <ul><li><code>settings.json</code> — language, UI layout preference, Intune folder preference, optional Graph client/tenant settings, confirmed WinGet package mappings, and a short update-check cache</li><li><code>graph.json</code> — Microsoft access and refresh tokens, protected with Windows DPAPI for the signed-in Windows user</li><li><code>winget_catalog.json</code> — a local cache of the public WinGet catalogue used for update matching</li><li><code>usage-session.json</code> — the short-lived telemetry session id described above</li></ul>
-<p>Removing the MSI or deleting the portable exe does <strong>not</strong> automatically delete <code>%LOCALAPPDATA%\InstallScout\</code>. To remove local settings and tokens after uninstall, delete that folder, or use <strong>Sign out</strong> in the Intune dialog (which deletes <code>graph.json</code>).</p>
+<p>Uninstalling the MSI, or the copy installed by the install script, deletes <code>graph.json</code> and leaves the rest of <code>%LOCALAPPDATA%\InstallScout\</code>. Language and the other preferences stay, including for a portable exe that is still on the PC. The Microsoft sign-in does not. An upgrade does not delete the token. Deleting the portable exe by itself does not remove the folder. <strong>Sign out</strong> in the Intune dialog also deletes <code>graph.json</code>. To remove the remaining settings, delete <code>%LOCALAPPDATA%\InstallScout\</code>.</p>
 <p>Temporary work folders used while building or uploading packages are removed when the operation finishes.</p>
 <h2>Microsoft identity and token handling</h2>
 <p>Intune features require a Microsoft work or school account with permission to manage apps in your tenant.</p>
@@ -67,7 +67,7 @@
 <p>This page is the product privacy policy referenced by the Windows Package Manager manifest <code>PrivacyUrl</code>.</p>
     </article>
     <footer>
-      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.3/InstallScout-1.10.3.zip">Download 1.10.3 (.zip)</a> · <a href="./">InstallScout</a></p>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.4/InstallScout-1.10.4.zip">Download 1.10.4 (.zip)</a> · <a href="./">InstallScout</a></p>
     </footer>
   </div>
 </body>
