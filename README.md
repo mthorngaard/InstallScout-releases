@@ -4,9 +4,9 @@ Public page: [mthorngaard.github.io/InstallScout-releases](https://mthorngaard.g
 
 Find silent install switches for a Windows app without running the installer. InstallScout reads an EXE, MSI, COM, or MSIX, names the engine, and writes the silent command. It can then build a PSAppDeployToolkit (PSADT) `.intunewin` package and upload the Win32 app to Microsoft Intune.
 
-**What's new in 1.10.5.** Intune sign-in shows you as signed in as soon as the browser finishes, including when the account requires MFA.
+**What's new in 1.10.6.** AnyDesk.exe keeps its own silent command. The file name wins over Squirrel strings in the installer, and the command installs to Program Files (x86) with start-with-win, shortcuts, and a desktop icon.
 
-![Twenty-second InstallScout walkthrough: drop an installer, try the silent command in Windows Sandbox, check WinGet, build the intunewin package, and upload the Win32 app](assets/walkthrough.gif?v=1.10.5-gui)
+![Twenty-second InstallScout walkthrough: drop an installer, try the silent command in Windows Sandbox, check WinGet, build the intunewin package, and upload the Win32 app](assets/walkthrough.gif?v=1.10.6-gui)
 
 ## What it does
 
@@ -46,11 +46,11 @@ The same note is in the [guide](https://mthorngaard.github.io/InstallScout-relea
 
 ## Download
 
-The current version is **1.10.5**: [releases](https://github.com/mthorngaard/InstallScout-releases/releases/latest)
+The current version is **1.10.6**: [releases](https://github.com/mthorngaard/InstallScout-releases/releases/latest)
 
 | File | Use |
 |---|---|
-| [`InstallScout-1.10.5.zip`](https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.5/InstallScout-1.10.5.zip) | Both files in one download. |
+| [`InstallScout-1.10.6.zip`](https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.6/InstallScout-1.10.6.zip) | Both files in one download. |
 | `InstallScoutPortable.exe` | Copy it anywhere and run it. Nothing is installed. It is a single file that unpacks itself to `%TEMP%\_MEI*` on every start. |
 | `InstallScout.msi` | A full installation. It puts `InstallScout.exe` and an `_internal` folder with the Python runtime, DLLs and assets in `C:\Program Files\InstallScout`, and adds a Start menu shortcut. Nothing is unpacked to `%TEMP%` when it starts. |
 
@@ -82,7 +82,7 @@ Upload to Intune also needs:
 **Guide:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/guide.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/vejledning.html)  
 **Technical reference:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/reference-en.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/reference.html)
 
-PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.5-gui), [guide](docs/InstallScout-guide.pdf?v=1.10.5-gui), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.5-gui). Danish PDF files use the same names without `-en`.
+PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.6-gui), [guide](docs/InstallScout-guide.pdf?v=1.10.6-gui), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.6-gui). Danish PDF files use the same names without `-en`.
 
 ## Credits
 
