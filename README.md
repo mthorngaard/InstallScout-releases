@@ -6,7 +6,7 @@ Find silent install switches for a Windows app without running the installer. In
 
 **What's new in 1.10.7.** Search WinGet downloads an installer from the catalogue, checks its SHA256, and analyzes it. Try in Sandbox, the Intune package, and Upload to Intune stay the same.
 
-![InstallScout walkthrough: search WinGet, try the silent command in Windows Sandbox, check the catalogue, build the intunewin package, and upload the Win32 app](assets/walkthrough.gif?v=1.10.7-walk)
+![InstallScout walkthrough: search WinGet, try the silent command in Windows Sandbox, check the catalogue, build the intunewin package, and upload the Win32 app](assets/walkthrough-1107.gif)
 
 ## What it does
 
