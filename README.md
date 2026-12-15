@@ -6,7 +6,7 @@ Find silent install switches for a Windows app without running the installer. In
 
 **What's new in 1.10.7.** Search WinGet downloads an installer from the catalogue, checks its SHA256, and analyzes it. Try in Sandbox, the Intune package, and Upload to Intune stay the same.
 
-![InstallScout walkthrough: search WinGet, try the silent command in Windows Sandbox, check the catalogue, build the intunewin package, and upload the Win32 app](assets/walkthrough.gif?v=1.10.7-winget)
+![InstallScout walkthrough: search WinGet, try the silent command in Windows Sandbox, check the catalogue, build the intunewin package, and upload the Win32 app](assets/walkthrough.gif?v=1.10.7-walk)
 
 ## What it does
 
@@ -82,7 +82,7 @@ Upload to Intune also needs:
 **Guide:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/guide.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/vejledning.html)  
 **Technical reference:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/reference-en.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/reference.html)
 
-PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.7-winget), [guide](docs/InstallScout-guide.pdf?v=1.10.7-winget), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.7-winget). Danish PDF files use the same names without `-en`.
+PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.7-walk), [guide](docs/InstallScout-guide.pdf?v=1.10.7-walk), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.7-walk). Danish PDF files use the same names without `-en`.
 
 ## Credits
 
