@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InstallScout privacy policy</title>
+  <meta name="description" content="How InstallScout handles anonymous Aptabase telemetry, local settings, Microsoft sign-in tokens, and Intune package uploads.">
+  <link rel="canonical" href="https://mthorngaard.github.io/InstallScout-releases/privacy.html">
+  <meta property="og:title" content="InstallScout privacy policy">
+  <meta property="og:description" content="How InstallScout handles anonymous Aptabase telemetry, local settings, Microsoft sign-in tokens, and Intune package uploads.">
+  <meta property="og:url" content="https://mthorngaard.github.io/InstallScout-releases/privacy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="assets/installscout.png">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><img src="assets/installscout.png" width="40" height="40" alt="">InstallScout</a>
+      <nav aria-label="Documentation">
+        <a href="docs/guide.html">Guide</a>
+        <a href="docs/reference-en.html">Reference</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </nav>
+    </header>
+    <article>
+<h1>InstallScout privacy policy</h1>
+<p>Last updated: 15 December 2026<br>Product version covered: <strong>1.10.3</strong></p>
+<p>This policy describes how InstallScout handles data on the Windows PC where it runs, and which third parties receive data when you use the program. InstallScout is developed by mthorngaard. The public product site is <a href="https://mthorngaard.github.io/InstallScout-releases/">https://mthorngaard.github.io/InstallScout-releases/</a>.</p>
+<p>InstallScout analyzes Windows installers on your PC, can build Intune Win32 packages, and can upload packages you choose to your Microsoft Intune tenant. It does not sell personal data.</p>
+<h2>Summary</h2>
+<div class="table-wrap"><table><thead><tr><th>Activity</th><th>What leaves the PC</th><th>Who receives it</th><th>When</th></tr></thead><tbody><tr><td>Anonymous usage events</td><td>App version, UI language, OS name/version, layout choice</td><td>Aptabase (EU)</td><td>On start, unless opted out</td></tr><tr><td>Update check</td><td>Product name and version in a GitHub API request</td><td>GitHub</td><td>When the program checks for a newer release</td></tr><tr><td>Online silent-switch lookup</td><td>Product name and publisher only</td><td>WinGet / Chocolatey public sources</td><td>When you run an online check</td></tr><tr><td>Microsoft sign-in</td><td>OAuth sign-in through Microsoft</td><td>Microsoft Entra ID</td><td>When you sign in for Intune</td></tr><tr><td>Intune upload</td><td>The <code>.intunewin</code> package and app metadata you chose</td><td>Your Microsoft Intune tenant</td><td>When you upload</td></tr></tbody></table></div>
+<p>File contents of installers are not sent for telemetry. Installer files are uploaded only when you explicitly upload a package to Intune.</p>
+<h2>Anonymous usage telemetry (Aptabase)</h2>
+<h3>What is collected and why</h3>
+<p>On startup, InstallScout may send one anonymous event named <code>app_start</code> to Aptabase. When the window opens, it may send one further event named <code>gui_start</code>.</p>
+<p>Those events include:</p>
+<ul><li>InstallScout version</li><li>UI language / locale (short form such as <code>en-US</code> or <code>da-DK</code>)</li><li>Operating system name and version</li><li>Whether the build is a debug build</li><li>A short-lived session id created on this PC</li><li>For <code>gui_start</code> only: whether the classic or new layout opened (<code>classic</code> / <code>next</code>), and whether that was at start or after a switch</li></ul>
+<p>They do <strong>not</strong> include file names, paths, installer contents, Microsoft account details, Intune tenant ids, package contents, or command lines.</p>
+<p>Purpose: understand which versions and layouts are in use so the product can be maintained.</p>
+<h3>Processor and hosting</h3>
+<p>Telemetry is sent to Aptabase Cloud at <code>eu.aptabase.com</code> (EU region). Aptabase is operated by Technov Solutions SRL. Events for the EU region are hosted in the European Union. Aptabase’s own privacy policy: <a href="https://aptabase.com/legal/privacy">https://aptabase.com/legal/privacy</a>.</p>
+<p>InstallScout is the controller for this product telemetry. Aptabase processes the events on behalf of the product.</p>
+<h3>Retention and deletion</h3>
+<p>Aptabase stores analytics events for up to five years. Aptabase does not store a stable device id for these events. To count activity within a day, its service may derive a daily hash from connection metadata (such as IP address and user agent) with a salt that is discarded after 24 hours; the IP address itself is not stored as an identifier in the event. Because the stored events are not linked to a named person or durable device id, they cannot be retrieved or deleted for one individual.</p>
+<h3>Opt-out</h3>
+<p>Telemetry is on by default. Set the environment variable <code>INSTALLSCOUT_USAGE=0</code> (also accepted: <code>false</code>, <code>no</code>, or <code>off</code>) before starting InstallScout. No usage events are sent while that value is set. The About window in the program describes the same opt-out.</p>
+<p>A small session file may be written at <code>%LOCALAPPDATA%\InstallScout\usage-session.json</code> so a session id can be reused for about one hour on the same PC. Clearing that folder removes it.</p>
+<h2>Local data on this PC</h2>
+<p>InstallScout stores local files under <code>%LOCALAPPDATA%\InstallScout\</code>, including:</p>
+<ul><li><code>settings.json</code> — language, UI layout preference, Intune folder preference, optional Graph client/tenant settings, confirmed WinGet package mappings, and a short update-check cache</li><li><code>graph.json</code> — Microsoft access and refresh tokens, protected with Windows DPAPI for the signed-in Windows user</li><li><code>winget_catalog.json</code> — a local cache of the public WinGet catalogue used for update matching</li><li><code>usage-session.json</code> — the short-lived telemetry session id described above</li></ul>
+<p>Removing the MSI or deleting the portable exe does <strong>not</strong> automatically delete <code>%LOCALAPPDATA%\InstallScout\</code>. To remove local settings and tokens after uninstall, delete that folder, or use <strong>Sign out</strong> in the Intune dialog (which deletes <code>graph.json</code>).</p>
+<p>Temporary work folders used while building or uploading packages are removed when the operation finishes.</p>
+<h2>Microsoft identity and token handling</h2>
+<p>Intune features require a Microsoft work or school account with permission to manage apps in your tenant.</p>
+<ul><li>Sign-in uses the browser (OAuth 2.0 authorization code with PKCE) against Microsoft Entra ID.</li><li>Default scopes: <code>DeviceManagementApps.ReadWrite.All</code>, <code>User.Read</code>, <code>openid</code>, <code>profile</code>, and <code>offline_access</code>.</li><li>Access and refresh tokens are stored only on this PC in <code>graph.json</code>, encrypted with Windows DPAPI for the current Windows user.</li><li>Tokens are sent only to Microsoft identity and Microsoft Graph endpoints over HTTPS.</li><li><strong>Sign out</strong> deletes the local token file. An expired refresh token requires a new interactive sign-in.</li><li>After sign-in, InstallScout may call Microsoft Graph <code>/me</code> to show the signed-in account name in the UI.</li></ul>
+<p>InstallScout does not receive or store your Microsoft password.</p>
+<h2>Intune package and upload flow</h2>
+<p>Packaging and upload happen only when you choose those actions.</p>
+<ol><li><strong>Local package.</strong> InstallScout reads the installer you selected on this PC and can write a PSADT-based <code>.intunewin</code> package to a folder you choose. That stays on your PC until you upload it.</li><li><strong>Upload.</strong> After you sign in and confirm, InstallScout creates a Win32 app in <strong>your</strong> Intune tenant and uploads the encrypted package content through Microsoft Graph / Azure storage URLs issued for that tenant.</li><li><strong>Metadata sent with the upload</strong> includes values derived from the package and your choices, such as display name, publisher, version, install and uninstall commands, detection rules, return codes, optional icon, and optional supersedence of earlier apps you select.</li><li><strong>Who controls the uploaded data.</strong> After upload, the app and package are stored in your organization’s Microsoft Intune tenant and are subject to that tenant’s Microsoft agreements and retention. InstallScout does not keep a copy of the uploaded package on a separate InstallScout server.</li></ol>
+<h2>Other network requests</h2>
+<ul><li><strong>Update check.</strong> The program may ask GitHub for the latest public release of InstallScout. The request identifies the product and version. No installer files from your PC are uploaded for this check.</li><li><strong>Online silent-switch / update matching.</strong> When you use those features, only product name and publisher (and, when you confirm a mapping, a package id) are sent to public WinGet and Chocolatey sources, or read from the public WinGet catalogue. The installer binary is not uploaded for those lookups.</li><li><strong>WinGet manifest download.</strong> When you download an installer through a WinGet package id, InstallScout fetches the public manifest and then downloads the publisher’s installer URL, verifying the SHA256 before keeping the file.</li></ul>
+<h2>Contact</h2>
+<p>Questions about this policy: open an issue on <a href="https://github.com/mthorngaard/InstallScout-releases">https://github.com/mthorngaard/InstallScout-releases</a> or contact the publisher through GitHub at <a href="https://github.com/mthorngaard">https://github.com/mthorngaard</a>.</p>
+<p>This page is the product privacy policy referenced by the Windows Package Manager manifest <code>PrivacyUrl</code>.</p>
+    </article>
+    <footer>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.3/InstallScout-1.10.3.zip">Download 1.10.3 (.zip)</a> · <a href="./">InstallScout</a></p>
+    </footer>
+  </div>
+</body>
+</html>
