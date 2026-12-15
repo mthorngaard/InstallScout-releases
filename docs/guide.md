@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.10.7**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.7-gui). Danish: [vejledning.md](vejledning.md).
+Version **1.10.7**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.7-winget). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -23,11 +23,13 @@ Double-click `InstallScoutPortable.exe` or run `Start.bat`. No installation is r
 
 The download is **not code-signed**. Windows or company security may warn or block it. Choose Keep / Run anyway, ask IT to allow the file, or try it in a VM or Windows Sandbox without those policies.
 
-![Empty InstallScout window. Drop an installer here, with Add files and Add folder, and the steps Files, Analyze and Package](images/en/01-start.png)
+![Empty InstallScout window. Drop an installer here, with Add files, Add folder and Search WinGet, and the steps Files, Analyze and Package](images/en/01-start.png)
 
 Drop an installer on the window, or use **Add files** / **Add folder**. The empty start shows **Drop an installer here**, the add buttons, **Search WinGet…**, and the path **1 Analyze → 2 Test in Sandbox (optional) → 3 Package and upload to Intune**. EXE, MSI, MSIX and a whole folder can be dropped.
 
 **Search WinGet…** is on that row, and again next to **Files** once a file is open. Type a name or a package id, such as 7-Zip or Git.Git. InstallScout downloads that installer, checks the SHA256 in the WinGet manifest, and analyzes it. **Try in Sandbox**, **Intune package…** and **Upload to Intune…** then work as they do for a file you added yourself. The device does not need WinGet when Intune installs the app.
+
+![Search WinGet with Zip typed and 7-Zip selected. The list shows the name, version and package id](images/en/14-winget-soegning.png)
 
 Across the top: **1 Files**, **2 Analyze** and **3 Package**. The current step is highlighted. **Intune package…** and **Upload to Intune…** sit on the right. **Clear** and the gear **⚙** are in the header. **Try in Sandbox** sits under the silent command when a file is selected, and only does the work when Windows Sandbox is installed.
 

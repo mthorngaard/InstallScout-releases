@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.7**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.7-gui). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.7-gui).
+Version **1.10.7**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.7-winget). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.7-winget).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -23,11 +23,13 @@ Dobbeltklik `InstallScoutPortable.exe` eller kør `Start.bat`. Programmet kræve
 
 Downloadet er **ikke codesigned**. Windows eller virksomhedens sikkerhed kan advare eller blokere det. Vælg Behold / Kør alligevel, bed IT om at tillade filen, eller prøv den i en VM eller Windows Sandbox uden de politikker.
 
-![Tomt InstallScout-vindue. Drop an installer here, med Add files og Add folder, og trinnene Files, Analyze og Package](images/01-start.png)
+![Tomt InstallScout-vindue. Drop an installer here, med Add files, Add folder og Search WinGet, og trinnene Files, Analyze og Package](images/01-start.png)
 
 Træk en installer ind på vinduet, eller brug **Add files** / **Add folder**. Den tomme start viser **Drop an installer here**, tilføj-knapperne, **Search WinGet…** og forløbet **1 Analyze → 2 Test in Sandbox (optional) → 3 Package and upload to Intune**. EXE, MSI, MSIX og en hel mappe kan slippes.
 
 **Search WinGet…** står på samme række, og igen ved **Files**, når en fil er åben. Skriv et navn eller et pakke-id, for eksempel 7-Zip eller Git.Git. InstallScout henter installationsfilen, kontrollerer SHA256 i WinGet-manifestet og analyserer den. **Try in Sandbox**, **Intune package…** og **Upload to Intune…** virker derefter som for en fil, du selv har tilføjet. Enheden behøver ikke WinGet, når Intune installerer appen.
+
+![Search WinGet med Zip skrevet og 7-Zip valgt. Listen viser navn, version og pakke-id](images/14-winget-soegning.png)
 
 Øverst: **1 Files**, **2 Analyze** og **3 Package**. Det aktuelle trin er fremhævet. **Intune package…** og **Upload to Intune…** står til højre. **Clear** og tandhjulet **⚙** sidder i headeren. **Try in Sandbox** ligger under silent-kommandoen, når en fil er valgt, og kører kun, når Windows Sandbox er installeret.
 
