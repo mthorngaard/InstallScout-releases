@@ -1,12 +1,12 @@
 # InstallScout – quick start
 
-Version **1.10.6**. Fra en installer til en Win32-app i Intune. Programmet kører ikke installeren.
+Version **1.10.7**. Fra en installer til en Win32-app i Intune. Programmet kører ikke installeren.
 
-Den fulde vejledning er [vejledning.md](vejledning.md). [Find silent-switchene](find-silent-switche.md). Motorer, CLI og Graph står i [reference.md](reference.md). PDF: [InstallScout-quickstart.pdf](InstallScout-quickstart.pdf?v=1.10.6-gui).
+Den fulde vejledning er [vejledning.md](vejledning.md). [Find silent-switchene](find-silent-switche.md). Motorer, CLI og Graph står i [reference.md](reference.md). PDF: [InstallScout-quickstart.pdf](InstallScout-quickstart.pdf?v=1.10.7-gui).
 
 ## 1. Start
 
-Dobbeltklik `InstallScoutPortable.exe`. Der skal ikke installeres noget. Vinduet, der åbner, er på engelsk. Dansk findes i det klassiske layout via tandhjulet **⚙**. Træk en installer ind på vinduet, eller brug **Add files…**.
+Dobbeltklik `InstallScoutPortable.exe`. Der skal ikke installeres noget. Vinduet, der åbner, er på engelsk. Dansk findes i det klassiske layout via tandhjulet **⚙**. Træk en installer ind på vinduet, brug **Add files…**, eller klik **Search WinGet…**. Søgningen henter installationsfilen, kontrollerer SHA256 og analyserer den. Sandbox, Intune-pakken og upload virker derefter som for en lokal fil.
 
 Downloadet er **ikke codesigned**. Windows eller virksomhedens sikkerhed kan advare eller blokere det. Vælg Behold / Kør alligevel, bed IT om at tillade filen, eller prøv den i en VM eller Windows Sandbox uden de politikker.
 

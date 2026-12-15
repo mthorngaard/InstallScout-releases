@@ -1,12 +1,12 @@
 # InstallScout – quick start
 
-Version **1.10.6**. From an installer to a Win32 app in Intune. The program does not run the installer.
+Version **1.10.7**. From an installer to a Win32 app in Intune. The program does not run the installer.
 
-The full guide is [guide.md](guide.md). [Find the silent switches](find-silent-switches.md). Engines, the CLI, and Graph are in [reference-en.md](reference-en.md). PDF: [InstallScout-quickstart-en.pdf](InstallScout-quickstart-en.pdf?v=1.10.6-gui).
+The full guide is [guide.md](guide.md). [Find the silent switches](find-silent-switches.md). Engines, the CLI, and Graph are in [reference-en.md](reference-en.md). PDF: [InstallScout-quickstart-en.pdf](InstallScout-quickstart-en.pdf?v=1.10.7-gui).
 
 ## 1. Start
 
-Double-click `InstallScoutPortable.exe`. Nothing has to be installed. The window that opens is English. Danish is in the classic layout, from the gear **⚙**. Drop an installer on the window, or use **Add files…**.
+Double-click `InstallScoutPortable.exe`. Nothing has to be installed. The window that opens is English. Danish is in the classic layout, from the gear **⚙**. Drop an installer on the window, use **Add files…**, or click **Search WinGet…**. That search downloads the installer, checks its SHA256, and analyzes it. Sandbox, the Intune package, and upload then work as they do for a local file.
 
 The download is **not code-signed**. Windows or company security may warn or block it. Choose Keep / Run anyway, ask IT to allow the file, or try it in a VM or Windows Sandbox without those policies.
 

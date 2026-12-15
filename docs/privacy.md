@@ -1,7 +1,7 @@
 # InstallScout privacy policy
 
 Last updated: 15 December 2026  
-Product version covered: **1.10.6**
+Product version covered: **1.10.7**
 
 This policy describes how InstallScout handles data on the Windows PC where it runs, and which third parties receive data when you use the program. InstallScout is developed by mthorngaard. The public product site is [https://mthorngaard.github.io/InstallScout-releases/](https://mthorngaard.github.io/InstallScout-releases/).
 
