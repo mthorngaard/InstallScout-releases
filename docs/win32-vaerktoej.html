@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Win32-værktøj: byg en .intunewin og upload til Intune — InstallScout</title>
+  <meta name="description" content="Et Windows-værktøj til en Win32-app. InstallScout skriver silent install-kommandoen, bygger en PSADT .intunewin og uploader appen til Microsoft Intune. Installeren bliver ikke kørt.">
+  <link rel="canonical" href="https://mthorngaard.github.io/InstallScout-releases/docs/win32-vaerktoej.html">
+  <link rel="alternate" hreflang="en" href="https://mthorngaard.github.io/InstallScout-releases/docs/win32-app-tool.html">
+  <link rel="alternate" hreflang="da" href="https://mthorngaard.github.io/InstallScout-releases/docs/win32-vaerktoej.html">
+  <link rel="alternate" hreflang="x-default" href="https://mthorngaard.github.io/InstallScout-releases/docs/win32-app-tool.html">
+  <meta property="og:title" content="Win32-værktøj: byg en .intunewin og upload til Intune — InstallScout">
+  <meta property="og:description" content="Et Windows-værktøj til en Win32-app. InstallScout skriver silent install-kommandoen, bygger en PSADT .intunewin og uploader appen til Microsoft Intune. Installeren bliver ikke kørt.">
+  <meta property="og:url" content="https://mthorngaard.github.io/InstallScout-releases/docs/win32-vaerktoej.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="icon" href="../assets/installscout.png">
+  <link rel="stylesheet" href="../assets/docs.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Win32-værktøj: byg en .intunewin og upload til Intune — InstallScout",
+  "description": "Et Windows-værktøj til en Win32-app. InstallScout skriver silent install-kommandoen, bygger en PSADT .intunewin og uploader appen til Microsoft Intune. Installeren bliver ikke kørt.",
+  "inLanguage": "da",
+  "mainEntityOfPage": "https://mthorngaard.github.io/InstallScout-releases/docs/win32-vaerktoej.html",
+  "isPartOf": {
+    "@type": "SoftwareApplication",
+    "@id": "https://mthorngaard.github.io/InstallScout-releases/#app",
+    "name": "InstallScout",
+    "url": "https://mthorngaard.github.io/InstallScout-releases/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvilket værktøj bygger en Win32-app til Intune?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "InstallScout. Det skriver silent-kommandoen, bygger en .intunewin og kan uploade Win32-appen. Du kan også selv uploade den .intunewin i Intune-administrationscenteret."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Skal en Win32-app have silent install-switche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Intune-installationer skal køre uden dialoger. Silent-kommandoen er første trin, før pakken bygges."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kører værktøjet installeren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nej. Analysér læser filen. Prøv i Sandbox er valgfri og kører kommandoen i Windows Sandbox, ikke på denne pc."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvilke installere kan det pakke?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EXE, MSI, COM og MSIX. Silent-kommandoen følger motoren i den fil, du trækker ind i vinduet."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><img src="../assets/installscout.png" width="40" height="40" alt="">InstallScout</a>
+      <nav aria-label="Dokumentation"><a href="find-silent-switche.html">Find switche</a><a href="quickstart.html">Hurtig start</a><a href="vejledning.html">Vejledning</a><a href="reference.html">Reference</a><a href="silent-switche-pr-installer.html">Pr. installer</a><a href="win32-app-tool.html" hreflang="en">English</a></nav>
+    </header>
+    <article>
+<h1>Win32-værktøj: byg en .intunewin og upload til Intune</h1>
+<p>InstallScout er et Windows-værktøj til en Win32-app. Træk en EXE, MSI, COM eller MSIX ind. Det skriver silent install-kommandoen, bygger en PSADT <code>.intunewin</code> og kan uploade Win32-appen til Microsoft Intune.</p>
+<p>Version <strong>1.10.7</strong>.</p>
+<h2>Silent-kommandoen er første trin</h2>
+<p>En Win32-app i Intune skal installere uden dialoger. Silent-argumenterne afhænger af motoren, der har bygget filen. InstallScout læser installeren og skriver den kommando, før der pakkes noget. Installeren bliver ikke kørt.</p>
+<h2>Fra installer til Win32-app</h2>
+<ol><li><strong>Analysér</strong> — navngiver motoren og skriver silent-kommandoen. Installeren bliver ikke kørt.</li><li><strong>Intune-pakke</strong> — skriver en lokal <code>.intunewin</code> med PSADT, install, uninstall og detection.</li><li><strong>Upload til Intune</strong> — opretter Win32-appen med System eller User, et logo og valgfri supersedence.</li></ol>
+<h2>Hvad værktøjet skriver</h2>
+<ul><li>Silent install-kommandoen for motoren i filen</li><li>En lokal <code>.intunewin</code>, PSADT-kilden, <code>Intune.txt</code> og <code>Detection.ps1</code></li><li>Win32-appen i Intune, når du uploader, med install, uninstall, detection og et logo</li></ul>
+<h2>Fra en prompt</h2>
+<p>Samme vej uden vinduet:</p>
+<pre><code class="language-text">.\InstallScoutPortable.exe --cli &quot;C:\installers\setup.exe&quot; --intune &quot;C:\out&quot; --publish-intune</code></pre>
+<p>At finde silent-kommandoen og bygge den lokale pakke kræver ikke Azure-login. Upload gør. Det kræver en konto, der kan oprette Win32-apps, og engangs-admin-samtykke til <code>DeviceManagementApps.ReadWrite.All</code>.</p>
+<h2>Relaterede sider</h2>
+<p><a href="find-silent-switche.html">Find silent-switche</a> · <a href="upload-exe-til-intune.html">Upload en EXE til Intune</a> · <a href="intunewin-uden-content-prep-tool.html">.intunewin uden Content Prep</a> · <a href="psadt-intune-upload-da.html">PSADT Intune-upload</a> · <a href="vejledning.html">Vejledning</a></p>
+<h2>Ofte stillede spørgsmål</h2>
+<h3>Hvilket værktøj bygger en Win32-app til Intune?</h3>
+<p>InstallScout. Det skriver silent-kommandoen, bygger en .intunewin og kan uploade Win32-appen. Du kan også selv uploade den .intunewin i Intune-administrationscenteret.</p>
+<h3>Skal en Win32-app have silent install-switche?</h3>
+<p>Ja. Intune-installationer skal køre uden dialoger. Silent-kommandoen er første trin, før pakken bygges.</p>
+<h3>Kører værktøjet installeren?</h3>
+<p>Nej. Analysér læser filen. Prøv i Sandbox er valgfri og kører kommandoen i Windows Sandbox, ikke på denne pc.</p>
+<h3>Hvilke installere kan det pakke?</h3>
+<p>EXE, MSI, COM og MSIX. Silent-kommandoen følger motoren i den fil, du trækker ind i vinduet.</p>
+    </article>
+    <footer>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.7/InstallScout-1.10.7.zip">Hent 1.10.7 (.zip)</a> · <a href="../">InstallScout</a> · <a href="../privacy.html">Privacy</a></p>
+    </footer>
+  </div>
+</body>
+</html>

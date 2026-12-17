@@ -78,6 +78,7 @@ Upload to Intune also needs:
 ## Documentation
 
 **Find silent switches:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/find-silent-switches.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/find-silent-switche.html)  
+**Win32 app tool:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/win32-app-tool.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/win32-vaerktoej.html)  
 **Quick start:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/quickstart-en.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/quickstart.html)  
 **Guide:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/guide.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/vejledning.html)  
 **Technical reference:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/reference-en.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/reference.html)
