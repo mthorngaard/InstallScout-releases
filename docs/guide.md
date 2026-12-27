@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.10.9**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.9-walk). Danish: [vejledning.md](vejledning.md).
+Version **1.10.10**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.10-walk). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -81,7 +81,7 @@ The process ends with upload. The silent command is a middle step.
 4. Read the **Online** tab when it fills in. A confident local engine is kept if the catalog disagrees. A weak local guess is replaced when WinGet or Chocolatey has a matching product. On **none**, or when the local guess is weak, InstallScout reads a Silent Install HQ article and can use that switch when it matches the installer family. The button still only opens a name search.
 5. Open **Intune** and check **Install context** (System/User).
 6. Build an **Intune package** (local `.intunewin`). Test with `Invoke-AppDeployToolkit.exe`.
-7. **Upload to Intune** — the dialog opens tall enough to show the name, command, logo, supersedence and sign-in. One Edge profile is shown; open the field to pick another. **Sign in to Intune**, **Cancel** and **Upload** share that row.
+7. **Upload to Intune** — the dialog opens tall enough to show the name, command, logo, supersedence and sign-in. One Edge profile is shown; open the field to pick another. **Sign in to Intune**, **Sign out**, **Cancel** and **Upload** share that row.
 
 ### Try in Windows Sandbox
 
@@ -391,7 +391,7 @@ Test the source before upload:
 
 ### Step 2 — Upload to Intune
 
-Click **Upload to Intune…**. The dialog sizes itself so the content is visible without scrolling. One Edge profile is shown at the bottom. Open the field to pick another. **Sign in to Intune**, **Cancel** and **Upload** share that row.
+Click **Upload to Intune…**. The dialog sizes itself so the content is visible without scrolling. One Edge profile is shown at the bottom. Open the field to pick another. **Sign in to Intune**, **Sign out**, **Cancel** and **Upload** share that row.
 
 ![Upload to Intune with app logo, Choose file, Paste and Remove](images/en/09-send-logo.png)
 
@@ -411,7 +411,7 @@ Click **Upload to Intune…**. The dialog sizes itself so the content is visible
 4. Check the **app logo** (preview). Override with a file or paste if the automatic icon is wrong.
 5. Tenant and Client ID can stay empty: then *organizations* and Microsoft Graph PowerShell are used. InstallScout does **not** create an Entra app.
 6. **Edge profile for sign-in** shows the selected profile. The work profile is selected when it can be recognized. Open the list to pick another.
-7. **Sign in to Intune** — browser login (PKCE, localhost) in the selected Edge profile. Device code is not used, because Conditional Access often blocks it.
+7. **Sign in to Intune** — browser login (PKCE, localhost) in the selected Edge profile. Device code is not used, because Conditional Access often blocks it. **Sign out** deletes the saved session on this PC.
 8. After sign-in: optionally choose **supersedence** (see below). Nothing is selected automatically.
 9. **Upload** — creates the app, uploads `.intunewin`, sets detection, logo and optional supersedence. The status line shows progress.
 

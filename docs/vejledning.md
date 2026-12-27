@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.9**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.9-walk). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.9-walk).
+Version **1.10.10**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.10-walk). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.10-walk).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -81,7 +81,7 @@ Hele forløbet slutter med upload. Silent-kommandoen er et mellemtrin.
 4. Læs fanen **Online**, når den bliver udfyldt. En sikker lokal motor beholdes, hvis kataloget er uenigt. Et svagt lokalt gæt skiftes, når WinGet eller Chocolatey har et matchende produkt. Ved **none**, eller når det lokale gæt er svagt, læser InstallScout en Silent Install HQ-artikel og kan bruge den switch, når den matcher installeringsfamilien. Knappen åbner stadig kun en navnesøgning.
 5. Åbn **Intune** og tjek **Install context** (System/User).
 6. Lav **Intune-pakke** (lokal `.intunewin`). Test med `Invoke-AppDeployToolkit.exe`.
-7. **Upload til Intune** – dialogen åbner, så navn, kommando, logo, afløsning og login er med fra start. Én Edge-profil vises; fold feltet ud for at vælge en anden. **Log på Intune**, **Annuller** og **Upload** står på samme række.
+7. **Upload til Intune** – dialogen åbner, så navn, kommando, logo, afløsning og login er med fra start. Én Edge-profil vises; fold feltet ud for at vælge en anden. **Log på Intune**, **Log af**, **Annuller** og **Upload** står på samme række.
 
 ### Prøv i Windows Sandbox
 
@@ -391,7 +391,7 @@ Test kilden før upload:
 
 ### Trin 2 – Upload til Intune
 
-Klik **Upload til Intune…**. Dialogen tilpasser højden, så indholdet er synligt uden at scrolle. Nederst vises én Edge-profil. Fold feltet ud for at vælge en anden. **Log på Intune**, **Annuller** og **Upload** står på samme række.
+Klik **Upload til Intune…**. Dialogen tilpasser højden, så indholdet er synligt uden at scrolle. Nederst vises én Edge-profil. Fold feltet ud for at vælge en anden. **Log på Intune**, **Log af**, **Annuller** og **Upload** står på samme række.
 
 ![Upload til Intune med app-logo, Vælg fil, Indsæt og Fjern](images/09-send-logo.png)
 
@@ -411,7 +411,7 @@ Klik **Upload til Intune…**. Dialogen tilpasser højden, så indholdet er synl
 4. Tjek **app-logo** (preview). Overstyr med fil eller indsæt, hvis automatikken rammer forkert.
 5. Tenant og Client ID kan stå tomme: da bruges *organizations* og Microsoft Graph PowerShell. InstallScout opretter **ikke** en Entra-app.
 6. Feltet **Edge-profil til login** viser den valgte profil. Arbejdsprofilen vælges, når den kan genkendes. Fold listen ud for at vælge en anden.
-7. **Log på Intune** – browser-login (PKCE, localhost) i den valgte Edge-profil. Device code bruges ikke, fordi Conditional Access ofte blokerer det.
+7. **Log på Intune** – browser-login (PKCE, localhost) i den valgte Edge-profil. Device code bruges ikke, fordi Conditional Access ofte blokerer det. **Log af** sletter den gemte session på denne pc.
 8. Efter login: vælg evt. **supersedence** (se nedenfor). Ingenting vælges automatisk.
 9. **Upload** – opretter appen, uploader `.intunewin`, sætter detection, logo og evt. supersedence. Statuslinjen viser fremdrift.
 
