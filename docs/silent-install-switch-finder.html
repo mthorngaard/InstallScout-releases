@@ -52,7 +52,7 @@
       "name": "What is a silent install switch finder?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A tool that reads an installer and returns the argument that installs it with no dialogs. InstallScout does that for EXE, MSI, COM, and MSIX."
+        "text": "A tool that reads an installer and returns the argument that installs it with no dialogs. InstallScout does that for EXE, MSI, MSIX or APPX."
       }
     },
     {
@@ -83,7 +83,7 @@
     </header>
     <article>
 <h1>Silent install switch finder</h1>
-<p>A silent install switch is the argument that finishes setup with no dialogs. EXE files do not share one switch. InstallScout reads the EXE, MSI, COM, or MSIX, names the engine, and writes the command. The installer is not run.</p>
+<p>A silent install switch is the argument that finishes setup with no dialogs. EXE files do not share one switch. InstallScout reads the EXE, MSI, MSIX or APPX, names the engine, and writes the command. The installer is not run.</p>
 <p>Version <strong>1.10.12</strong>.</p>
 <h2>What the finder reads</h2>
 <p><code>setup.exe /?</code> is the usual first try, and many installers print nothing. InstallScout matches markers in the file and uses the silent form for that engine: Inno Setup, NSIS, MSI, InstallShield, WiX Burn, and the others below.</p>
@@ -103,7 +103,7 @@
 <h3>How do I find a silent install switch?</h3>
 <p>Drop the EXE or MSI on InstallScout and click Analyze. It names the engine and writes the silent command. You do not run the setup.</p>
 <h3>What is a silent install switch finder?</h3>
-<p>A tool that reads an installer and returns the argument that installs it with no dialogs. InstallScout does that for EXE, MSI, COM, and MSIX.</p>
+<p>A tool that reads an installer and returns the argument that installs it with no dialogs. InstallScout does that for EXE, MSI, MSIX or APPX.</p>
 <h3>Is there one silent switch for every EXE?</h3>
 <p>No. Inno Setup uses /VERYSILENT. NSIS uses /S. InstallShield uses /s /v&quot;/qn&quot;. An MSI uses msiexec /i &quot;{file}&quot; /qn. WiX Burn uses /quiet.</p>
 <h3>Does the finder run the installer?</h3>

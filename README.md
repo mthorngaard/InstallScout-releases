@@ -2,7 +2,7 @@
 
 Public page: [mthorngaard.github.io/InstallScout-releases](https://mthorngaard.github.io/InstallScout-releases/)
 
-Find silent install switches for a Windows app without running the installer. InstallScout reads an EXE, MSI, COM, or MSIX, names the engine, and writes the silent command. It can then build a PSAppDeployToolkit (PSADT) `.intunewin` package and upload the Win32 app to Microsoft Intune.
+Find silent install switches for a Windows app without running the installer. InstallScout reads an EXE, MSI, MSIX or APPX, names the engine, and writes the silent command. It can then build a PSAppDeployToolkit (PSADT) `.intunewin` package and upload the Win32 app to Microsoft Intune.
 
 **What's new in 1.10.12.** **Upload to Intune can assign the new app.** Choose Required or Available, and All devices, All users, or one group, with an optional Include or Exclude filter. You can also copy the assignments of the app being replaced. The default is still Do not assign. The app logo is taken from an MSIX or AppX package as well.
 
@@ -72,7 +72,7 @@ Upload to Intune also needs:
 
 - Microsoft Edge. Sign-in opens in an Edge profile.
 - An account that can create Win32 apps. In Microsoft Entra, that is the **Intune Administrator** role. In Intune role-based access control, **Application Manager** is enough. A custom role with the same app permissions works too.
-- One-time admin consent in the tenant for the Graph permission `DeviceManagementApps.ReadWrite.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Sign-in uses the public Microsoft Graph PowerShell client unless you set another Client ID. InstallScout does not create an app registration.
+- One-time admin consent in the tenant for the Graph permission `DeviceManagementApps.ReadWrite.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Sign-in uses the public Microsoft Graph PowerShell client unless you set another Client ID. InstallScout does not create an app registration.
 - Conditional Access can still block that sign-in.
 
 ## Documentation

@@ -51,7 +51,7 @@
 <p>Ved start sendes et anonymt kald til Aptabase i EU (<code>eu.aptabase.com</code>) med version og sprog. Når vinduet åbner, sendes et kald mere, som kun siger, om det er det klassiske eller det nye layout. Filnavne og stier sendes ikke. <code>INSTALLSCOUT_USAGE=0</code> slår kaldet fra.</p>
 <p>Vil du have den i Start-menuen, så kør <code>portable\Install.bat</code>. Den portable exe bliver liggende og kan stadig kopieres for sig selv.</p>
 <h2>2. Analysér</h2>
-<ol><li><strong>Tilføj filer…</strong> og vælg en EXE, MSI, COM eller MSIX.</li><li>Klik <strong>Analysér</strong>.</li></ol>
+<ol><li><strong>Tilføj filer…</strong> og vælg en EXE, MSI, MSIX eller APPX.</li><li>Klik <strong>Analysér</strong>.</li></ol>
 <p>Den grønne kommando ombrydes over tre linjer. Fillisten farver sikkerheden og viser <strong>Analyseret</strong>, <strong>Pakket</strong> eller <strong>Byg igen</strong>. Under kommandoen kan der ligge <strong>Foreslåede switche</strong>. Sæt flueben for at tage en switch med, og fjern det for at tage den ud. <code>/install</code> og <code>/norestart</code> sættes ikke på automatisk. Inno beholder <code>/NORESTART</code>.</p>
 <p>Ret linjen, eller skriv et ekstra flag under <strong>Ekstra switche</strong> og klik <strong>Tilføj</strong>. <strong>Prøv i Sandbox</strong> er valgfri og vises kun, når Windows Sandbox er installeret. Den kører silent-kommandoen og detection-scriptet uden at installere på denne pc. Du kan bygge pakken og uploade, mens testen kører.</p>
 <h2>3. Pak</h2>

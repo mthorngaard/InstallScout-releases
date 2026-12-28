@@ -16,7 +16,7 @@ Vil du have den i Start-menuen, så kør `portable\Install.bat`. Den portable ex
 
 ## 2. Analysér
 
-1. **Tilføj filer…** og vælg en EXE, MSI, COM eller MSIX.
+1. **Tilføj filer…** og vælg en EXE, MSI, MSIX eller APPX.
 2. Klik **Analysér**.
 
 Den grønne kommando ombrydes over tre linjer. Fillisten farver sikkerheden og viser **Analyseret**, **Pakket** eller **Byg igen**. Under kommandoen kan der ligge **Foreslåede switche**. Sæt flueben for at tage en switch med, og fjern det for at tage den ud. `/install` og `/norestart` sættes ikke på automatisk. Inno beholder `/NORESTART`.

@@ -52,7 +52,7 @@
       "name": "Hvad er en silent switch finder?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Et værktøj, der læser en installer og returnerer argumentet, der installerer den uden dialoger. InstallScout gør det for EXE, MSI, COM og MSIX."
+        "text": "Et værktøj, der læser en installer og returnerer argumentet, der installerer den uden dialoger. InstallScout gør det for EXE, MSI, MSIX eller APPX."
       }
     },
     {
@@ -83,7 +83,7 @@
     </header>
     <article>
 <h1>Silent switch finder</h1>
-<p>En silent install-switch er argumentet, der får setup til at køre færdigt uden dialoger. EXE-filer deler ikke én switch. InstallScout læser EXE, MSI, COM eller MSIX, navngiver motoren og skriver kommandoen. Installeren bliver ikke kørt.</p>
+<p>En silent install-switch er argumentet, der får setup til at køre færdigt uden dialoger. EXE-filer deler ikke én switch. InstallScout læser EXE, MSI, MSIX eller APPX, navngiver motoren og skriver kommandoen. Installeren bliver ikke kørt.</p>
 <p>Version <strong>1.10.12</strong>.</p>
 <h2>Hvad finderen læser</h2>
 <p><code>setup.exe /?</code> er det sædvanlige første forsøg, og mange installere skriver ingenting. InstallScout matcher mærker i filen og bruger silent-formen for den motor: Inno Setup, NSIS, MSI, InstallShield, WiX Burn og de øvrige nedenfor.</p>
@@ -103,7 +103,7 @@
 <h3>Hvordan finder jeg en silent install-switch?</h3>
 <p>Træk EXE- eller MSI-filen ind i InstallScout, og klik Analysér. Det navngiver motoren og skriver silent-kommandoen. Du kører ikke setup.</p>
 <h3>Hvad er en silent switch finder?</h3>
-<p>Et værktøj, der læser en installer og returnerer argumentet, der installerer den uden dialoger. InstallScout gør det for EXE, MSI, COM og MSIX.</p>
+<p>Et værktøj, der læser en installer og returnerer argumentet, der installerer den uden dialoger. InstallScout gør det for EXE, MSI, MSIX eller APPX.</p>
 <h3>Findes der én silent-switch til alle EXE-filer?</h3>
 <p>Nej. Inno Setup bruger /VERYSILENT. NSIS bruger /S. InstallShield bruger /s /v&quot;/qn&quot;. En MSI bruger msiexec /i &quot;{file}&quot; /qn. WiX Burn bruger /quiet.</p>
 <h3>Kører finderen installeren?</h3>

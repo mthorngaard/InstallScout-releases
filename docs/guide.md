@@ -1,6 +1,6 @@
 # InstallScout – user guide
 
-InstallScout takes a Windows installer **all the way to Intune**. You give it an EXE, MSI, COM or MSIX. It does not run the installer — it analyzes the file, lets you edit the silent command, builds a local `.intunewin` and **uploads the Win32 app** with install, uninstall, detection and app logo.
+InstallScout takes a Windows installer **all the way to Intune**. You give it an EXE, MSI, MSIX or APPX. It does not run the installer — it analyzes the file, lets you edit the silent command, builds a local `.intunewin` and **uploads the Win32 app** with install, uninstall, detection and app logo.
 
 Silent switches are one step. The destination is the package in Intune.
 
@@ -25,7 +25,7 @@ The download is **not code-signed**. Windows or company security may warn or blo
 
 ![Empty InstallScout window. Drop an installer here, with Add files, Add folder and Search WinGet, and the steps Files, Analyze and Package](images/en/01-start.png)
 
-Drop an installer on the window, or use **Add files** / **Add folder**. The empty start shows **Drop an installer here**, the add buttons, **Search WinGet…**, and the path **1 Analyze → 2 Test in Sandbox (optional) → 3 Package and upload to Intune**. EXE, MSI, MSIX and a whole folder can be dropped.
+Drop an installer on the window, or use **Add files** / **Add folder**. The empty start shows **Drop an installer here**, the add buttons, **Search WinGet…**, and the path **1 Analyze → 2 Test in Sandbox (optional) → 3 Package and upload to Intune**. EXE, MSI, MSIX or APPX, and a whole folder, can be dropped.
 
 **Search WinGet…** is on that row, and again next to **Files** once a file is open. Type a name or a package id, such as 7-Zip or Git.Git. InstallScout downloads that installer, checks the SHA256 in the WinGet manifest, and analyzes it. **Try in Sandbox**, **Intune package…** and **Upload to Intune…** then work as they do for a file you added yourself. The device does not need WinGet when Intune installs the app.
 
@@ -40,7 +40,7 @@ Across the top: **1 Files**, **2 Analyze** and **3 Package**. The current step i
 
 | Button | Action |
 |---|---|
-| Add files… / Add folder… | Choose EXE, MSI, COM, MSIX |
+| Add files… / Add folder… | Choose EXE, MSI, MSIX or APPX |
 | Search WinGet… | Download a package from the WinGet catalogue, check its SHA256, and analyze it |
 | **Analyze** | Read the file locally |
 | **Analyze** | Read the file locally, then look up WinGet and Chocolatey (name/vendor only) |

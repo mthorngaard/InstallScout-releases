@@ -68,7 +68,7 @@
       "name": "Hvilke installere kan det pakke?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "EXE, MSI, COM og MSIX. Silent-kommandoen følger motoren i den fil, du trækker ind i vinduet."
+        "text": "EXE, MSI, MSIX eller APPX. Silent-kommandoen følger motoren i den fil, du trækker ind i vinduet."
       }
     }
   ]
@@ -83,7 +83,7 @@
     </header>
     <article>
 <h1>Win32-værktøj: byg en .intunewin og upload til Intune</h1>
-<p>InstallScout er et Windows-værktøj til en Win32-app. Træk en EXE, MSI, COM eller MSIX ind. Det skriver silent install-kommandoen, bygger en PSADT <code>.intunewin</code> og kan uploade Win32-appen til Microsoft Intune.</p>
+<p>InstallScout er et Windows-værktøj til en Win32-app. Træk en EXE, MSI, MSIX eller APPX ind. Det skriver silent install-kommandoen, bygger en PSADT <code>.intunewin</code> og kan uploade Win32-appen til Microsoft Intune.</p>
 <p>Version <strong>1.10.12</strong>.</p>
 <h2>Silent-kommandoen er første trin</h2>
 <p>En Win32-app i Intune skal installere uden dialoger. Silent-argumenterne afhænger af motoren, der har bygget filen. InstallScout læser installeren og skriver den kommando, før der pakkes noget. Installeren bliver ikke kørt.</p>
@@ -105,7 +105,7 @@
 <h3>Kører værktøjet installeren?</h3>
 <p>Nej. Analysér læser filen. Prøv i Sandbox er valgfri og kører kommandoen i Windows Sandbox, ikke på denne pc.</p>
 <h3>Hvilke installere kan det pakke?</h3>
-<p>EXE, MSI, COM og MSIX. Silent-kommandoen følger motoren i den fil, du trækker ind i vinduet.</p>
+<p>EXE, MSI, MSIX eller APPX. Silent-kommandoen følger motoren i den fil, du trækker ind i vinduet.</p>
     </article>
     <footer>
       <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.12/InstallScout-1.10.12.zip">Hent 1.10.12 (.zip)</a> · <a href="../">InstallScout</a> · <a href="../privacy.html">Privacy</a></p>

@@ -107,7 +107,7 @@
     </header>
     <article>
 <h1>Find silent-switche og upload til Intune</h1>
-<p>For at finde silent-switchene til en app giver du InstallScout installeren. Programmet læser EXE-, MSI-, COM- eller MSIX-filen, navngiver motoren og skriver silent-kommandoen. Installeren bliver ikke kørt. Ud fra den kommando bygger <strong>Intune-pakke</strong> en lokal <code>.intunewin</code>, og <strong>Upload til Intune</strong> sender Win32-appen.</p>
+<p>For at finde silent-switchene til en app giver du InstallScout installeren. Programmet læser EXE-, MSI-, MSIX- eller APPX-filen, navngiver motoren og skriver silent-kommandoen. Installeren bliver ikke kørt. Ud fra den kommando bygger <strong>Intune-pakke</strong> en lokal <code>.intunewin</code>, og <strong>Upload til Intune</strong> sender Win32-appen.</p>
 <p>En silent-switch er et argument, der får setup til at køre færdigt uden dialoger. MSI-filer deler parametre til <code>msiexec</code>. EXE-filer gør ikke. Argumenterne afhænger af motoren, der har bygget filen: Inno Setup, NSIS, InstallShield, WiX Burn og de øvrige nedenfor.</p>
 <p>Version <strong>1.10.12</strong>. Alle motorer, afinstallation og valgfri flag står i <a href="reference.html">reference.html</a>. Vejen fra kommandoen til en Win32-app i Intune står i <a href="vejledning.html">vejledning.html</a>.</p>
 <h2>Sådan finder du switchene</h2>

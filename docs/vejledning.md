@@ -1,6 +1,6 @@
 # InstallScout – vejledning
 
-InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det en EXE, MSI, COM eller MSIX. Det kører ikke installeren – det analyserer filen, lader dig rette silent-kommandoen, laver en lokal `.intunewin` og **uploader Win32-appen** med install, uninstall, detection og app-logo.
+InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det en EXE, MSI, MSIX eller APPX. Det kører ikke installeren – det analyserer filen, lader dig rette silent-kommandoen, laver en lokal `.intunewin` og **uploader Win32-appen** med install, uninstall, detection og app-logo.
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
@@ -25,7 +25,7 @@ Downloadet er **ikke codesigned**. Windows eller virksomhedens sikkerhed kan adv
 
 ![Tomt InstallScout-vindue. Drop an installer here, med Add files, Add folder og Search WinGet, og trinnene Files, Analyze og Package](images/01-start.png)
 
-Træk en installer ind på vinduet, eller brug **Add files** / **Add folder**. Den tomme start viser **Drop an installer here**, tilføj-knapperne, **Search WinGet…** og forløbet **1 Analyze → 2 Test in Sandbox (optional) → 3 Package and upload to Intune**. EXE, MSI, MSIX og en hel mappe kan slippes.
+Træk en installer ind på vinduet, eller brug **Add files** / **Add folder**. Den tomme start viser **Drop an installer here**, tilføj-knapperne, **Search WinGet…** og forløbet **1 Analyze → 2 Test in Sandbox (optional) → 3 Package and upload to Intune**. EXE, MSI, MSIX eller APPX, og en hel mappe, kan slippes.
 
 **Search WinGet…** står på samme række, og igen ved **Files**, når en fil er åben. Skriv et navn eller et pakke-id, for eksempel 7-Zip eller Git.Git. InstallScout henter installationsfilen, kontrollerer SHA256 i WinGet-manifestet og analyserer den. **Try in Sandbox**, **Intune package…** og **Upload to Intune…** virker derefter som for en fil, du selv har tilføjet. Enheden behøver ikke WinGet, når Intune installerer appen.
 
@@ -40,7 +40,7 @@ Træk en installer ind på vinduet, eller brug **Add files** / **Add folder**. D
 
 | Knap | Funktion |
 |---|---|
-| Tilføj filer / mappe | Vælg EXE, MSI, COM, MSIX |
+| Tilføj filer / mappe | Vælg EXE, MSI, MSIX eller APPX |
 | Search WinGet… | Hent en pakke fra WinGet-kataloget, kontrollér SHA256 og analysér den |
 | **Analysér** | Lokal læsning af filen |
 | **Analysér** | Læser filen lokalt og slår derefter op i WinGet og Chocolatey (kun navn/vendor) |

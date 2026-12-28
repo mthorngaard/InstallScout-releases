@@ -88,7 +88,7 @@
 <h2>Hvad Content Prep gør og ikke gør</h2>
 <p>Content Prep pakker de filer, du allerede har klar. Du vælger stadig silent install-linjen, afinstallationslinjen, detection, installationskontekst, og du opretter stadig Win32-appen i Intune-portalen. InstallScout skriver de felter ud fra filanalysen og uploader via Microsoft Graph.</p>
 <h2>Sådan får du en .intunewin med InstallScout</h2>
-<ol><li>Træk EXE, MSI, COM eller MSIX ind i InstallScout, og klik <strong>Analysér</strong>. Silent-kommandoen kommer frem. Installeren bliver ikke kørt.</li><li>Klik <strong>Intune-pakke</strong>, og vælg en mappe. Det skriver en lokal <code>.intunewin</code>, PSADT-kilden, <code>Intune.txt</code> og <code>Detection.ps1</code>.</li><li>Valgfrit: klik <strong>Upload til Intune</strong> for at oprette Win32-appen med install, uninstall, detection og et logo.</li></ol>
+<ol><li>Træk EXE, MSI, MSIX eller APPX ind i InstallScout, og klik <strong>Analysér</strong>. Silent-kommandoen kommer frem. Installeren bliver ikke kørt.</li><li>Klik <strong>Intune-pakke</strong>, og vælg en mappe. Det skriver en lokal <code>.intunewin</code>, PSADT-kilden, <code>Intune.txt</code> og <code>Detection.ps1</code>.</li><li>Valgfrit: klik <strong>Upload til Intune</strong> for at oprette Win32-appen med install, uninstall, detection og et logo.</li></ol>
 <h2>Samme .intunewin-format</h2>
 <p>Filen er den krypterede Win32-payload, Intune forventer. Du kan uploade den selv i Intune-administrationscenteret, eller lade InstallScout uploade den. Du behøver ikke <code>IntuneWinAppUtil.exe</code> på maskinen.</p>
 <h2>Fra en prompt</h2>

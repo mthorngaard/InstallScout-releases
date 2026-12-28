@@ -16,7 +16,7 @@ To put it on the Start menu, run `portable\Install.bat`. The portable exe stays 
 
 ## 2. Analyze
 
-1. **Add files…** and choose an EXE, MSI, COM, or MSIX.
+1. **Add files…** and choose an EXE, MSI, MSIX or APPX.
 2. Click **Analyze**.
 
 The green command wraps over three lines. The file list colors confidence and shows **Analyzed**, **Packaged**, or **Rebuild**. **Suggested switches** may appear under the command. Tick a switch to add it, and untick to remove it. `/install` and `/norestart` are not added automatically. Inno keeps `/NORESTART`.

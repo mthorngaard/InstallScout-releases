@@ -88,7 +88,7 @@
 <h2>What Content Prep does and does not do</h2>
 <p>Content Prep packages the files you already prepared. You still choose the silent install line, the uninstall line, detection, install context, and you still create the Win32 app in the Intune portal. InstallScout writes those fields from the file analysis and uploads through Microsoft Graph.</p>
 <h2>How to get an .intunewin with InstallScout</h2>
-<ol><li>Drop the EXE, MSI, COM, or MSIX on InstallScout and click <strong>Analyze</strong>. The silent command appears. The installer is not run.</li><li>Click <strong>Intune package</strong> and choose a folder. That writes a local <code>.intunewin</code>, the PSADT source, <code>Intune.txt</code>, and <code>Detection.ps1</code>.</li><li>Optional: click <strong>Upload to Intune</strong> to create the Win32 app with install, uninstall, detection, and a logo.</li></ol>
+<ol><li>Drop the EXE, MSI, MSIX or APPX on InstallScout and click <strong>Analyze</strong>. The silent command appears. The installer is not run.</li><li>Click <strong>Intune package</strong> and choose a folder. That writes a local <code>.intunewin</code>, the PSADT source, <code>Intune.txt</code>, and <code>Detection.ps1</code>.</li><li>Optional: click <strong>Upload to Intune</strong> to create the Win32 app with install, uninstall, detection, and a logo.</li></ol>
 <h2>Same .intunewin format</h2>
 <p>The file is the encrypted Win32 payload Intune expects. You can upload it in the Intune admin center yourself, or let InstallScout upload it. You do not need <code>IntuneWinAppUtil.exe</code> on the machine.</p>
 <h2>From a prompt</h2>

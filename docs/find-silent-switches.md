@@ -1,6 +1,6 @@
 # Find silent install switches and upload to Intune
 
-To find the silent switches for an app, give InstallScout the installer. It reads the EXE, MSI, COM, or MSIX, names the engine, and writes the silent command. The installer is not run. From that command, **Intune package** builds a local `.intunewin`, and **Upload to Intune** sends the Win32 app.
+To find the silent switches for an app, give InstallScout the installer. It reads the EXE, MSI, MSIX or APPX, names the engine, and writes the silent command. The installer is not run. From that command, **Intune package** builds a local `.intunewin`, and **Upload to Intune** sends the Win32 app.
 
 A silent switch is an argument that finishes setup with no dialogs. MSI installers share `msiexec` parameters. EXE installers do not. The arguments depend on the engine that built the file: Inno Setup, NSIS, InstallShield, WiX Burn, and the others below.
 
