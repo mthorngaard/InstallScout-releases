@@ -1,8 +1,8 @@
 # InstallScout – quick start
 
-Version **1.10.11**. From an installer to a Win32 app in Intune. The program does not run the installer.
+Version **1.10.12**. From an installer to a Win32 app in Intune. The program does not run the installer.
 
-The full guide is [guide.md](guide.md). [Find the silent switches](find-silent-switches.md). Engines, the CLI, and Graph are in [reference-en.md](reference-en.md). PDF: [InstallScout-quickstart-en.pdf](InstallScout-quickstart-en.pdf?v=1.10.11-walk).
+The full guide is [guide.md](guide.md). [Find the silent switches](find-silent-switches.md). Engines, the CLI, and Graph are in [reference-en.md](reference-en.md). PDF: [InstallScout-quickstart-en.pdf](InstallScout-quickstart-en.pdf?v=1.10.12-walk).
 
 ## 1. Start
 
@@ -35,7 +35,7 @@ Click **Upload to Intune…**.
 
 1. Edit **Name in Intune** if Company Portal should not show the product name and version.
 2. Leave **System** unless the app is per user (typically Squirrel).
-3. Check the logo. It comes from the EXE or MSI when the package has one. Otherwise choose a file, paste an image, or remove the logo.
+3. Check the logo. It comes from the EXE, MSI, or MSIX when the package has one. Otherwise choose a file, paste an image, or remove the logo.
 4. The field shows one Edge profile. Open it to pick another, then click **Sign in to Intune**. Wait until it says *Signed in as …*. Sign-in is bound to the tenant and Client ID.
 5. Optionally pick older apps under supersedence. Nothing is selected beforehand. **Update** installs over the old app. **Replace** uninstalls it first.
 6. **Assignment** stays on **Do not assign**. **Assign** chooses Required or Available, and All devices, All users, or one group. When an older app is selected, **Use the same assignments as the app being replaced** copies its assignments.
@@ -49,7 +49,7 @@ Requirement: an account that can create Win32 apps (**Intune Administrator**, or
 .\InstallScoutPortable.exe --cli .\setup.exe --intune C:\out\intune --publish-intune --icon .\logo.png
 ```
 
-Without `--icon`, the icon is taken from the EXE or MSI when one is present.
+Without `--icon`, the icon is taken from the EXE, MSI, or MSIX when one is present.
 
 ## Detection, in short
 

@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.11**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.11-walk). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.11-walk).
+Version **1.10.12**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.12-walk). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.12-walk).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -348,7 +348,7 @@ Det, der lander i Intune, er en Win32-app med:
 - install- og uninstall-kommando (`Invoke-AppDeployToolkit.exe … Silent`)
 - custom detection-script (`Detection.ps1`, 64-bit PowerShell). Se **Detection** nedenfor.
 - **Install context** (System eller User – forhåndsudfyldt, kan overstyres)
-- **App-logo** (`largeIcon` i Company Portal – fra EXE, MSI, fil eller udklipsholder)
+- **App-logo** (`largeIcon` i Company Portal – fra EXE, MSI, MSIX, fil eller udklipsholder)
 - Minimum OS **Windows 10 22H2**, **60** minutter, genstart **No specific action**
 
 ### Trin 1 – lokal Intune-pakke
@@ -397,7 +397,7 @@ Klik **Upload til Intune…**. På en bred skærm har dialogen to kolonner: navn
 
 **Logo**
 
-- InstallScout henter logoet fra EXE’en, fra MSI’ens Icon-tabel, eller fra `logo.png` / `icon.ico` ved siden af filen.
+- InstallScout henter logoet fra EXE’en, fra MSI’ens Icon-tabel, fra MSIX/AppX-pakkens logo, eller fra `logo.png` / `icon.ico` ved siden af filen.
 - **Vælg fil…** – PNG, JPEG, ICO, GIF eller BMP.
 - **Indsæt** (Ctrl+V) – billede eller fil fra udklipsholderen.
 - **Fjern** – upload uden logo.
@@ -451,7 +451,7 @@ Efter succes åbnes et link til appen i Intune-portalen.
 | Minimum OS | Windows 10 22H2 |
 | Max runtime | 60 minutter |
 | Restart | No specific action (`suppress`) |
-| Logo | `largeIcon` (PNG/JPEG fra EXE, MSI, fil eller udklipsholder) |
+| Logo | `largeIcon` (PNG/JPEG fra EXE, MSI, MSIX, fil eller udklipsholder) |
 | Supersedence | Valgfrit: **Update** eller **Replace** mod op til 10 ældre Win32-apps |
 
 ### Nyt layout (beta)
@@ -520,7 +520,7 @@ Hvis du ændrer installationsfilens navn, produktkode eller programnavn manuelt,
 .\InstallScoutPortable.exe --cli .\setup.exe --intune C:\out\intune --publish-intune --icon .\logo.png
 ```
 
-`--publish-intune` kræver `--intune` (lokal pakke først), ligesom i GUI. Uden `--icon` trækkes logoet fra EXE eller MSI, hvis pakken har et.
+`--publish-intune` kræver `--intune` (lokal pakke først), ligesom i GUI. Uden `--icon` trækkes logoet fra EXE, MSI eller MSIX, hvis pakken har et.
 
 ### Login og rettigheder
 

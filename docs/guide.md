@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.10.11**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.11-walk). Danish: [vejledning.md](vejledning.md).
+Version **1.10.12**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.12-walk). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -348,7 +348,7 @@ What lands in Intune is a Win32 app with:
 - install and uninstall command (`Invoke-AppDeployToolkit.exe … Silent`)
 - custom detection script (`Detection.ps1`, 64-bit PowerShell). See **Detection** below.
 - **Install context** (System or User — prefilled, can be overridden)
-- **App logo** (`largeIcon` in Company Portal — from the EXE, MSI, a file, or the clipboard)
+- **App logo** (`largeIcon` in Company Portal — from the EXE, MSI, MSIX, a file, or the clipboard)
 - Minimum OS **Windows 10 22H2**, **60** minutes, restart **No specific action**
 
 ### Step 1 — local Intune package
@@ -397,7 +397,7 @@ Click **Upload to Intune…**. On a wide screen the dialog uses two columns: nam
 
 **Logo**
 
-- InstallScout takes the logo from the EXE, from the MSI Icon table, or from `logo.png` / `icon.ico` next to the file.
+- InstallScout takes the logo from the EXE, from the MSI Icon table, from the MSIX/AppX package logo, or from `logo.png` / `icon.ico` next to the file.
 - **Choose file…** — PNG, JPEG, ICO, GIF or BMP.
 - **Paste** (Ctrl+V) — image or file from the clipboard.
 - **Remove** — upload without a logo.
@@ -451,7 +451,7 @@ After success, a link to the app in the Intune portal opens.
 | Minimum OS | Windows 10 22H2 |
 | Max runtime | 60 minutes |
 | Restart | No specific action (`suppress`) |
-| Logo | `largeIcon` (PNG/JPEG from EXE, MSI, file or clipboard) |
+| Logo | `largeIcon` (PNG/JPEG from EXE, MSI, MSIX, file or clipboard) |
 | Supersedence | Optional: **Update** or **Replace** against up to 10 older Win32 apps |
 | Assignment | Optional: Required or Available, to All devices, All users, or one group, with an optional filter. Default: not assigned |
 
@@ -521,7 +521,7 @@ Changing the installer name, product code or program name by hand can make the i
 .\InstallScoutPortable.exe --cli .\setup.exe --intune C:\out\intune --publish-intune --icon .\logo.png
 ```
 
-`--publish-intune` requires `--intune` (local package first), same as in the GUI. Without `--icon`, the logo is taken from the EXE or MSI when the package has one.
+`--publish-intune` requires `--intune` (local package first), same as in the GUI. Without `--icon`, the logo is taken from the EXE, MSI, or MSIX when the package has one.
 
 ### Sign-in and permissions
 
