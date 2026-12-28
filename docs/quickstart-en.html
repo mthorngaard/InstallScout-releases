@@ -43,8 +43,8 @@
     </header>
     <article>
 <h1>InstallScout – quick start</h1>
-<p>Version <strong>1.10.10</strong>. From an installer to a Win32 app in Intune. The program does not run the installer.</p>
-<p>The full guide is <a href="guide.html">guide.html</a>. <a href="find-silent-switches.html">Find the silent switches</a>. Engines, the CLI, and Graph are in <a href="reference-en.html">reference-en.html</a>. PDF: <a href="InstallScout-quickstart-en.pdf?v=1.10.10-walk">InstallScout-quickstart-en.pdf</a>.</p>
+<p>Version <strong>1.10.11</strong>. From an installer to a Win32 app in Intune. The program does not run the installer.</p>
+<p>The full guide is <a href="guide.html">guide.html</a>. <a href="find-silent-switches.html">Find the silent switches</a>. Engines, the CLI, and Graph are in <a href="reference-en.html">reference-en.html</a>. PDF: <a href="InstallScout-quickstart-en.pdf?v=1.10.11-walk">InstallScout-quickstart-en.pdf</a>.</p>
 <h2>1. Start</h2>
 <p>Double-click <code>InstallScoutPortable.exe</code>. Nothing has to be installed. The window that opens is English. Danish is in the classic layout, from the gear <strong>⚙</strong>. Drop an installer on the window, use <strong>Add files…</strong>, or click <strong>Search WinGet…</strong>. That search downloads the installer, checks its SHA256, and analyzes it. Sandbox, the Intune package, and upload then work as they do for a local file.</p>
 <p>The download is <strong>not code-signed</strong>. Windows or company security may warn or block it. Choose Keep / Run anyway, ask IT to allow the file, or try it in a VM or Windows Sandbox without those policies.</p>
@@ -59,8 +59,8 @@
 <p><strong>Upload to Intune</strong> stays grey until the package exists. If you change the command afterwards, build the package again.</p>
 <h2>4. Upload</h2>
 <p>Click <strong>Upload to Intune…</strong>.</p>
-<ol><li>Edit <strong>Name in Intune</strong> if Company Portal should not show the product name and version.</li><li>Leave <strong>System</strong> unless the app is per user (typically Squirrel).</li><li>Check the logo. It comes from the EXE or MSI when the package has one. Otherwise choose a file, paste an image, or remove the logo.</li><li>The field shows one Edge profile. Open it to pick another, then click <strong>Sign in to Intune</strong>. Wait until it says <em>Signed in as …</em>. Sign-in is bound to the tenant and Client ID.</li><li>Optionally pick older apps under supersedence. Nothing is selected beforehand. <strong>Update</strong> installs over the old app. <strong>Replace</strong> uninstalls it first.</li><li>Click <strong>Upload</strong>.</li></ol>
-<p>Requirement: an account that can create Win32 apps (<strong>Intune Administrator</strong>, or the Intune role <strong>Application Manager</strong>) and admin consent for <code>DeviceManagementApps.ReadWrite.All</code>. InstallScout does not create its own app.</p>
+<ol><li>Edit <strong>Name in Intune</strong> if Company Portal should not show the product name and version.</li><li>Leave <strong>System</strong> unless the app is per user (typically Squirrel).</li><li>Check the logo. It comes from the EXE or MSI when the package has one. Otherwise choose a file, paste an image, or remove the logo.</li><li>The field shows one Edge profile. Open it to pick another, then click <strong>Sign in to Intune</strong>. Wait until it says <em>Signed in as …</em>. Sign-in is bound to the tenant and Client ID.</li><li>Optionally pick older apps under supersedence. Nothing is selected beforehand. <strong>Update</strong> installs over the old app. <strong>Replace</strong> uninstalls it first.</li><li><strong>Assignment</strong> stays on <strong>Do not assign</strong>. <strong>Assign</strong> chooses Required or Available, and All devices, All users, or one group. When an older app is selected, <strong>Use the same assignments as the app being replaced</strong> copies its assignments.</li><li>Click <strong>Upload</strong>. If assignment fails, the app stays in Intune.</li></ol>
+<p>Requirement: an account that can create Win32 apps (<strong>Intune Administrator</strong>, or the Intune role <strong>Application Manager</strong>) and admin consent for <code>DeviceManagementApps.ReadWrite.All</code>. Assigning to one group also needs <code>Group.Read.All</code>. An assignment filter needs <code>DeviceManagementConfiguration.Read.All</code>. InstallScout does not create its own app.</p>
 <h2>The same run from the command line</h2>
 <pre><code class="language-powershell">.\InstallScoutPortable.exe --cli .\setup.exe --intune C:\out\intune --publish-intune --icon .\logo.png</code></pre>
 <p>Without <code>--icon</code>, the icon is taken from the EXE or MSI when one is present.</p>
@@ -69,7 +69,7 @@
 <ul><li>An MSI is matched on its product code.</li><li>An EXE is matched on name, publisher, and version. The version must be the same or newer.</li><li><code>Logi Options+ Installer</code> matches <code>Logi Options+</code>. <code>Logitech, Inc.</code> matches <code>Logitech</code>.</li></ul>
     </article>
     <footer>
-      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.10/InstallScout-1.10.10.zip">Download 1.10.10 (.zip)</a> · <a href="../">InstallScout</a> · <a href="../privacy.html">Privacy</a></p>
+      <p><a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.11/InstallScout-1.10.11.zip">Download 1.10.11 (.zip)</a> · <a href="../">InstallScout</a> · <a href="../privacy.html">Privacy</a></p>
     </footer>
   </div>
 </body>

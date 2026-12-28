@@ -1,6 +1,6 @@
 # InstallScout – technical reference
 
-Version **1.10.10**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.10-walk).
+Version **1.10.11**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.11-walk).
 
 InstallScout does not run the installer. It reads the file, builds a silent command, wraps PSADT 4.1.8 as `.intunewin`, and creates a Win32 app.
 
@@ -10,7 +10,7 @@ InstallScout does not run the installer. It reads the file, builds a silent comm
 
 An engine is recognized from byte markers in the file, PE section names, and sibling files. The highest score wins. `base_confidence` below is the starting value before extra evidence is added.
 
-Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, unknown EXE) are unpacked locally when the outer file has no reliable silent line. An archive with two or more different MSIs keeps the outer file. Clean engines such as Inno, NSIS, Wacom, and DDPM are not unpacked. InstallScout ships a bundled 7-Zip Extra `7za` for 7z payloads, so a system 7-Zip install is not required.
+Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, unknown EXE) are unpacked locally when the outer file has no reliable silent line. An archive with two or more MSIs that have different product names keeps the outer file. Copies of the same product, for language or architecture, use the inner MSI. Clean engines such as Inno, NSIS, Wacom, and DDPM are not unpacked. InstallScout ships a bundled 7-Zip Extra `7za` for 7z payloads, so a system 7-Zip install is not required.
 
 `/install` is not added. It is already the default for WiX Burn. `/norestart` is not added either. Inno Setup keeps its own `/NORESTART`.
 
@@ -49,7 +49,7 @@ Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, unknown EXE) are unpa
 - **Advanced Installer.** `/S` and `/VERYSILENT` typically produce *Invalid command line*.
 - **DDPM.** `/Silent` is not InstallShield `/s /v"/qn"`.
 - **Wacom.** The download is a 7-Zip SFX, but silent is `/s` on the EXE, not `-y`.
-- **Self Extractor.** An outer `/sAll`, `--silent`, or `/silent` is kept. The Adobe-style chain becomes `"file" /sAll /rs /rps /msi /quiet` when `/sAll` or `/rps` is in the file. With no outer silent flag, the inner MSI/EXE is unpacked. Two or more different inner MSIs keep the outer file.
+- **Self Extractor.** An outer `/sAll`, `--silent`, or `/silent` is kept. The Adobe-style chain becomes `"file" /sAll /rs /rps /msi /quiet` when `/sAll` or `/rps` is in the file. With no outer silent flag, the inner MSI/EXE is unpacked. Two or more inner MSIs with different product names keep the outer file. Copies of the same product use the inner MSI.
 - **Citrix Receiver and Workspace.** Silent is `/silent` on the outer EXE. A manifest that says per-user sets user context. `/noreboot` is an optional switch.
 - **Squirrel.** Usually per-user. Context becomes User.
 - **ClickOnce.** No silent template. Packaging for Intune is not a reliable target.
@@ -173,11 +173,11 @@ OAuth 2.0 authorization code with PKCE. Device code is not used. A local HTTP li
 | Authority | `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize` and `/token` |
 | Default tenant | `organizations` |
 | Default client | `14d82eec-204b-4c2f-b7e8-296a70dab67e` (Microsoft Graph PowerShell, public client) |
-| Scopes | `DeviceManagementApps.ReadWrite.All`, `User.Read`, `offline_access`, `openid`, `profile` |
+| Scopes | `DeviceManagementApps.ReadWrite.All`, `User.Read`, `Group.Read.All`, `DeviceManagementConfiguration.Read.All`, `offline_access`, `openid`, `profile` |
 | Token file | `%LOCALAPPDATA%\InstallScout\graph.json`, Windows DPAPI for the current user (`ISC1`). Bound to the tenant and Client ID. Plaintext is deleted. **Sign out** and uninstall delete this file and leave the other settings |
 | Refresh | Refresh token. A 401 is retried once after refresh. An expired session deletes the token file. A different tenant or Client ID does not reuse the session |
 
-A custom Client ID must be a public client with redirect `http://localhost` and the same permission. InstallScout does not create an app registration. The signed-in user must be able to create Win32 apps. The Entra role Intune Administrator, or the Intune role Application Manager, includes that. The tenant still needs admin consent for `DeviceManagementApps.ReadWrite.All`.
+A custom Client ID must be a public client with redirect `http://localhost` and the same permission. InstallScout does not create an app registration. The signed-in user must be able to create Win32 apps. The Entra role Intune Administrator, or the Intune role Application Manager, includes that. The tenant still needs admin consent for `DeviceManagementApps.ReadWrite.All`. Assigning to one group also needs admin consent for `Group.Read.All`. An assignment filter needs admin consent for `DeviceManagementConfiguration.Read.All`. After those permissions are granted, Sign out and sign in again.
 
 ### Create and upload
 
@@ -228,6 +228,10 @@ Search is `GET /deviceAppManagement/mobileApps` with `$filter=startswith(display
 
 At most 10 targets. The GUI selects nothing automatically. The CLI with `--supersede` selects apps whose names look like the product.
 
+### Assignment
+
+The upload dialog leaves the new app unassigned unless you choose otherwise. **Assign** creates a Graph assignment with intent `required` or `available`, and a target of all devices, all users, or one group. A Windows assignment filter can be included or excluded. **Use the same assignments as the app being replaced** copies the assignments of the selected older app. If two older apps disagree, the copy is refused. Assignment runs after the app is created. If it fails, the app stays in Intune and the dialog shows the error. Group names need `Group.Read.All`. Filters need `DeviceManagementConfiguration.Read.All`.
+
 Portal link after success:
 
 ```text
@@ -244,7 +248,7 @@ The button runs the current silent command inside a new Windows Sandbox, then th
 
 The command must contain the installer path. A package folder (the setup plus MSI, CAB, prerequisites, or a subfolder the installer needs) is mapped read-only at `C:\InstallScout\Installer`. A file directly in Downloads, Desktop, Documents, the OneDrive root, Temp, or the user profile is copied into the sandbox work folder, so the parent folder is not shared. That still applies when the folder has been redirected. A subfolder there, for example `Downloads\PSADT - CutePDF`, is still a package folder. The work folder is writable. Networking is enabled. On a PC with free RAM, the sandbox gets up to 8 GB of memory instead of the 4 GB default ceiling. Only one Windows Sandbox can run at a time. Closing the sandbox discards it. If you close it before a result comes back, the button turns back on so you can change the command and run it again. Nothing is installed on this PC.
 
-The sandbox also lists the programs the installer added: new `.exe` files under Program Files and `%LOCALAPPDATA%\Programs`, written to `processes.txt`. The Update check window uses that list as suggestions for programs to close.
+The sandbox writes the programs the installer added to `processes.txt`: new `.exe` files under Program Files and `%LOCALAPPDATA%\Programs`. The upgrade test shows the upgrade result. Programs to close are entered in the field by hand.
 
 ### Upgrade test
 
@@ -274,5 +278,5 @@ Source: the WinGet community repository `microsoft/winget-pkgs`. Nothing but the
 - **Installer.** The first `https` installer that fits architecture and scope, of type MSI, WiX, Burn, Inno, NSIS, EXE, MSIX, or APPX. The download is refused without a SHA256 and deleted when the hash does not match. Files go to `<folder>\_winget\<Id>\<version>\`.
 - **Package.** The manifest overrides the display name, publisher, version, silent switches, and MSI product code. Detection uses the Apps & features name from the manifest. A product code is used only when it is a GUID.
 - **Inventory.** `GET /deviceAppManagement/mobileApps` with a Win32 filter, without `$select`, so Graph returns `displayVersion`. Read only. Versions are compared by their leading dotted number. A product is *outdated*, *current*, *ahead*, *unknown*, *unmatched*, or *error*.
-- **Supersedence.** The tenant's apps are grouped by name without version. Everything older than the new app is added as `update`, at most 10, newest first.
+- **Supersedence.** The tenant's apps are grouped by name without version, and then by package ID. *Java 8* and *Java 8 Update 491* become one product when both point at `Oracle.JavaRuntimeEnvironment`. Everything older than the new app is added as `update`, at most 10, newest first. A guess is refused when the product and the package name different years, or when the architecture does not match.
 - **Close programs.** With names set, PSADT's `Show-ADTInstallationWelcome` gets the names in `AppProcessesToClose`, `DeferDays = 3`, `DeferRunInterval = 4h`, and `CloseProcessesCountdown = 600`. The install line is `-DeployMode Auto`. PSADT exits with `1602` on a deferral. For these packages, Graph `returnCodes` has `1602` as `retry`.

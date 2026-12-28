@@ -1,8 +1,8 @@
 # InstallScout – quick start
 
-Version **1.10.10**. Fra en installer til en Win32-app i Intune. Programmet kører ikke installeren.
+Version **1.10.11**. Fra en installer til en Win32-app i Intune. Programmet kører ikke installeren.
 
-Den fulde vejledning er [vejledning.md](vejledning.md). [Find silent-switchene](find-silent-switche.md). Motorer, CLI og Graph står i [reference.md](reference.md). PDF: [InstallScout-quickstart.pdf](InstallScout-quickstart.pdf?v=1.10.10-walk).
+Den fulde vejledning er [vejledning.md](vejledning.md). [Find silent-switchene](find-silent-switche.md). Motorer, CLI og Graph står i [reference.md](reference.md). PDF: [InstallScout-quickstart.pdf](InstallScout-quickstart.pdf?v=1.10.11-walk).
 
 ## 1. Start
 

@@ -1,6 +1,6 @@
 # InstallScout – teknisk reference
 
-Version **1.10.10**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.10-walk).
+Version **1.10.11**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.11-walk).
 
 InstallScout kører ikke installeren. Den læser filen, bygger en silent-kommando, pakker PSADT 4.1.8 til `.intunewin` og opretter en Win32-app.
 
@@ -10,7 +10,7 @@ InstallScout kører ikke installeren. Den læser filen, bygger en silent-kommand
 
 En motor genkendes på byte-markører i filen, PE-sektioner og søskendefiler. Den motor med højest score vinder. `base_confidence` nedenfor er startværdien, før ekstra bevis lægges til.
 
-Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, ukendt EXE) pakkes ud lokalt, når den ydre fil ikke selv har en pålidelig silent-linje. Et arkiv med to eller flere forskellige MSI-filer beholder den ydre fil. Rene motorer som Inno, NSIS, Wacom og DDPM pakkes ikke ud. InstallScout medbringer 7-Zip Extra `7za` til 7z-payloads, så system-7-Zip ikke er påkrævet.
+Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, ukendt EXE) pakkes ud lokalt, når den ydre fil ikke selv har en pålidelig silent-linje. Et arkiv med to eller flere MSI-filer, der har forskellige produktnavne, beholder den ydre fil. Kopier af samme produkt, til sprog eller arkitektur, bruger den indre MSI. Rene motorer som Inno, NSIS, Wacom og DDPM pakkes ikke ud. InstallScout medbringer 7-Zip Extra `7za` til 7z-payloads, så system-7-Zip ikke er påkrævet.
 
 `/install` sættes ikke på. Det er allerede standard for WiX Burn. `/norestart` sættes heller ikke på. Inno Setup beholder sin egen `/NORESTART`.
 
@@ -49,7 +49,7 @@ Wrappers (7-Zip SFX, WinRAR SFX, IExpress, Self Extractor, ukendt EXE) pakkes ud
 - **Advanced Installer.** `/S` og `/VERYSILENT` giver typisk *Invalid command line*.
 - **DDPM.** `/Silent` er ikke InstallShield `/s /v"/qn"`.
 - **Wacom.** Den downloadede fil er en 7-Zip SFX, men silent er `/s` på EXE’en, ikke `-y`.
-- **Self Extractor.** Ydre `/sAll`, `--silent` eller `/silent` beholdes. Adobe-kæden bliver `"fil" /sAll /rs /rps /msi /quiet`, når `/sAll` eller `/rps` står i filen. Uden ydre silent-flag udpakkes den indre MSI/EXE. To eller flere forskellige indre MSI-filer beholder den ydre fil.
+- **Self Extractor.** Ydre `/sAll`, `--silent` eller `/silent` beholdes. Adobe-kæden bliver `"fil" /sAll /rs /rps /msi /quiet`, når `/sAll` eller `/rps` står i filen. Uden ydre silent-flag udpakkes den indre MSI/EXE. To eller flere indre MSI-filer med forskellige produktnavne beholder den ydre fil. Kopier af samme produkt bruger den indre MSI.
 - **Citrix Receiver og Workspace.** Silent er `/silent` på den ydre EXE. Et manifest, der siger per-user, sætter user context. `/noreboot` er en valgfri switch.
 - **Squirrel.** Installerer som regel per bruger. Context bliver User.
 - **ClickOnce.** Ingen silent-skabelon. Intune-pakning er ikke et pålideligt mål.
@@ -173,7 +173,7 @@ OAuth 2.0 authorization code med PKCE. Device code bruges ikke. En lokal HTTP-ly
 | Authority | `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize` og `/token` |
 | Standard-tenant | `organizations` |
 | Standard-klient | `14d82eec-204b-4c2f-b7e8-296a70dab67e` (Microsoft Graph PowerShell, offentlig klient) |
-| Scopes | `DeviceManagementApps.ReadWrite.All`, `User.Read`, `offline_access`, `openid`, `profile` |
+| Scopes | `DeviceManagementApps.ReadWrite.All`, `User.Read`, `Group.Read.All`, `DeviceManagementConfiguration.Read.All`, `offline_access`, `openid`, `profile` |
 | Tokenfil | `%LOCALAPPDATA%\InstallScout\graph.json`, Windows DPAPI for den aktuelle bruger (`ISC1`). Bundet til tenant og Client ID. Klartekst slettes. **Log af** og afinstallation sletter filen og lader de øvrige indstillinger blive |
 | Fornyelse | Refresh-token. Et 401 prøves én gang efter refresh. Udløbet session sletter tokenfilen. En anden tenant eller et andet Client ID genbruger ikke sessionen |
 
@@ -244,7 +244,7 @@ Knappen kører den aktuelle silent-kommando i en ny Windows Sandbox og derefter 
 
 Kommandoen skal indeholde stien til installeren. En pakkemappe (setup plus MSI, CAB, prerequisites eller en undermappe som installeren bruger) mappes skrivebeskyttet til `C:\InstallScout\Installer`. En fil direkte i Overførsler, Skrivebord, Dokumenter, OneDrive-roden, Temp eller brugerprofilen kopieres ind i Sandbox-arbejdsmappen, så den overliggende mappe ikke deles. Det gælder også, når mappen er flyttet. En undermappe der, for eksempel `Overførsler\PSADT - CutePDF`, er stadig en pakkemappe. Arbejdsmappen kan skrives til. Netværk er slået til. På en pc med ledig RAM får Sandbox op til 8 GB hukommelse i stedet for standardloftet på 4 GB. Der kan kun køre én Windows Sandbox ad gangen. Når Sandbox lukkes, kasseres den. Lukker du den, før et resultat kommer tilbage, tændes knappen igen, så du kan rette kommandoen og køre den igen. Der installeres ingenting på denne pc.
 
-Sandboxen viser også de programmer, installeren har lagt på: nye `.exe`-filer under Program Files og `%LOCALAPPDATA%\Programs`, skrevet til `processes.txt`. Opdateringsvinduet bruger listen som forslag til programmer, der skal lukkes.
+Sandboxen skriver de programmer, installeren har lagt på, til `processes.txt`: nye `.exe`-filer under Program Files og `%LOCALAPPDATA%\Programs`. Opgraderingstesten viser resultatet af opgraderingen. Programmer, der skal lukkes, skriver du selv i feltet.
 
 ### Opgraderingstest
 
@@ -274,5 +274,5 @@ Kilde: WinGets fællesrepository `microsoft/winget-pkgs`. Kun produktnavn, udgiv
 - **Installer.** Den første `https`-installer, der passer til arkitektur og scope, af typen MSI, WiX, Burn, Inno, NSIS, EXE, MSIX eller APPX. Downloaden afvises uden SHA256 og slettes, når hashen ikke passer. Filerne ligger i `<mappe>\_winget\<Id>\<version>\`.
 - **Pakke.** Manifestet overstyrer visningsnavn, udgiver, version, silent-switche og MSI-produktkode. Detection bruger navnet fra Apps og funktioner i manifestet. En produktkode bruges kun, når den er et GUID.
 - **Inventar.** `GET /deviceAppManagement/mobileApps` med Win32-filter og uden `$select`, så Graph returnerer `displayVersion`. Kun læsning. Versioner sammenlignes på det indledende punktum-adskilte tal. Et produkt er *outdated*, *current*, *ahead*, *unknown*, *unmatched* eller *error*.
-- **Supersedence.** Tenantens apps grupperes efter navn uden version. Alt ældre end den nye app tilføjes som `update`, højst 10, nyeste først.
+- **Supersedence.** Tenantens apps grupperes efter navn uden version, og derefter efter pakke-id. *Java 8* og *Java 8 Update 491* bliver ét produkt, når begge peger på `Oracle.JavaRuntimeEnvironment`. Alt ældre end den nye app tilføjes som `update`, højst 10, nyeste først. Et gæt afvises, når produktnavn og pakke nævner forskellige årstal, eller når arkitekturen ikke passer.
 - **Luk programmer.** Med navne sat får PSADTs `Show-ADTInstallationWelcome` navnene i `AppProcessesToClose`, `DeferDays = 3`, `DeferRunInterval = 4h` og `CloseProcessesCountdown = 600`. Install line er `-DeployMode Auto`. PSADT afslutter med `1602` ved udsættelse. For disse pakker har Graph `returnCodes` `1602` som `retry`.

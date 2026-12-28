@@ -4,7 +4,7 @@ To find the silent switches for an app, give InstallScout the installer. It read
 
 A silent switch is an argument that finishes setup with no dialogs. MSI installers share `msiexec` parameters. EXE installers do not. The arguments depend on the engine that built the file: Inno Setup, NSIS, InstallShield, WiX Burn, and the others below.
 
-Version **1.10.10**. Every engine, uninstall command, and optional flag is in [reference-en.md](reference-en.md). The path from that command to an Intune Win32 app is in [guide.md](guide.md).
+Version **1.10.11**. Every engine, uninstall command, and optional flag is in [reference-en.md](reference-en.md). The path from that command to an Intune Win32 app is in [guide.md](guide.md).
 
 ## How to find the switches
 
@@ -39,7 +39,7 @@ The file stays on the machine. After the local result, WinGet and Chocolatey are
 
 1. **Analyze** — InstallScout writes the silent command. The installer is not run.
 2. **Intune package** — a local `.intunewin` with install, uninstall, and detection.
-3. **Upload to Intune** — the Win32 app, with System or User, a logo, and optional supersedence.
+3. **Upload to Intune** — the Win32 app, with System or User, a logo, optional supersedence, and optional assignment.
 
 Finding the switches does not need an Azure sign-in. Upload does. The steps in the window are in the [guide](guide.md).
 
@@ -55,7 +55,7 @@ Suggested switches under the command are optional flags from the file or the eng
 
 ## When the file is only a wrapper
 
-A 7-Zip SFX, WinRAR SFX, IExpress package, or some self-extractors have no reliable silent line of their own. InstallScout unpacks the inner setup locally and uses that command. When that archive holds two or more different MSIs, the outer file stays, because one component is not the whole product. Citrix Receiver and Citrix Workspace use `/silent` on the outer EXE. Inno Setup, NSIS, Wacom, and Dell Display and Peripheral Manager are not unpacked.
+A 7-Zip SFX, WinRAR SFX, IExpress package, or some self-extractors have no reliable silent line of their own. InstallScout unpacks the inner setup locally and uses that command. When that archive holds two or more MSIs with different product names, the outer file stays, because one component is not the whole product. Copies of the same product, for language or architecture, use the inner MSI. Citrix Receiver and Citrix Workspace use `/silent` on the outer EXE. Inno Setup, NSIS, Wacom, and Dell Display and Peripheral Manager are not unpacked.
 
 An outer `/sAll`, `--silent`, or `/silent` is kept. An Adobe-style self-extractor becomes `"{file}" /sAll /rs /rps /msi /quiet` when `/sAll` or `/rps` is in the file.
 

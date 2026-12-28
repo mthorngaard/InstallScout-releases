@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.10**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.10-walk). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.10-walk).
+Version **1.10.11**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.11-walk). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.11-walk).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -81,7 +81,7 @@ Hele forløbet slutter med upload. Silent-kommandoen er et mellemtrin.
 4. Læs fanen **Online**, når den bliver udfyldt. En sikker lokal motor beholdes, hvis kataloget er uenigt. Et svagt lokalt gæt skiftes, når WinGet eller Chocolatey har et matchende produkt. Ved **none**, eller når det lokale gæt er svagt, læser InstallScout en Silent Install HQ-artikel og kan bruge den switch, når den matcher installeringsfamilien. Knappen åbner stadig kun en navnesøgning.
 5. Åbn **Intune** og tjek **Install context** (System/User).
 6. Lav **Intune-pakke** (lokal `.intunewin`). Test med `Invoke-AppDeployToolkit.exe`.
-7. **Upload til Intune** – dialogen åbner, så navn, kommando, logo, afløsning og login er med fra start. Én Edge-profil vises; fold feltet ud for at vælge en anden. **Log på Intune**, **Log af**, **Annuller** og **Upload** står på samme række.
+7. **Upload til Intune** – på en bred skærm står navn, kommando, kontekst og logo ved siden af afløsning og tildeling. Én Edge-profil vises; fold feltet ud for at vælge en anden. **Log på Intune**, **Log af**, **Annuller** og **Upload** står på samme række.
 
 ### Prøv i Windows Sandbox
 
@@ -176,7 +176,7 @@ I PSADT-pakken startes en InstallShield-linje med anførselstegn via `cmd /d /s 
 - Hvis `/sAll` eller `/rps` står i filen, bliver linjen `"fil.exe" /sAll /rs /rps /msi /quiet`.
 - Hvis `--silent` eller `/silent` står i filen, bruges den dialect i stedet.
 - Hvis der ikke er et ydre silent-flag, udpakkes den indre MSI/EXE, og de switche bruges.
-- Hvis arkivet indeholder to eller flere forskellige MSI-filer, beholdes den ydre fil. En af MSI-filerne er en komponent, ikke hele produktet. Citrix Receiver og Citrix Workspace bruger `"fil.exe" /silent`. Når pakkens eget manifest siger per-user, bliver context User.
+- Hvis arkivet indeholder to eller flere MSI-filer med forskellige produktnavne, beholdes den ydre fil. En af MSI-filerne er en komponent, ikke hele produktet. Citrix Receiver og Citrix Workspace bruger `"fil.exe" /silent`. Når pakkens eget manifest siger per-user, bliver context User. Kopier af samme produkt, til sprog eller arkitektur, er ikke komponenter. Så bruger InstallScout den indre MSI. ipvision Connect installeres fra `softphone_x64.msi`.
 - UI kan stadig vise *Adobe Self Extractor* som motor-navn (fra VersionInfo). **Produktet** til Intune og online-søgning er det rigtige navn eller filstammen (`AcroRdrDC`), ikke wrapper-etiketten.
 
 **Andre typiske lokale defaults**
@@ -391,7 +391,7 @@ Test kilden før upload:
 
 ### Trin 2 – Upload til Intune
 
-Klik **Upload til Intune…**. Dialogen tilpasser højden, så indholdet er synligt uden at scrolle. Nederst vises én Edge-profil. Fold feltet ud for at vælge en anden. **Log på Intune**, **Log af**, **Annuller** og **Upload** står på samme række.
+Klik **Upload til Intune…**. På en bred skærm har dialogen to kolonner: navn, kommandoer, kontekst og logo til venstre, supersedence og tildeling til højre. På en smal skærm er der én kolonne, og indholdet kan scrolles. Nederst vises én Edge-profil. Fold feltet ud for at vælge en anden. **Log på Intune**, **Log af**, **Annuller** og **Upload** står på samme række.
 
 ![Upload til Intune med app-logo, Vælg fil, Indsæt og Fjern](images/09-send-logo.png)
 
@@ -413,7 +413,8 @@ Klik **Upload til Intune…**. Dialogen tilpasser højden, så indholdet er synl
 6. Feltet **Edge-profil til login** viser den valgte profil. Arbejdsprofilen vælges, når den kan genkendes. Fold listen ud for at vælge en anden.
 7. **Log på Intune** – browser-login (PKCE, localhost) i den valgte Edge-profil. Device code bruges ikke, fordi Conditional Access ofte blokerer det. **Log af** sletter den gemte session på denne pc.
 8. Efter login: vælg evt. **supersedence** (se nedenfor). Ingenting vælges automatisk.
-9. **Upload** – opretter appen, uploader `.intunewin`, sætter detection, logo og evt. supersedence. Statuslinjen viser fremdrift.
+9. **Tildeling** står på **Tildel ikke**. **Tildel** vælger Required eller Available, og All devices, All users eller én gruppe. Et filter kan sættes til Include eller Exclude, når tenanten har Windows-filtre. Når en app er valgt under supersedence, kan **Brug samme tildelinger som den app, der afløses** kopiere dens tildelinger. Den sidst valgte gruppe huskes.
+10. **Upload** – opretter appen, uploader `.intunewin`, sætter detection, logo, evt. supersedence og evt. tildeling. Statuslinjen viser fremdrift. Fejler tildelingen, bliver appen stående.
 
 ### Supersedence
 
@@ -468,12 +469,12 @@ Programmer som Git, 7-Zip, Notepad++ og Firefox kræver en ny Win32-app, hver ga
 ![Opdateringer til tredjepartsprogrammer (beta): Git og Notepad++ er bagud, ClickShare er bagud, men skal hentes manuelt, 7-Zip er opdateret](images/13-opdateringstjek.png)
 
 0. **Log på Intune** – øverst i vinduet. Den viser den loggede konto eller *Ikke logget på*. Vælg Edge-profilen til Microsoft-login, og skriv en tenant, hvis du ikke bruger `organizations`. **Tjek Intune** logger selv på, når det er nødvendigt, med de samme valg.
-1. **Tjek Intune** – logger på, læser dine Win32-apps med visningsversion og samler versioner af samme produkt (*Git 2.40.0* og *Git 2.45.0* er ét produkt). Hvert produkt matches mod en pakke, og den nyeste version vises ved siden af din. WinGet kommer først: listen over alle WinGet-pakker hentes en gang i døgnet og matches på denne pc, så der ikke skal bruges en søgetjeneste, og `winget.exe` ikke behøver at være installeret. Har WinGet intet, spørges Chocolatey, og kun når navnet er identisk. Kun produktnavne sendes, og kun til Chocolatey.
-2. Matchet er et gæt ud fra navn og udgiver, og listen skriver **(gæt)**. **Sæt pakke-ID…** bekræfter det. Skriv et WinGet-ID som `Git.Git`, eller `choco:clickshare-desktop` for Chocolatey. InstallScout husker valget. Et tomt ID glemmer det. Produkter med *Intet match* er som regel leverandør- eller egenudviklet software, som ingen af kataloger har. Bekræft et af dem selv, hvis du kender dets pakke.
+1. **Tjek Intune** – logger på, læser dine Win32-apps med visningsversion og samler versioner af samme produkt (*Git 2.40.0* og *Git 2.45.0* er ét produkt). Apps med forskellige navne bliver også én række, når de peger på samme pakke, fx *Java 8* og *Java 8 Update 491*. Rækken viser den nyeste version i Intune. Ligger en ældre app der stadig, står navnet i status. Hvert produkt matches mod en WinGet-pakke, og den nyeste version vises ved siden af din. Listen over alle WinGet-pakker hentes en gang i døgnet og matches på denne pc, så der ikke skal bruges en søgetjeneste, og `winget.exe` ikke behøver at være installeret. Vinduet viser produkter med en WinGet-pakke, også dem der allerede er opdateret. Produkter uden en WinGet-pakke er skjult. Sæt flueben i **Vis produkter uden en WinGet-pakke** for at se dem. Kun produktnavne slås op.
+2. Matchet er et gæt ud fra navn og udgiver, og listen skriver **(gæt)**. **Sæt pakke-ID…** bekræfter det. Skriv et WinGet-ID som `Git.Git`, eller `choco:clickshare-desktop` for Chocolatey. InstallScout husker valget. Et tomt ID glemmer det. En bekræftet Chocolatey-pakke bliver på listen. For at knytte et skjult produkt: vis produkterne uden WinGet-pakke, markér rækken, og sæt pakke-ID.
 3. **Byg opdatering** – henter installeren fra manifestet og kontrollerer dens **SHA256**. En fil, der ikke passer, bliver slettet, og der bygges ikke noget. Manifestet giver også silent-switche, det præcise navn og den udgiver, som *Apps og funktioner* viser, versionen og MSI-produktkoden. Detection passer dermed til produktet i stedet for et gæt. Pakken skrives til din Intune-mappe. Downloaden ligger i undermappen `_winget`.
 4. **Bed brugerne lukke disse programmer** – valgfrit. Skriv navne som `git, code`. Install command kører så med `-DeployMode Auto`: en dialog, når nogen er logget på, og silent, når ingen er. Brugerne kan udsætte i op til tre dage, og de bliver spurgt igen efter fire timer. Derefter lukkes programmerne efter en nedtælling på ti minutter. Appen får også returkoden `1602` som *retry*, så en udsættelse ikke tæller som en mislykket installation. Uden navne er pakken silent som før.
-5. **Test opgradering i Sandbox** – installerer den version, Intune har nu (forrige WinGet-version, når den er væk; består dens download ikke SHA256-kontrollen, fordi leverandøren har udskiftet filen, prøves de næste ældre versioner, højst tre), derefter den nye, og kører det nye detection-script før og efter. Detection skal sige *ikke installeret* først og *installeret* til sidst. Resultatet navngiver problemet: den gamle version blev ikke installeret, detection er for løs (Intune ville aldrig opdatere), opgraderingen fejlede, eller detection finder ikke den nye version (Intune ville blive ved med at geninstallere). Testen viser også de programmer, den nye version har lagt på. De kommer i feltet til programmer, der skal lukkes, når det er tomt.
-6. **Upload og supersede…** – uploader appen og superseder de tidligere versioner i samme produktgruppe som **Update**, højst 10.
+5. **Test opgradering i Sandbox** – installerer den version, Intune har nu (forrige WinGet-version, når den er væk; består dens download ikke SHA256-kontrollen, fordi leverandøren har udskiftet filen, prøves de næste ældre versioner, højst tre), derefter den nye, og kører det nye detection-script før og efter. Detection skal sige *ikke installeret* først og *installeret* til sidst. Resultatet navngiver problemet: den gamle version blev ikke installeret, detection er for løs (Intune ville aldrig opdatere), opgraderingen fejlede, eller detection finder ikke den nye version (Intune ville blive ved med at geninstallere).
+6. **Upload og supersede…** – logger på, spørger om tildeling, uploader appen og superseder de tidligere versioner i samme produktgruppe som **Update**, højst 10. Tildelingen er den samme som ved en almindelig upload.
 
 Grænser:
 
@@ -481,7 +482,7 @@ Grænser:
 - Chocolatey er mest en kilde til den nyeste version. En Chocolatey-pakke kan kun bygges, når dens installscript henter én MSI, EXE eller MSIX fra en https-adresse og angiver en SHA256. Pakker, der har installeren inde i selve pakken, pakker en zip ud eller regner adressen ud i kode, afvises med årsagen. Hent i stedet installeren hos leverandøren og træk den ind i InstallScout.
 - Manifestets hash kan halte efter en leverandør, der har udskiftet filen på stedet. Downloaden bliver så afvist, og det er meningen.
 - WinGet-manifester læses fra GitHub, som tillader omkring 60 anonyme kald i timen. Versionslister gemmes i seks timer. Sæt miljøvariablen `GITHUB_TOKEN` for mere.
-- Intet bliver installeret på denne pc, og intet bliver tildelt en gruppe. Tildel den nye app selv.
+- Intet bliver installeret på denne pc. Den nye app tildeles kun, når du vælger en tildeling ved upload.
 - En række med **Opdatering findes (manuelt)** har en nyere version, men installeren kan ikke bygges her, fx fordi en Chocolatey-pakke har installeren inde i selve pakken. Markér rækken for at se hvorfor, hent installeren hos leverandøren, og læg den i InstallScout.
 - Læsning af Win32-apps kræver samme Graph-login som upload. At læse tenanten ændrer ikke noget.
 

@@ -4,7 +4,7 @@ InstallScout takes a Windows installer **all the way to Intune**. You give it an
 
 Silent switches are one step. The destination is the package in Intune.
 
-Version **1.10.10**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.10-walk). Danish: [vejledning.md](vejledning.md).
+Version **1.10.11**. Quick start: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). Technical reference: [reference-en.md](reference-en.md). PDF: [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.11-walk). Danish: [vejledning.md](vejledning.md).
 
 [Expected hit rate](#expected-hit-rate) for the package and detection is further down in this guide.
 
@@ -50,7 +50,7 @@ Across the top: **1 Files**, **2 Analyze** and **3 Package**. The current step i
 | PSADT package… | Folder with PSADT 4.1.8 |
 | Intune package… | Local `.intunewin` + detection — **required** before upload. The dialog opens in the last folder you used |
 | **Package all…** | One `.intunewin` per analyzed file. Upload stays one app at a time |
-| **Upload to Intune…** | Sign in and create the Win32 app (logo, context, detection, **supersedence**) |
+| **Upload to Intune…** | Sign in and create the Win32 app (logo, context, detection, **supersedence**, and optional **assignment**) |
 | **Add / Save command** | Extra switches, or save the edited line |
 | Use online switches | Shows the local and online command. The local line changes only after you confirm |
 
@@ -81,7 +81,7 @@ The process ends with upload. The silent command is a middle step.
 4. Read the **Online** tab when it fills in. A confident local engine is kept if the catalog disagrees. A weak local guess is replaced when WinGet or Chocolatey has a matching product. On **none**, or when the local guess is weak, InstallScout reads a Silent Install HQ article and can use that switch when it matches the installer family. The button still only opens a name search.
 5. Open **Intune** and check **Install context** (System/User).
 6. Build an **Intune package** (local `.intunewin`). Test with `Invoke-AppDeployToolkit.exe`.
-7. **Upload to Intune** — the dialog opens tall enough to show the name, command, logo, supersedence and sign-in. One Edge profile is shown; open the field to pick another. **Sign in to Intune**, **Sign out**, **Cancel** and **Upload** share that row.
+7. **Upload to Intune** — on a wide screen the dialog shows the name, command, context and logo beside supersedence and assignment. One Edge profile is shown; open the field to pick another. **Sign in to Intune**, **Sign out**, **Cancel** and **Upload** share that row.
 
 ### Try in Windows Sandbox
 
@@ -176,7 +176,7 @@ In the PSADT package, an InstallShield line that contains quotes is started thro
 - If `/sAll` or `/rps` is in the file, the recommended line is `"file.exe" /sAll /rs /rps /msi /quiet`.
 - If `--silent` or `/silent` is in the file, that dialect is used instead.
 - If no outer silent flag is found, the inner MSI/EXE is unpacked and those switches are used.
-- If the archive contains two or more different MSIs, the outer file stays. One of those MSIs is a component, not the whole product. Citrix Receiver and Citrix Workspace use `"file.exe" /silent`. When the bundle's own manifest says per-user, the context stays User.
+- If the archive contains two or more MSIs with different product names, the outer file stays. One of those MSIs is a component, not the whole product. Citrix Receiver and Citrix Workspace use `"file.exe" /silent`. When the bundle's own manifest says per-user, the context stays User. Copies of the same product, for language or architecture, are not components. InstallScout then uses the inner MSI. ipvision Connect is installed from `softphone_x64.msi`.
 - The UI may still show *Adobe Self Extractor* as the engine name (from VersionInfo). The **product** used for Intune and online search is the real name or the file stem (`AcroRdrDC`), not the wrapper label.
 
 **Other typical local defaults**
@@ -391,9 +391,9 @@ Test the source before upload:
 
 ### Step 2 — Upload to Intune
 
-Click **Upload to Intune…**. The dialog sizes itself so the content is visible without scrolling. One Edge profile is shown at the bottom. Open the field to pick another. **Sign in to Intune**, **Sign out**, **Cancel** and **Upload** share that row.
+Click **Upload to Intune…**. On a wide screen the dialog uses two columns: name, commands, context and logo on the left, supersedence and assignment on the right. A narrow screen uses one column and scrolls. One Edge profile is shown at the bottom. Open the field to pick another. **Sign in to Intune**, **Sign out**, **Cancel** and **Upload** share that row.
 
-![Upload to Intune with app logo, Choose file, Paste and Remove](images/en/09-send-logo.png)
+![Upload to Intune with the app logo on the left and supersedence and assignment on the right](images/en/09-send-logo.png)
 
 **Logo**
 
@@ -413,7 +413,8 @@ Click **Upload to Intune…**. The dialog sizes itself so the content is visible
 6. **Edge profile for sign-in** shows the selected profile. The work profile is selected when it can be recognized. Open the list to pick another.
 7. **Sign in to Intune** — browser login (PKCE, localhost) in the selected Edge profile. Device code is not used, because Conditional Access often blocks it. **Sign out** deletes the saved session on this PC.
 8. After sign-in: optionally choose **supersedence** (see below). Nothing is selected automatically.
-9. **Upload** — creates the app, uploads `.intunewin`, sets detection, logo and optional supersedence. The status line shows progress.
+9. **Assignment** stays on **Do not assign**. **Assign** chooses Required or Available, and All devices, All users, or one group. A filter can be set to Include or Exclude when the tenant has Windows filters. When an app is selected under supersedence, **Use the same assignments as the app being replaced** copies its assignments. The last chosen group is remembered.
+10. **Upload** — creates the app, uploads `.intunewin`, sets detection, logo, optional supersedence and optional assignment. The status line shows progress. If assignment fails, the app stays in Intune.
 
 ### Supersedence
 
@@ -421,7 +422,7 @@ In **Upload to Intune** the new Win32 app can replace older versions in the tena
 
 Wait until the status is **Signed in as …**, not only that the Edge profile opened. Only then does InstallScout look up Win32 apps. The search uses the **product name** (`startswith` on `displayName`), not the entire Win32 catalogue. The list shows apps whose names look like the product — e.g. *Git 2.50.0* when you send *Git 2.51.0*. The same vendor with a different product is typically omitted.
 
-![Upload to Intune: supersedence list with Git 2.50.0 selected and Update](images/en/10-supersedence.png)
+![Upload to Intune: Git 2.50.0 selected for supersedence, and Assign with Required and All devices](images/en/10-supersedence.png)
 
 - Nothing is selected automatically. Ctrl+click to select (at most **10** — Intune’s limit).
 - **Update** (default) — install the new app without uninstalling the old one first.
@@ -452,6 +453,7 @@ After success, a link to the app in the Intune portal opens.
 | Restart | No specific action (`suppress`) |
 | Logo | `largeIcon` (PNG/JPEG from EXE, MSI, file or clipboard) |
 | Supersedence | Optional: **Update** or **Replace** against up to 10 older Win32 apps |
+| Assignment | Optional: Required or Available, to All devices, All users, or one group, with an optional filter. Default: not assigned |
 
 ### New layout (beta)
 
@@ -465,15 +467,15 @@ Apps such as Git, 7-Zip, Notepad++, or Firefox need a new Win32 app every time t
 
 ![The gear menu, with Update check for third-party apps (beta) highlighted](images/en/12-opdateringstjek-menu.png)
 
-![Third-party updates (beta): Git and Notepad++ are behind, ClickShare is behind but must be downloaded by hand, 7-Zip is up to date](images/en/13-opdateringstjek.png)
+![Third-party updates (beta): Git and Notepad++ are behind, 7-Zip is up to date. Products without a WinGet package are hidden](images/en/13-opdateringstjek.png)
 
 0. **Sign in to Intune** — at the top of the window. It shows the signed-in account, or *Not signed in*. Pick the Edge profile for the Microsoft sign-in, and fill in a tenant if you do not use `organizations`. **Check Intune** signs in by itself when needed, with the same choices.
-1. **Check Intune** — signs in, reads your Win32 apps with their display version, and groups versions of the same product (*Git 2.40.0* and *Git 2.45.0* are one product). Each product is matched to a package, and the newest version is shown next to yours. WinGet comes first: the list of all WinGet packages is downloaded once a day and matched on this PC, so no search service is needed and `winget.exe` does not have to be installed. When WinGet has nothing, Chocolatey is asked, and only when the name is identical. Only product names are sent, and only to Chocolatey.
-2. The match is a guess from name and publisher, and the list says **(guess)**. **Set package ID…** confirms it. Write a WinGet ID such as `Git.Git`, or `choco:clickshare-desktop` for Chocolatey. InstallScout remembers the choice. An empty ID forgets it. Products with *No match* are usually vendor or in-house software that neither catalogue has. Confirm one by hand when you know its package.
+1. **Check Intune** — signs in, reads your Win32 apps with their display version, and groups versions of the same product (*Git 2.40.0* and *Git 2.45.0* are one product). Apps with different names also become one row when they point at the same package, for example *Java 8* and *Java 8 Update 491*. The row shows the newest version in Intune. If an older app is still there, its name is in the status. Each product is matched to a WinGet package, and the newest version is shown next to yours. The list of all WinGet packages is downloaded once a day and matched on this PC, so no search service is needed and `winget.exe` does not have to be installed. The window lists products that have a WinGet package, including those that are already up to date. Products with no WinGet package are hidden. Tick **Show products without a WinGet package** to see them. Only product names are looked up.
+2. The match is a guess from name and publisher, and the list says **(guess)**. **Set package ID…** confirms it. Write a WinGet ID such as `Git.Git`, or `choco:clickshare-desktop` for Chocolatey. InstallScout remembers the choice. An empty ID forgets it. A confirmed Chocolatey package stays in the list. To map a hidden product, show the products without a WinGet package, select the row, and set its package ID.
 3. **Build update** — downloads the installer from the manifest and checks its **SHA256**. A file that does not match is deleted, and nothing is built. The manifest also gives the silent switches, the exact *Apps & features* name and publisher, the version, and the MSI product code, so detection fits the product instead of a guess. The package is written to your Intune folder. The download sits in its `_winget` subfolder.
 4. **Ask users to close these programs** — optional. Enter names such as `git, code`. The install command then runs with `-DeployMode Auto`: a dialog when someone is signed in, silent when nobody is. Users can defer for up to three days, and they are asked again after four hours. After that the programs close after a ten minute countdown. The app also gets the return code `1602` as *retry*, so a deferral does not count as a failed install. Without names, the package is silent as before.
-5. **Test upgrade in Sandbox** — installs the version Intune has now (the previous WinGet version when that one is gone; when its download fails the SHA256 check, because the vendor replaced the file, the next older versions are tried, three at most), then the new one, and runs the new detection script before and after. Detection must say *not installed* first and *installed* last. The result names the problem: the old version did not install, detection is too lax (Intune would never update), the upgrade failed, or detection does not find the new version (Intune would keep reinstalling). The test also lists the programs the new version added. They go into the close-programs field when it is empty.
-6. **Upload and supersede…** — uploads the app and supersedes the earlier versions in the same product group as **Update**, at most 10.
+5. **Test upgrade in Sandbox** — installs the version Intune has now (the previous WinGet version when that one is gone; when its download fails the SHA256 check, because the vendor replaced the file, the next older versions are tried, three at most), then the new one, and runs the new detection script before and after. Detection must say *not installed* first and *installed* last. The result names the problem: the old version did not install, detection is too lax (Intune would never update), the upgrade failed, or detection does not find the new version (Intune would keep reinstalling).
+6. **Upload and supersede…** — signs in, asks for the assignment, uploads the app, and supersedes the earlier versions in the same product group as **Update**, at most 10. The assignment choices are the same as for a normal upload.
 
 Limits:
 
@@ -481,7 +483,7 @@ Limits:
 - Chocolatey is mainly a source of the newest version. A Chocolatey package can be built only when its install script downloads one MSI, EXE, or MSIX from an https address and lists a SHA256. Packages that carry the installer inside the package, unpack a zip, or compute the address in code are refused with the reason. Download the installer from the vendor and drop it in InstallScout instead.
 - The manifest hash can lag behind a vendor that replaced the file in place. The download is then refused, which is the intended result.
 - WinGet manifests are read from GitHub, which allows about 60 unauthenticated requests per hour. Version lists are cached for six hours. Set the environment variable `GITHUB_TOKEN` for more.
-- Nothing is installed on this PC, and nothing is assigned to a group. Assign the new app yourself.
+- Nothing is installed on this PC. The new app is assigned only when you choose an assignment at upload.
 - A row that says **Update available (manual)** has a newer version, but its installer cannot be built here, for example because a Chocolatey package carries the installer inside the package. Select the row to read why, download the installer from the vendor, and drop it in InstallScout.
 - Reading Win32 apps needs the same Graph sign-in as upload. A read of the tenant does not change anything.
 
@@ -530,7 +532,7 @@ Windows DPAPI encrypts the access token and the refresh token for the current Wi
 - Windows 10 or 11. Switch lookup and a local package do not need Azure.
 - Microsoft Edge. Sign-in opens in an Edge profile.
 - An account that can create Win32 apps: the Entra role **Intune Administrator**, or the Intune role **Application Manager**. A custom role with the same app permissions works too.
-- Admin consent in the tenant for `DeviceManagementApps.ReadWrite.All`.
+- Admin consent in the tenant for `DeviceManagementApps.ReadWrite.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Sign out and sign in again after those permissions are granted.
 - Default Client ID: Microsoft Graph PowerShell (`14d82eec-204b-4c2f-b7e8-296a70dab67e`). InstallScout does not create an app registration.
 - Conditional Access can still block. IT can create a public client with redirect `http://localhost` and set the Client ID in the dialog.
 

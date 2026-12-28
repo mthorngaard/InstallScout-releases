@@ -1,7 +1,7 @@
 # InstallScout privacy policy
 
-Last updated: 27 December 2026  
-Product version covered: **1.10.10**
+Last updated: 28 December 2026  
+Product version covered: **1.10.11**
 
 This policy describes how InstallScout handles data on the Windows PC where it runs, and which third parties receive data when you use the program. InstallScout is developed by mthorngaard. The public product site is [https://mthorngaard.github.io/InstallScout-releases/](https://mthorngaard.github.io/InstallScout-releases/).
 
@@ -72,7 +72,7 @@ Temporary work folders used while building or uploading packages are removed whe
 Intune features require a Microsoft work or school account with permission to manage apps in your tenant.
 
 - Sign-in uses the browser (OAuth 2.0 authorization code with PKCE) against Microsoft Entra ID.
-- Default scopes: `DeviceManagementApps.ReadWrite.All`, `User.Read`, `openid`, `profile`, and `offline_access`.
+- Default scopes: `DeviceManagementApps.ReadWrite.All`, `User.Read`, `Group.Read.All`, `DeviceManagementConfiguration.Read.All`, `openid`, `profile`, and `offline_access`. `Group.Read.All` is used to find a group when you assign to one group. `DeviceManagementConfiguration.Read.All` is used to list assignment filters.
 - Access and refresh tokens are stored only on this PC in `graph.json`, encrypted with Windows DPAPI for the current Windows user.
 - Tokens are sent only to Microsoft identity and Microsoft Graph endpoints over HTTPS.
 - **Sign out** deletes the local token file. An expired refresh token requires a new interactive sign-in.
@@ -86,7 +86,7 @@ Packaging and upload happen only when you choose those actions.
 
 1. **Local package.** InstallScout reads the installer you selected on this PC and can write a PSADT-based `.intunewin` package to a folder you choose. That stays on your PC until you upload it.
 2. **Upload.** After you sign in and confirm, InstallScout creates a Win32 app in **your** Intune tenant and uploads the encrypted package content through Microsoft Graph / Azure storage URLs issued for that tenant.
-3. **Metadata sent with the upload** includes values derived from the package and your choices, such as display name, publisher, version, install and uninstall commands, detection rules, return codes, optional icon, and optional supersedence of earlier apps you select.
+3. **Metadata sent with the upload** includes values derived from the package and your choices, such as display name, publisher, version, install and uninstall commands, detection rules, return codes, optional icon, optional supersedence of earlier apps you select, and optional assignment (Required or Available, and the group or filter you chose).
 4. **Who controls the uploaded data.** After upload, the app and package are stored in your organization’s Microsoft Intune tenant and are subject to that tenant’s Microsoft agreements and retention. InstallScout does not keep a copy of the uploaded package on a separate InstallScout server.
 
 ## Other network requests
