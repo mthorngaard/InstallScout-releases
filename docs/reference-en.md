@@ -1,6 +1,6 @@
 # InstallScout – technical reference
 
-Version **1.10.12**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.12-walk).
+Version **1.10.13**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.13-walk).
 
 InstallScout does not run the installer. It reads the file, builds a silent command, wraps PSADT 4.1.8 as `.intunewin`, and creates a Win32 app.
 
@@ -248,7 +248,7 @@ The button runs the current silent command inside a new Windows Sandbox, then th
 
 The command must contain the installer path. A package folder (the setup plus MSI, CAB, prerequisites, or a subfolder the installer needs) is mapped read-only at `C:\InstallScout\Installer`. A file directly in Downloads, Desktop, Documents, the OneDrive root, Temp, or the user profile is copied into the sandbox work folder, so the parent folder is not shared. That still applies when the folder has been redirected. A subfolder there, for example `Downloads\PSADT - CutePDF`, is still a package folder. The work folder is writable. Networking is enabled. On a PC with free RAM, the sandbox gets up to 8 GB of memory instead of the 4 GB default ceiling. Only one Windows Sandbox can run at a time. Closing the sandbox discards it. If you close it before a result comes back, the button turns back on so you can change the command and run it again. Nothing is installed on this PC.
 
-The sandbox writes the programs the installer added to `processes.txt`: new `.exe` files under Program Files and `%LOCALAPPDATA%\Programs`. The upgrade test shows the upgrade result. Programs to close are entered in the field by hand.
+The sandbox writes the programs the installer added to `processes.txt`: new `.exe` files under Program Files and `%LOCALAPPDATA%\Programs`. It also writes new or changed uninstall keys to `uninstall.txt` (key, DisplayName, Publisher, DisplayVersion). When the install succeeds and detection does not match, those fields can be used for detection. SystemComponent entries are skipped. The upgrade test shows the upgrade result. Programs to close are entered in the field by hand.
 
 ### Upgrade test
 

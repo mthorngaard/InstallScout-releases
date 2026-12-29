@@ -4,7 +4,7 @@ InstallScout tager en Windows-installer **hele vejen til Intune**. Du giver det 
 
 Silent-switche er ét trin. Målet er pakken i Intune.
 
-Version **1.10.12**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.12-walk). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.12-walk).
+Version **1.10.13**. Quick start: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Teknisk reference: [reference.md](reference.md). PDF: [InstallScout-vejledning.pdf](InstallScout-vejledning.pdf?v=1.10.13-walk). English: [guide.md](guide.md) · [InstallScout-guide.pdf](InstallScout-guide.pdf?v=1.10.13-walk).
 
 [Forventet træfsikkerhed](#forventet-træfsikkerhed) for pakke og detection står længere nede i vejledningen.
 
@@ -90,6 +90,8 @@ Hele forløbet slutter med upload. Silent-kommandoen er et mellemtrin.
 ![Git analyseret som Inno Setup. Prøv i Sandbox ligger under silent-kommandoen](images/02-lokal-analyse.png)
 
 Sandbox kører silent-kommandoen og derefter det samme `Detection.ps1`, som Intune skal bruge. En besked i Sandbox viser afslutningskoden og om detection matchede. InstallScout viser det samme resultat i dette vindue. Luk Sandbox, når du er færdig. Lukker du den, før et resultat kommer tilbage, tændes **Prøv i Sandbox** igen, så du kan rette kommandoen og køre den igen. Dens disk kasseres.
+
+Hvis installationen lykkes (0, 1707 eller 3010) og detection ikke matcher, læser Sandbox de poster i Apps og funktioner, der kom til eller ændrede sig. InstallScout viser navn, udgiver og version, og du kan vælge **Brug de felter**. Detection-scriptet bygges om med de felter. Pakkenavnet i Intune ændres ikke. Lav Intune-pakken igen, og kør **Prøv i Sandbox** igen. Den anden kørsel skal sige, at detection matchede. Når detection allerede matcher, rettes scriptet ikke.
 
 Der kan kun køre én Windows Sandbox. Luk en åben Sandbox, før du prøver igen. Kommandoen skal stadig nævne denne installer. En pakkemappe — setup plus MSI, CAB eller en undermappe som installeren bruger — deles skrivebeskyttet, så Sandbox kan læse filerne og ikke kan skrive tilbage til denne pc. En fil direkte i Overførsler, Skrivebord, Dokumenter, OneDrive-roden, Temp eller brugerprofilen kopieres ind alene, også når mappen er flyttet. En undermappe der, for eksempel `Overførsler\PSADT - CutePDF`, tæller stadig som pakkemappe. Sandbox har netværk, fordi nogle installere henter deres payload. På en pc med ledig RAM får den op til 8 GB hukommelse. Standardloftet er 4 GB.
 

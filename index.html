@@ -77,7 +77,7 @@
   "name": "InstallScout",
   "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "BusinessApplication",
-  "softwareVersion": "1.10.12",
+  "softwareVersion": "1.10.13",
   "inLanguage": [
     "en",
     "da"
@@ -85,7 +85,7 @@
   "isAccessibleForFree": true,
   "url": "https://mthorngaard.github.io/InstallScout-releases/",
   "image": "https://mthorngaard.github.io/InstallScout-releases/assets/installscout.png",
-  "downloadUrl": "https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.12/InstallScout-1.10.12.zip",
+  "downloadUrl": "https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.13/InstallScout-1.10.13.zip",
   "description": "Finds silent install switches for a Windows app by reading the EXE, MSI, MSIX or APPX. It does not run the installer. It can then build a PSADT .intunewin package and upload the Win32 app to Microsoft Intune.",
   "featureList": [
     "Silent command for EXE, MSI, MSIX or APPX without running the installer",
@@ -121,12 +121,12 @@
     <p>Find silent install switches for a Windows app without running the installer. InstallScout reads the EXE, MSI, MSIX or APPX, names the engine, and writes the silent command. <strong>Try in Sandbox</strong> is optional. It runs that command and the detection script in Windows Sandbox, so nothing is installed on this PC, and you can package and upload while it runs. It can then build a PSADT <code>.intunewin</code> package and upload the Win32 app to Microsoft Intune.</p>
     <img class="demo" src="assets/walkthrough-1107.gif" width="960" height="619" alt="InstallScout walkthrough: search WinGet, try the silent command in Windows Sandbox, check the catalogue, build the intunewin package, and upload the Win32 app">
     <div class="actions">
-      <a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.12/InstallScout-1.10.12.zip">Download 1.10.12 (.zip)</a>
-      <a class="secondary" href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.12/InstallScoutPortable.exe">Portable exe</a>
-      <a class="secondary" href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.12/InstallScout.msi">MSI</a>
+      <a href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.13/InstallScout-1.10.13.zip">Download 1.10.13 (.zip)</a>
+      <a class="secondary" href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.13/InstallScoutPortable.exe">Portable exe</a>
+      <a class="secondary" href="https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.13/InstallScout.msi">MSI</a>
     </div>
-    <p>Version 1.10.12 for Windows 10 and 11. The zip contains the portable exe and the MSI. The portable exe runs without installation and unpacks itself to the Temp folder when it starts. The MSI installs the program and its runtime files to Program Files and does not unpack anything to Temp. The program does not run the installer. The interface is in English, and Dansk is in the top-right corner.</p>
-<p class="feature"><strong>What's new in 1.10.12.</strong> <strong>Upload to Intune can assign the new app.</strong> Choose Required or Available, and All devices, All users, or one group, with an optional Include or Exclude filter. You can also copy the assignments of the app being replaced. The default is still Do not assign. The app logo is taken from an MSIX or AppX package as well.</p>
+    <p>Version 1.10.13 for Windows 10 and 11. The zip contains the portable exe and the MSI. The portable exe runs without installation and unpacks itself to the Temp folder when it starts. The MSI installs the program and its runtime files to Program Files and does not unpack anything to Temp. The program does not run the installer. The interface is in English, and Dansk is in the top-right corner.</p>
+<p class="feature"><strong>What's new in 1.10.13.</strong> <strong>When Sandbox installs the app and detection misses, the Apps &amp; features fields can be used.</strong> InstallScout shows the name, publisher, and version Windows wrote. Choose Use these fields, rebuild the Intune package, and run Try in Sandbox again.</p>
     <p class="notice"><strong>Not code-signed.</strong> Windows or company security may warn or block it. Choose Keep / Run anyway, ask IT to allow the file, or try it in a VM or Windows Sandbox without those policies.</p>
     <p>On startup, one anonymous call to Aptabase in the EU (<code>eu.aptabase.com</code>) sends the version and language. File names and paths are not sent. <code>INSTALLSCOUT_USAGE=0</code> turns the call off.</p>
     <h2>What it does</h2>
@@ -154,7 +154,7 @@
     <ul>
       <li>Microsoft Edge. Sign-in opens in an Edge profile.</li>
       <li>An account that can create Win32 apps. In Microsoft Entra, that is the <strong>Intune Administrator</strong> role. In Intune role-based access control, <strong>Application Manager</strong> is enough. A custom role with the same app permissions works too.</li>
-      <li>One-time admin consent in the tenant for the Graph permission <code>DeviceManagementApps.ReadWrite.All</code>. Assigning to one group also needs <code>Group.Read.All</code>. An assignment filter needs <code>DeviceManagementConfiguration.Read.All</code>. Assigning to one group also needs <code>Group.Read.All</code>. An assignment filter needs <code>DeviceManagementConfiguration.Read.All</code>. Assigning to one group also needs <code>Group.Read.All</code>. An assignment filter needs <code>DeviceManagementConfiguration.Read.All</code>. Sign-in uses the public Microsoft Graph PowerShell client unless you set another Client ID. InstallScout does not create an app registration.</li>
+      <li>One-time admin consent in the tenant for the Graph permission <code>DeviceManagementApps.ReadWrite.All</code>. Assigning to one group also needs <code>Group.Read.All</code>. An assignment filter needs <code>DeviceManagementConfiguration.Read.All</code>. Assigning to one group also needs <code>Group.Read.All</code>. An assignment filter needs <code>DeviceManagementConfiguration.Read.All</code>. Assigning to one group also needs <code>Group.Read.All</code>. An assignment filter needs <code>DeviceManagementConfiguration.Read.All</code>. Assigning to one group also needs <code>Group.Read.All</code>. An assignment filter needs <code>DeviceManagementConfiguration.Read.All</code>. Sign-in uses the public Microsoft Graph PowerShell client unless you set another Client ID. InstallScout does not create an app registration.</li>
       <li>Conditional Access can still block that sign-in.</li>
     </ul>
     <h2>Documentation</h2>

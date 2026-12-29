@@ -4,7 +4,7 @@ Public page: [mthorngaard.github.io/InstallScout-releases](https://mthorngaard.g
 
 Find silent install switches for a Windows app without running the installer. InstallScout reads an EXE, MSI, MSIX or APPX, names the engine, and writes the silent command. It can then build a PSAppDeployToolkit (PSADT) `.intunewin` package and upload the Win32 app to Microsoft Intune.
 
-**What's new in 1.10.12.** **Upload to Intune can assign the new app.** Choose Required or Available, and All devices, All users, or one group, with an optional Include or Exclude filter. You can also copy the assignments of the app being replaced. The default is still Do not assign. The app logo is taken from an MSIX or AppX package as well.
+**What's new in 1.10.13.** **When Sandbox installs the app and detection misses, the Apps & features fields can be used.** InstallScout shows the name, publisher, and version Windows wrote. Choose Use these fields, rebuild the Intune package, and run Try in Sandbox again.
 
 ![InstallScout walkthrough: search WinGet, try the silent command in Windows Sandbox, check the catalogue, build the intunewin package, and upload the Win32 app](assets/walkthrough-1107.gif)
 
@@ -46,11 +46,11 @@ The same note is in the [guide](https://mthorngaard.github.io/InstallScout-relea
 
 ## Download
 
-The current version is **1.10.12**: [releases](https://github.com/mthorngaard/InstallScout-releases/releases/latest)
+The current version is **1.10.13**: [releases](https://github.com/mthorngaard/InstallScout-releases/releases/latest)
 
 | File | Use |
 |---|---|
-| [`InstallScout-1.10.12.zip`](https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.12/InstallScout-1.10.12.zip) | Both files in one download. |
+| [`InstallScout-1.10.13.zip`](https://github.com/mthorngaard/InstallScout-releases/releases/download/v1.10.13/InstallScout-1.10.13.zip) | Both files in one download. |
 | `InstallScoutPortable.exe` | Copy it anywhere and run it. Nothing is installed. It is a single file that unpacks itself to `%TEMP%\_MEI*` on every start. |
 | `InstallScout.msi` | A full installation. It puts `InstallScout.exe` and an `_internal` folder with the Python runtime, DLLs and assets in `C:\Program Files\InstallScout`, and adds a Start menu shortcut. Nothing is unpacked to `%TEMP%` when it starts. |
 
@@ -72,7 +72,7 @@ Upload to Intune also needs:
 
 - Microsoft Edge. Sign-in opens in an Edge profile.
 - An account that can create Win32 apps. In Microsoft Entra, that is the **Intune Administrator** role. In Intune role-based access control, **Application Manager** is enough. A custom role with the same app permissions works too.
-- One-time admin consent in the tenant for the Graph permission `DeviceManagementApps.ReadWrite.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Sign-in uses the public Microsoft Graph PowerShell client unless you set another Client ID. InstallScout does not create an app registration.
+- One-time admin consent in the tenant for the Graph permission `DeviceManagementApps.ReadWrite.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Assigning to one group also needs `Group.Read.All`. An assignment filter needs `DeviceManagementConfiguration.Read.All`. Sign-in uses the public Microsoft Graph PowerShell client unless you set another Client ID. InstallScout does not create an app registration.
 - Conditional Access can still block that sign-in.
 
 ## Documentation
@@ -84,7 +84,7 @@ Upload to Intune also needs:
 **Guide:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/guide.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/vejledning.html)  
 **Technical reference:** [English](https://mthorngaard.github.io/InstallScout-releases/docs/reference-en.html) · [Dansk](https://mthorngaard.github.io/InstallScout-releases/docs/reference.html)
 
-PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.12-walk), [guide](docs/InstallScout-guide.pdf?v=1.10.12-walk), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.12-walk). Danish PDF files use the same names without `-en`.
+PDF copies sit next to the Markdown files: [quick start](docs/InstallScout-quickstart-en.pdf?v=1.10.13-walk), [guide](docs/InstallScout-guide.pdf?v=1.10.13-walk), and [reference](docs/InstallScout-reference-en.pdf?v=1.10.13-walk). Danish PDF files use the same names without `-en`.
 
 ## Credits
 

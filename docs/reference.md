@@ -1,6 +1,6 @@
 # InstallScout – teknisk reference
 
-Version **1.10.12**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.12-walk).
+Version **1.10.13**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.13-walk).
 
 InstallScout kører ikke installeren. Den læser filen, bygger en silent-kommando, pakker PSADT 4.1.8 til `.intunewin` og opretter en Win32-app.
 
@@ -244,7 +244,7 @@ Knappen kører den aktuelle silent-kommando i en ny Windows Sandbox og derefter 
 
 Kommandoen skal indeholde stien til installeren. En pakkemappe (setup plus MSI, CAB, prerequisites eller en undermappe som installeren bruger) mappes skrivebeskyttet til `C:\InstallScout\Installer`. En fil direkte i Overførsler, Skrivebord, Dokumenter, OneDrive-roden, Temp eller brugerprofilen kopieres ind i Sandbox-arbejdsmappen, så den overliggende mappe ikke deles. Det gælder også, når mappen er flyttet. En undermappe der, for eksempel `Overførsler\PSADT - CutePDF`, er stadig en pakkemappe. Arbejdsmappen kan skrives til. Netværk er slået til. På en pc med ledig RAM får Sandbox op til 8 GB hukommelse i stedet for standardloftet på 4 GB. Der kan kun køre én Windows Sandbox ad gangen. Når Sandbox lukkes, kasseres den. Lukker du den, før et resultat kommer tilbage, tændes knappen igen, så du kan rette kommandoen og køre den igen. Der installeres ingenting på denne pc.
 
-Sandboxen skriver de programmer, installeren har lagt på, til `processes.txt`: nye `.exe`-filer under Program Files og `%LOCALAPPDATA%\Programs`. Opgraderingstesten viser resultatet af opgraderingen. Programmer, der skal lukkes, skriver du selv i feltet.
+Sandboxen skriver de programmer, installeren har lagt på, til `processes.txt`: nye `.exe`-filer under Program Files og `%LOCALAPPDATA%\Programs`. Den skriver også nye eller ændrede uninstall-nøgler til `uninstall.txt` (nøgle, DisplayName, Publisher, DisplayVersion). Når installationen lykkes og detection ikke matcher, kan de felter bruges i detection. SystemComponent-poster springes over. Opgraderingstesten viser resultatet af opgraderingen. Programmer, der skal lukkes, skriver du selv i feltet.
 
 ### Opgraderingstest
 
