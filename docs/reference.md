@@ -1,6 +1,6 @@
 # InstallScout – teknisk reference
 
-Version **1.10.13**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.13-walk).
+Version **1.10.14**. Kort forløb: [quickstart.md](quickstart.md). [Find silent-switchene](find-silent-switche.md). Brugerforløbet står i [vejledning.md](vejledning.md). Denne fil beskriver motorer, kommandolinje og Microsoft Graph. PDF: [InstallScout-reference.pdf](InstallScout-reference.pdf?v=1.10.14-walk).
 
 InstallScout kører ikke installeren. Den læser filen, bygger en silent-kommando, pakker PSADT 4.1.8 til `.intunewin` og opretter en Win32-app.
 
@@ -242,18 +242,18 @@ https://intune.microsoft.com/#view/Microsoft_Intune_Apps/SettingsMenu/~/0/appId/
 
 Knappen kører den aktuelle silent-kommando i en ny Windows Sandbox og derefter det samme `Detection.ps1`, som upload sender til Intune. Tom detection-output betyder ikke installeret. Sandbox viser en besked med afslutningskoden og det detection-resultat. InstallScout læser den samme tekst tilbage i dette vindue.
 
-Kommandoen skal indeholde stien til installeren. En pakkemappe (setup plus MSI, CAB, prerequisites eller en undermappe som installeren bruger) mappes skrivebeskyttet til `C:\InstallScout\Installer`. En fil direkte i Overførsler, Skrivebord, Dokumenter, OneDrive-roden, Temp eller brugerprofilen kopieres ind i Sandbox-arbejdsmappen, så den overliggende mappe ikke deles. Det gælder også, når mappen er flyttet. En undermappe der, for eksempel `Overførsler\PSADT - CutePDF`, er stadig en pakkemappe. Arbejdsmappen kan skrives til. Netværk er slået til. På en pc med ledig RAM får Sandbox op til 8 GB hukommelse i stedet for standardloftet på 4 GB. Der kan kun køre én Windows Sandbox ad gangen. Når Sandbox lukkes, kasseres den. Lukker du den, før et resultat kommer tilbage, tændes knappen igen, så du kan rette kommandoen og køre den igen. Der installeres ingenting på denne pc.
+Kommandoen skal indeholde stien til installeren. En pakkemappe (setup plus MSI, CAB, prerequisites eller en undermappe som installeren bruger) mappes skrivebeskyttet til `C:\InstallScout\Installer`. En fil direkte i Overførsler, Skrivebord, Dokumenter, OneDrive-roden, Temp eller brugerprofilen kopieres ind i Sandbox-arbejdsmappen, så den overliggende mappe ikke deles. Det gælder også, når mappen er flyttet. En undermappe der, for eksempel `Overførsler\PSADT - CutePDF`, er stadig en pakkemappe. Ligger pakkemappen på OneDrive eller et netværksdrev, kopieres den først til en lokal mappe. Inde i Sandbox slås Smart App Control fra, og installeren kopieres til sandboxens egen disk, før kommandoen kører. Arbejdsmappen kan skrives til. Netværk er slået til. På en pc med ledig RAM får Sandbox op til 8 GB hukommelse i stedet for standardloftet på 4 GB. Der kan kun køre én Windows Sandbox ad gangen. Når Sandbox lukkes, kasseres den. Lukker du den, før et resultat kommer tilbage, tændes knappen igen, så du kan rette kommandoen og køre den igen. Der installeres ingenting på denne pc.
 
 Sandboxen skriver de programmer, installeren har lagt på, til `processes.txt`: nye `.exe`-filer under Program Files og `%LOCALAPPDATA%\Programs`. Den skriver også nye eller ændrede uninstall-nøgler til `uninstall.txt` (nøgle, DisplayName, Publisher, DisplayVersion). Når installationen lykkes og detection ikke matcher, kan de felter bruges i detection. SystemComponent-poster springes over. Opgraderingstesten viser resultatet af opgraderingen. Programmer, der skal lukkes, skriver du selv i feltet.
 
 ### Opgraderingstest
 
-Opdateringsvinduet og `--upgrade-test` bruger et andet rapportscript. Det installerer den gamle version (`install_old.cmd`, fra `payload_old`), kører det nye `Detection.ps1`, installerer den nye version (`install_new.cmd`, fra `payload_new`) og kører detection igen. Dommen:
+Opdateringsvinduet og `--upgrade-test` bruger et andet rapportscript. Det installerer den gamle version (`install_old.cmd`, fra `payload_old`), kører det nye `Detection.ps1`, installerer den nye version (`install_new.cmd`, fra `payload_new`) og kører detection igen. Samme forberedelse som den almindelige Sandbox-test gælder her: Smart App Control slås fra inde i gæsten, og begge installere kopieres til sandboxens egen disk, før kommandoerne kører. Dommen:
 
 | Dom | Betydning |
 |---|---|
 | `ok` | Detection sagde ikke installeret med den gamle version og installeret med den nye |
-| `old_failed` | Den gamle version blev ikke installeret |
+| `old_failed` | Den gamle version blev ikke installeret. Exit 2 tæller som installeret, når Sandbox kan se produktet, fordi Wacom bruger 2 om succes med genstart |
 | `detection_lax` | Detection sagde allerede installeret med den gamle version. Intune ville aldrig opdatere |
 | `new_failed` | Opgraderingen fejlede |
 | `detection_missing` | Detection finder ikke den nye version. Intune ville geninstallere den for evigt |

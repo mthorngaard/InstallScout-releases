@@ -1,6 +1,6 @@
 # InstallScout – technical reference
 
-Version **1.10.13**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.13-walk).
+Version **1.10.14**. Short path: [quickstart-en.md](quickstart-en.md). [Find the silent switches](find-silent-switches.md). The user workflow is in [guide.md](guide.md). This file covers engines, the command line, and Microsoft Graph. PDF: [InstallScout-reference-en.pdf](InstallScout-reference-en.pdf?v=1.10.14-walk).
 
 InstallScout does not run the installer. It reads the file, builds a silent command, wraps PSADT 4.1.8 as `.intunewin`, and creates a Win32 app.
 
@@ -246,18 +246,18 @@ https://intune.microsoft.com/#view/Microsoft_Intune_Apps/SettingsMenu/~/0/appId/
 
 The button runs the current silent command inside a new Windows Sandbox, then the same `Detection.ps1` that upload sends to Intune. Empty detection output means not installed. The sandbox shows a message with the install exit code and that detection result. InstallScout reads the same text back into this window.
 
-The command must contain the installer path. A package folder (the setup plus MSI, CAB, prerequisites, or a subfolder the installer needs) is mapped read-only at `C:\InstallScout\Installer`. A file directly in Downloads, Desktop, Documents, the OneDrive root, Temp, or the user profile is copied into the sandbox work folder, so the parent folder is not shared. That still applies when the folder has been redirected. A subfolder there, for example `Downloads\PSADT - CutePDF`, is still a package folder. The work folder is writable. Networking is enabled. On a PC with free RAM, the sandbox gets up to 8 GB of memory instead of the 4 GB default ceiling. Only one Windows Sandbox can run at a time. Closing the sandbox discards it. If you close it before a result comes back, the button turns back on so you can change the command and run it again. Nothing is installed on this PC.
+The command must contain the installer path. A package folder (the setup plus MSI, CAB, prerequisites, or a subfolder the installer needs) is mapped read-only at `C:\InstallScout\Installer`. A file directly in Downloads, Desktop, Documents, the OneDrive root, Temp, or the user profile is copied into the sandbox work folder, so the parent folder is not shared. That still applies when the folder has been redirected. A subfolder there, for example `Downloads\PSADT - CutePDF`, is still a package folder. If that folder is on OneDrive or a network drive, it is copied to a local folder first. Inside the sandbox, Smart App Control is turned off and the installer is copied to the sandbox disk before the command runs. The work folder is writable. Networking is enabled. On a PC with free RAM, the sandbox gets up to 8 GB of memory instead of the 4 GB default ceiling. Only one Windows Sandbox can run at a time. Closing the sandbox discards it. If you close it before a result comes back, the button turns back on so you can change the command and run it again. Nothing is installed on this PC.
 
 The sandbox writes the programs the installer added to `processes.txt`: new `.exe` files under Program Files and `%LOCALAPPDATA%\Programs`. It also writes new or changed uninstall keys to `uninstall.txt` (key, DisplayName, Publisher, DisplayVersion). When the install succeeds and detection does not match, those fields can be used for detection. SystemComponent entries are skipped. The upgrade test shows the upgrade result. Programs to close are entered in the field by hand.
 
 ### Upgrade test
 
-The Update check window and `--upgrade-test` use a second report script. It installs the old version (`install_old.cmd`, from `payload_old`), runs the new `Detection.ps1`, installs the new version (`install_new.cmd`, from `payload_new`), and runs detection again. The verdict:
+The Update check window and `--upgrade-test` use a second report script. It installs the old version (`install_old.cmd`, from `payload_old`), runs the new `Detection.ps1`, installs the new version (`install_new.cmd`, from `payload_new`), and runs detection again. The same preparation as the ordinary sandbox test applies: Smart App Control is turned off inside the guest, and both installers are copied to the sandbox disk before the commands run. The verdict:
 
 | Verdict | Meaning |
 |---|---|
 | `ok` | Detection said not installed with the old version and installed with the new one |
-| `old_failed` | The old version did not install |
+| `old_failed` | The old version did not install. Exit 2 counts as installed when the sandbox sees the product, because Wacom uses 2 for success with a reboot required |
 | `detection_lax` | Detection already said installed with the old version. Intune would never update |
 | `new_failed` | The upgrade failed |
 | `detection_missing` | Detection does not find the new version. Intune would reinstall it forever |
